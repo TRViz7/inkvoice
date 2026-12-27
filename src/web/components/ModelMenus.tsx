@@ -205,6 +205,7 @@ export function RuntimeModeMenu({
     { value: "inkvoice", chipLabel: t(locale, "runtimeModeInkVoice"), label: t(locale, "runtimeModeInkVoiceApiKey"), detail: zh ? "内置主 Agent，使用已配置 API Key 与白板工具" : "Built-in Main Agent via configured API Key & whiteboard tools" },
     { value: "agy", chipLabel: "AGY", label: "AGY", detail: zh ? "在 AGY CLI 中运行主 Agent" : t(locale, "runtimeModeAgyDetail") },
     { value: "codex", chipLabel: "Codex", label: t(locale, "runtimeModeCodex"), detail: zh ? "在 Codex CLI 中运行主 Agent" : t(locale, "runtimeModeCodexDetail") },
+    { value: "claude", chipLabel: "Claude", label: t(locale, "runtimeModeClaude"), detail: zh ? "在 Claude Code CLI 中运行主 Agent" : t(locale, "runtimeModeClaudeDetail") },
     { value: "pi", chipLabel: t(locale, "runtimeModePi"), label: t(locale, "runtimeModePi"), detail: zh ? "在本地 Pi CLI 中运行主 Agent" : t(locale, "runtimeModePiDetail") }
   ];
   const selected = modes.find((mode) => mode.value === selectedMode) ?? modes[0];

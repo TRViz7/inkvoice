@@ -16,7 +16,7 @@ export type TaskExecutionMode = "auto" | "card" | "direct";
 
 export type ConversationApprovalMode = "ask" | "auto";
 
-export type ConversationRuntimeMode = "inkvoice" | "pi" | "codex" | "agy";
+export type ConversationRuntimeMode = "inkvoice" | "pi" | "codex" | "agy" | "claude";
 
 export interface RuntimeThinkingOption {
   value: string;
@@ -446,7 +446,7 @@ export interface AgentToolCall {
   boardId: string;
   cardId: string | null;
   agentId: string | null;
-  name: InkVoiceToolName | "agy.permission" | "pi.permission" | "codex.permission";
+  name: InkVoiceToolName | "agy.permission" | "pi.permission" | "codex.permission" | "claude.permission";
   input: Record<string, unknown>;
   status: ToolCallStatus;
   output: Record<string, unknown> | null;

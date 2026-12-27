@@ -21,6 +21,7 @@ export function workerRuntimeDisplayName(runtime: WorkerRuntime): string {
 export function conversationRuntimeDisplayName(mode: ConversationRuntimeMode): string {
   if (mode === "codex") return "Codex CLI";
   if (mode === "agy") return "AGY CLI";
+  if (mode === "claude") return "Claude Code CLI";
   if (mode === "pi") return "Pi CLI";
   return "InkVoice (API)";
 }

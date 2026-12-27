@@ -22,7 +22,7 @@ First line: INK/1 followed by a space and [style,width,height] where style is on
 
 type Step = Record<string, unknown> & { strokes?: unknown[] };
 
-export function liveInkTiming(turnId: string, startedAt: string, runtime: 'agy' | 'codex') {
+export function liveInkTiming(turnId: string, startedAt: string, runtime: 'agy' | 'codex' | 'claude') {
   const start = Date.parse(startedAt);
   const marks: Record<string, number> = {};
   return (stage: 'submitted' | 'output' | 'preview' | 'sealed' | 'recovery' | 'native' | 'end') => {

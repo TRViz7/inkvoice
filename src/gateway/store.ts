@@ -102,7 +102,7 @@ const DEFAULT_BACKGROUND_AGENT_SETTINGS: BackgroundAgentSettings = {
   runHardTimeoutMs: 4 * 60 * 60_000
 };
 const MODEL_THINKING_EFFORTS: ModelThinkingEffort[] = ["none", "minimal", "low", "medium", "high", "xhigh", "max"];
-const CONVERSATION_RUNTIME_MODES: ConversationRuntimeMode[] = ["inkvoice", "pi", "codex", "agy"];
+const CONVERSATION_RUNTIME_MODES: ConversationRuntimeMode[] = ["inkvoice", "pi", "codex", "agy", "claude"];
 const CONVERSATION_SESSION_PURPOSES: ConversationSessionPurpose[] = ["chat", "card_task", "background_event"];
 const CONVERSATION_SESSION_ENTRYPOINTS: ConversationSessionEntrypoint[] = ["conversation", "voice", "background_agent"];
 const BACKGROUND_EVENT_SCOPES: BackgroundEventScope[] = ["workspace", "board", "card", "worker", "mention", "approval"];

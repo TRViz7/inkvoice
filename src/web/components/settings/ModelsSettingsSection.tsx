@@ -14,10 +14,10 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
   AuxiliaryModelsConfig,
   Board,
+  ConversationCliRuntimeMode,
   EditableInkVoiceConfig,
   ModelThinkingEffort,
-  RuntimeModelOption,
-  WorkerRuntime
+  RuntimeModelOption
 } from "../../../shared/types.js";
 import { DEFAULT_FALLBACK_THINKING_EFFORTS, formatEffortLabel } from "../../../shared/runtimeModels.js";
 import { api } from "../../api.js";
@@ -34,15 +34,16 @@ import {
   modelLabel
 } from "../uiShared.js";
 
-const CLI_RUNTIMES: WorkerRuntime[] = ["agy", "codex", "pi"];
+const CLI_RUNTIMES: ConversationCliRuntimeMode[] = ["agy", "codex", "claude", "pi"];
 
 function canAutoFocusInput() {
   return typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 }
 
-function cliRuntimeDisplayName(runtime: WorkerRuntime) {
+function cliRuntimeDisplayName(runtime: ConversationCliRuntimeMode) {
   if (runtime === "agy") return "AGY";
   if (runtime === "codex") return "Codex";
+  if (runtime === "claude") return "Claude Code";
   return "Pi";
 }
 
@@ -72,6 +73,12 @@ function CliRuntimesStatusPanel({ locale, boards }: { locale: Locale; boards: Bo
     enabled: expanded,
     staleTime: 120_000
   });
+  const claudeCap = useQuery({
+    queryKey: ["settings-runtime-capabilities", "claude", boardId ?? null],
+    queryFn: () => api.getRuntimeCapabilities("claude", { boardId }),
+    enabled: expanded,
+    staleTime: 120_000
+  });
   const piCap = useQuery({
     queryKey: ["settings-runtime-capabilities", "pi", boardId ?? null],
     queryFn: () => api.getRuntimeCapabilities("pi", { boardId }),
@@ -82,6 +89,7 @@ function CliRuntimesStatusPanel({ locale, boards }: { locale: Locale; boards: Bo
   const entries = [
     { runtime: "agy" as const, query: agyCap },
     { runtime: "codex" as const, query: codexCap },
+    { runtime: "claude" as const, query: claudeCap },
     { runtime: "pi" as const, query: piCap }
   ];
 
@@ -125,8 +133,8 @@ function CliRuntimesStatusPanel({ locale, boards }: { locale: Locale; boards: Bo
         <>
           <p className="iv-panel-desc">
             {zh
-              ? "探测本机已安装的 AGY / Codex / Pi CLI 与可用模型池，供上方对话引擎路由选用。仅使用 API Key 时无需安装任何本地 CLI。"
-              : "Detect installed local AGY / Codex / Pi CLIs for conversation routing. Not required when using the built-in API runtime."}
+              ? "探测本机已安装的 AGY / Codex / Claude Code / Pi CLI 与可用模型池，供上方对话引擎路由选用。仅使用 API Key 时无需安装任何本地 CLI。"
+              : "Detect installed local AGY / Codex / Claude Code / Pi CLIs for conversation routing. Not required when using the built-in API runtime."}
           </p>
           <div className="cli-runtime-grid">
             {entries.map(({ runtime, query }) => {
@@ -786,8 +794,8 @@ export function ModelsSettingsSection({
                     <AlertTriangle size={14} className="runtime-transparency-icon" />
                     <span className="runtime-transparency-text">
                       {zh
-                        ? "未配置 API Key 时会自动使用内置本地智能断句与规则分流（支持直接搭配 Codex / AGY / Pi CLI）；如需大模型语义快判，可在上方「API 供应商与模型池」按需添加。"
-                        : "Without an API key, built-in local smart end-of-turn detection and rule-based triage work automatically with Codex / AGY / Pi CLI. Add an API provider above only if you want LLM-based fast triage."}
+                        ? "未配置 API Key 时会自动使用内置本地智能断句与规则分流（支持直接搭配 Codex / Claude Code / AGY / Pi CLI）；如需大模型语义快判，可在上方「API 供应商与模型池」按需添加。"
+                        : "Without an API key, built-in local smart end-of-turn detection and rule-based triage work automatically with Codex / Claude Code / AGY / Pi CLI. Add an API provider above only if you want LLM-based fast triage."}
                     </span>
                   </div>
                 ) : null}

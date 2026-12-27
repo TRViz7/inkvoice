@@ -321,7 +321,7 @@ async function applyToolMutation(
   mention: null;
   workerRun: null;
 }> {
-  if (toolCall.name === "agy.permission" || toolCall.name === "pi.permission" || toolCall.name === "codex.permission") {
+  if (toolCall.name === "agy.permission" || toolCall.name === "pi.permission" || toolCall.name === "codex.permission" || toolCall.name === "claude.permission") {
     throw new Error("CLI permissions are resolved by the conversation runtime.");
   }
   const input = toolCall.input;

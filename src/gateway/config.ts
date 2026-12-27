@@ -505,7 +505,7 @@ function cloneWorkerPresets(presets?: WorkerPreset[] | null): WorkerPreset[] {
 }
 
 function normalizeRuntimeMode(value: unknown): ConversationRuntimeMode {
-  if (value === "pi" || value === "codex" || value === "agy" || value === "inkvoice") return value;
+  if (value === "pi" || value === "codex" || value === "agy" || value === "claude" || value === "inkvoice") return value;
   return "inkvoice";
 }
 

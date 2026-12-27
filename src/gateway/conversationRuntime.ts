@@ -84,6 +84,7 @@ import { RuntimeMcpBindings, runtimeMcpReadOnly, runtimeMcpResult, runtimeMcpToo
 import { PiWorkerAdapter } from "./workers/piWorker.js";
 import { CodexWorkerAdapter } from "./workers/codexWorker.js";
 import { AgyWorkerAdapter, agyPermissionDetails } from "./workers/agyWorker.js";
+import { ClaudeWorkerAdapter } from "./workers/claudeWorker.js";
 import {
   GLOBAL_VOICE_SESSION_KEY,
   buildBoundedCliHistoryContext,
@@ -157,6 +158,7 @@ export class ConversationRuntime {
   private readonly piWorkerAdapter = new PiWorkerAdapter();
   private readonly codexWorkerAdapter = new CodexWorkerAdapter();
   private readonly agyWorkerAdapter = new AgyWorkerAdapter();
+  private readonly claudeWorkerAdapter = new ClaudeWorkerAdapter();
   private readonly capabilities: RuntimeCapabilitiesService;
   private readonly runtimeMcp?: RuntimeMcpBindings;
   private readonly deltaBuffers = new Map<string, SessionDeltaBuffer>();
@@ -197,6 +199,7 @@ export class ConversationRuntime {
     this.capabilities = new RuntimeCapabilitiesService(store, {
       codex: () => this.codexWorkerAdapter.getCapabilities(),
       agy: (cwd) => this.agyWorkerAdapter.getCapabilities(cwd),
+      claude: (cwd) => this.claudeWorkerAdapter.getCapabilities(cwd),
       pi: (cwd) => this.piWorkerAdapter.getCapabilities(cwd)
     });
     if (runtimeMcpBaseUrl) this.runtimeMcp = new RuntimeMcpBindings(runtimeMcpBaseUrl);
@@ -584,7 +587,7 @@ export class ConversationRuntime {
   private cancelPendingApprovals(turn: ConversationTurn) {
     this.pendingSdkApprovalDecisions.delete(turn.id);
     for (const approval of this.store.cancelPendingApprovalsForTurn(turn.id)) {
-      if (approval.payload.runtimeMode === "agy" || approval.payload.runtimeMode === "pi" || approval.payload.runtimeMode === "codex") {
+      if (approval.payload.runtimeMode === "agy" || approval.payload.runtimeMode === "pi" || approval.payload.runtimeMode === "codex" || approval.payload.runtimeMode === "claude") {
         this.finishCliPermission(approval, null, "Approval cancelled.");
       }
       if (approval.payload.runtimeMcp === true) this.finishRuntimeToolApproval(approval, null, "Approval cancelled.");
@@ -801,7 +804,7 @@ export class ConversationRuntime {
     try {
       if (plan.shouldEnableAutoApprove) {
         const approvalRuntimeMode: ConversationRuntimeMode | undefined =
-          approval.payload.runtimeMode === "agy" || approval.payload.runtimeMode === "codex" || approval.payload.runtimeMode === "pi"
+          approval.payload.runtimeMode === "agy" || approval.payload.runtimeMode === "codex" || approval.payload.runtimeMode === "claude" || approval.payload.runtimeMode === "pi"
             ? approval.payload.runtimeMode
             : this.activeCliTurns.get(turn.id)?.runtimeMode
               ?? this.store.getSession(approval.sessionId)?.runtimeMode;
@@ -839,7 +842,7 @@ export class ConversationRuntime {
         return { ...resolved, alreadyResolved: false, autoApproveEnabled, session: updatedSession ?? this.store.getSession(approval.sessionId) ?? undefined };
       }
 
-      if (approval.payload.runtimeMode === "agy" || approval.payload.runtimeMode === "pi" || approval.payload.runtimeMode === "codex") {
+      if (approval.payload.runtimeMode === "agy" || approval.payload.runtimeMode === "pi" || approval.payload.runtimeMode === "codex" || approval.payload.runtimeMode === "claude") {
         if (!this.cliApprovals.has(approval.id)) throw new Error("The CLI is no longer waiting for this approval.");
         if (approval.expiresAt && Date.parse(approval.expiresAt) <= Date.now()) {
           const expired = this.expireExternalApproval(approval);
@@ -1197,6 +1200,7 @@ export class ConversationRuntime {
         try {
           if (runtimeMode === "pi") await this.runPiTurn(turn, assistantMessageId, input, prompt, selection, mcp);
           else if (runtimeMode === "codex") await this.runCodexTurn(turn, assistantMessageId, input, prompt, selection, mcp, directInk, map);
+          else if (runtimeMode === "claude") await this.runClaudeTurn(turn, assistantMessageId, input, prompt, selection, mcp, directInk, map);
           else await this.runAgyTurn(turn, assistantMessageId, input, prompt, selection, approvalMode, mcp, directInk, map);
         } finally {
           this.runtimeMcp?.release(turn);
@@ -2002,15 +2006,234 @@ export class ConversationRuntime {
     }
   }
 
+  private async runClaudeTurn(
+    turn: ConversationTurn,
+    assistantMessageId: string,
+    _input: RuntimeSubmitSessionMessageInput,
+    prompt: CliTurnPrompt,
+    selection: RuntimePreference,
+    mcp?: { url: string; token: string },
+    directInk = false,
+    map?: InkMap
+  ) {
+    let streamedAssistantText = false;
+    let reasoningOpen = false;
+    let claudeFolioPreview: ReturnType<typeof createFolioPreviewStream> | null = null;
+    const timing = directInk ? liveInkTiming(turn.id, turn.startedAt, "claude") : undefined;
+    const closeReasoning = () => {
+      if (!reasoningOpen) return;
+      reasoningOpen = false;
+      this.closeStreamedReasoningIfRunning(turn.id);
+    };
+    try {
+      const board = this.store.getBoard(turn.boardId);
+      if (!board) throw new Error("Board not found.");
+      const session = this.store.getSession(turn.sessionId);
+      const cwd = resolve(board.workingDirectory.trim() || process.cwd());
+      const previousSession = session ? this.reusableCliSession(session, "claude", cwd) : null;
+      let sessionId = previousSession?.sessionId ?? null;
+      const initialSkip = this.resolveLiveSkipPermissions(turn.sessionId, "claude", null, selection.skipPermissionPrompts === true);
+      const activeState: ActiveCliTurnState = {
+        turnId: turn.id,
+        sessionId: turn.sessionId,
+        runtimeMode: "claude",
+        cwd,
+        skipPermissionPrompts: initialSkip,
+        processStartedWithSkip: initialSkip,
+        promptSubmitted: false,
+        nativeSessionId: sessionId,
+        executedTools: [],
+        interrupt: () => {
+          this.unwindExternalApprovals(this.store.getTurn(turn.id) ?? turn);
+          void this.claudeWorkerAdapter.cancel(turn.id);
+        },
+        pendingRestart: null
+      };
+      this.activeCliTurns.set(turn.id, activeState);
+
+      const isVoiceTurn = session?.entrypoint === "voice" || _input.responseMode === "voice";
+      const turnStartedAtMs = Date.now();
+      let modelFirstDeltaMs: number | undefined;
+      let firstDrawActionMs: number | undefined;
+      const claudeCanvasPreview = (preview: { scene: import("../shared/canvasV2/types.js").CanvasSceneV2; activeFrameId?: string; activeLayerId?: string }) => {
+        if (this.store.getTurn(turn.id)?.status !== "running") return;
+        timing?.("preview");
+        const now = Date.now();
+        if (firstDrawActionMs === undefined) firstDrawActionMs = now - turnStartedAtMs;
+        publishCanvasPreview({
+          sessionId: turn.sessionId,
+          boardId: turn.boardId,
+          turnId: turn.id,
+          scene: preview.scene,
+          activeFrameId: preview.activeFrameId,
+          activeLayerId: preview.activeLayerId,
+          timing: { turnStartedAtMs, serverEmitAtMs: now, modelFirstDeltaMs, firstDrawActionMs }
+        });
+      };
+      claudeFolioPreview = isVoiceTurn
+        ? createFolioPreviewStream((folio) => {
+            if (this.store.getTurn(turn.id)?.status !== "running") return;
+            if (folio.ink) timing?.("preview");
+            const now = Date.now();
+            if (firstDrawActionMs === undefined) firstDrawActionMs = now - turnStartedAtMs;
+            publishFolioPreview({
+              sessionId: turn.sessionId,
+              boardId: turn.boardId,
+              turnId: turn.id,
+              folio: inkPreview(folio, this.inkTurns.get(turn.id)),
+              timing: { turnStartedAtMs, serverEmitAtMs: now, modelFirstDeltaMs, firstDrawActionMs }
+            });
+          }, {
+            getBaseScene: () => readBoardCanvasState(this.store, turn.boardId, `page-${turn.id}`).activeScene,
+            emitCanvas: claudeCanvasPreview
+          })
+        : null;
+
+      let drawingV2 = directInk && !map && claudeFolioPreview
+        ? new CanvasInk2Stream(() => readBoardCanvasState(this.store, turn.boardId, `page-${turn.id}`).activeScene, claudeCanvasPreview)
+        : null;
+      let drawing = directInk && map && claudeFolioPreview ? new InkStream(claudeFolioPreview.feedObject, map) : null;
+
+      const runRound = (text: string, image?: string) => this.executeCliConversationRounds(activeState, text, async (roundPrompt) => {
+        const liveSkip = this.resolveLiveSkipPermissions(turn.sessionId, "claude", turn.id, selection.skipPermissionPrompts === true);
+        activeState.skipPermissionPrompts = liveSkip;
+        activeState.processStartedWithSkip = liveSkip;
+        return this.claudeWorkerAdapter.runTurn(
+          turn.id,
+          {
+            prompt: roundPrompt,
+            image,
+            promptForNewSession: roundPrompt === prompt.text ? prompt.forNewSession : undefined,
+            allowNewSession: true,
+            onPromptSubmitted: () => { activeState.promptSubmitted = true; timing?.("submitted"); },
+            cwd,
+            sessionId,
+            modelId: selection.modelId,
+            thinkingEffort: selection.thinkingEffort,
+            skipPermissionPrompts: liveSkip,
+            mcp
+          },
+          (event) => {
+            const freshTurn = this.store.getTurn(turn.id);
+            if (!freshTurn || freshTurn.status !== "running") return;
+
+            if (event.type === "reasoning.delta") {
+              if (modelFirstDeltaMs === undefined) modelFirstDeltaMs = Date.now() - turnStartedAtMs;
+              reasoningOpen = true;
+              if (event.delta) this.appendReasoningDeltaIfRunning(freshTurn.id, event.delta);
+              return;
+            }
+            closeReasoning();
+
+            if (event.type === "session") {
+              sessionId = event.sessionId;
+              activeState.nativeSessionId = sessionId;
+              this.saveCliRuntimeSession(freshTurn, "claude", cwd, { sessionId });
+              return;
+            }
+            if (event.type === "assistant.delta") {
+              if (modelFirstDeltaMs === undefined) modelFirstDeltaMs = Date.now() - turnStartedAtMs;
+              streamedAssistantText = true;
+              timing?.("output");
+              const delta = drawingV2
+                ? drawingV2.feed(event.delta)
+                : drawing
+                  ? drawing.feed(event.delta)
+                  : event.delta;
+              if (delta) this.appendAssistantDelta(freshTurn, assistantMessageId, delta);
+              return;
+            }
+            if (event.type === "tool.start") {
+              if (claudeFolioPreview && (isFolioPresentToolName(event.name) || isCanvasDrawToolName(event.name) || isCanvasDiagramToolName(event.name))) {
+                if (drawing || drawingV2) timing?.("native");
+                drawing = null;
+                drawingV2 = null;
+                claudeFolioPreview.append(event.index, event.name, "");
+              }
+              return;
+            }
+            if (event.type === "tool.delta") {
+              claudeFolioPreview?.append(event.index, event.name, event.partialJson);
+              return;
+            }
+            if (event.type === "tool.finish") {
+              claudeFolioPreview?.finish(event.index, event.name, event.rawJson);
+              return;
+            }
+            if (event.type === "worker.event") {
+              this.appendConversationRuntimeEvent(freshTurn, event.item);
+            }
+          }
+        );
+      }, (reason) => {
+        this.appendConversationRuntimeEvent(turn, {
+          kind: "status",
+          title: "Claude Code approval mode updated",
+          status: "running",
+          detail: reason
+        });
+      });
+
+      let result = await runRound(prompt.text, isVoiceTurn ? _input.inkReferenceImage : undefined);
+      if ((drawingV2 || drawing) && mcp) {
+        if (result.finalMessage && !streamedAssistantText) {
+          const delta = drawingV2 ? drawingV2.feed(result.finalMessage) : drawing!.feed(result.finalMessage);
+          if (delta) this.appendAssistantDeltaIfRunning(turn.id, assistantMessageId, delta);
+          streamedAssistantText = true;
+        }
+        const review = drawingV2
+          ? await this.commitLiveDrawingV2(turn, drawingV2, mcp.token, timing)
+          : await this.commitLiveDrawing(turn, assistantMessageId, drawing!, mcp.token, timing);
+        drawing = null;
+        drawingV2 = null;
+        if (review) {
+          sessionId = result.sessionId || sessionId;
+          streamedAssistantText = false;
+          result = await runRound(review.prompt, review.image);
+        }
+      }
+
+      const freshTurn = this.store.getTurn(turn.id);
+      if (!freshTurn || (freshTurn.status !== "running" && freshTurn.status !== "awaiting_approval")) return;
+      if (freshTurn.status === "awaiting_approval") throw new Error("Claude Code ended the turn with unanswered tool approvals.");
+      closeReasoning();
+      this.saveCliRuntimeSession(freshTurn, "claude", cwd, {
+        promptState: prompt.state,
+        sessionId: result.sessionId || sessionId,
+        completedAt: new Date().toISOString()
+      });
+      if (result.finalMessage && !streamedAssistantText) this.appendAssistantDelta(freshTurn, assistantMessageId, result.finalMessage);
+      this.appendAssistantDone(freshTurn, assistantMessageId);
+      this.completeTurn(freshTurn.id);
+    } catch (error) {
+      const freshTurn = this.store.getTurn(turn.id);
+      if (!freshTurn || (freshTurn.status !== "running" && freshTurn.status !== "awaiting_approval")) return;
+      this.unwindExternalApprovals(freshTurn);
+      closeReasoning();
+      const message = error instanceof Error ? error.message : "Claude Code runtime failed.";
+      this.appendConversationRuntimeEvent(freshTurn, {
+        kind: "status",
+        title: "Claude Code runtime failed",
+        status: "failed",
+        detail: message
+      });
+      throw error;
+    } finally {
+      claudeFolioPreview?.close();
+      timing?.("end");
+      this.activeCliTurns.delete(turn.id);
+    }
+  }
+
   private async requestCliApproval(
-    turn: ConversationTurn, runtimeMode: "agy" | "pi" | "codex", title: string, body: string, details: Record<string, unknown>, expired?: AbortSignal
+    turn: ConversationTurn, runtimeMode: ConversationCliRuntimeMode, title: string, body: string, details: Record<string, unknown>, expired?: AbortSignal
   ): Promise<"approve" | "deny" | null> {
     const freshTurn = this.store.getTurn(turn.id);
     if (!freshTurn || (freshTurn.status !== "running" && freshTurn.status !== "awaiting_approval")) return null;
     const scope = { sessionId: turn.sessionId, turnId: turn.id, boardId: turn.boardId, agentId: turn.agentId };
     const toolCall = this.store.startToolCall({ ...scope, name: `${runtimeMode}.permission`, toolInput: details });
     if (!toolCall) throw new Error("CLI permission tool call was not created.");
-    const runtimeLabel = runtimeMode === "agy" ? "AGY" : runtimeMode === "codex" ? "Codex" : "Pi";
+    const runtimeLabel = runtimeMode === "agy" ? "AGY" : runtimeMode === "codex" ? "Codex" : runtimeMode === "claude" ? "Claude Code" : "Pi";
     const approval = this.store.createApprovalRequest({
       ...scope,
       toolCallId: toolCall.id,

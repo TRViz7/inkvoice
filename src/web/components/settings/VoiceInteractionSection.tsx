@@ -279,8 +279,8 @@ export function VoiceInteractionSection({
           {models.length === 0 ? (
             <span className="iv-field-hint">
               {zh
-                ? "未配置 API Key 时（如直接使用 Codex / AGY / Pi CLI），自动启用内置本地智能断句（0ms 延迟，免 API Key）。"
-                : "Without an API key (e.g. using Codex / AGY / Pi CLI directly), built-in local smart end-of-turn detection is active automatically."}
+                ? "未配置 API Key 时（如直接使用 Codex / Claude Code / AGY / Pi CLI），自动启用内置本地智能断句（0ms 延迟，免 API Key）。"
+                : "Without an API key (e.g. using Codex / Claude Code / AGY / Pi CLI directly), built-in local smart end-of-turn detection is active automatically."}
             </span>
           ) : null}
         </div>

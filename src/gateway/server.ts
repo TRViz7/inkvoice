@@ -503,7 +503,7 @@ app.get("/mcp/runtime", async (_request, reply) => reply.status(405).header("All
 app.get("/api/runtimes/:mode/capabilities", async (request, reply) => {
   const { mode } = request.params as { mode?: string };
   const { boardId, refresh } = request.query as { boardId?: string; refresh?: string };
-  if (mode !== "inkvoice" && mode !== "agy" && mode !== "codex" && mode !== "pi") {
+  if (mode !== "inkvoice" && mode !== "agy" && mode !== "codex" && mode !== "claude" && mode !== "pi") {
     return reply.status(400).send({ error: "Unsupported runtime mode." });
   }
   const board = boardId ? store.getBoard(boardId) : null;

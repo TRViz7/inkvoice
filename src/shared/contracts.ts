@@ -128,7 +128,7 @@ const editableModelProviderSchema = z.object({
 });
 
 export const mainAgentRuntimeConfigSchema = z.object({
-  mode: z.enum(["inkvoice", "pi", "codex", "agy"]),
+  mode: z.enum(["inkvoice", "pi", "codex", "agy", "claude"]),
   modelId: z.string().trim().min(1).nullable().optional(),
   thinkingEffort: runtimeThinkingEffortSchema.nullable().optional(),
   skipPermissionPrompts: z.boolean().optional()
@@ -212,7 +212,7 @@ export const submitBoardMessageSchema = z.object({
   taskExecutionMode: taskExecutionModeSchema.optional(),
   approvalMode: z.enum(["ask", "auto"]).optional(),
   skipPermissionPrompts: z.boolean().optional(),
-  runtimeMode: z.enum(["inkvoice", "pi", "codex", "agy"]).optional(),
+  runtimeMode: z.enum(["inkvoice", "pi", "codex", "agy", "claude"]).optional(),
   responseMode: z.enum(["text", "voice"]).optional(),
   inkMode: z.enum(inkModes).optional(),
   inkContext: z.string().max(MAX_INK_CONTEXT_CHARS).optional(),
@@ -233,7 +233,7 @@ export const submitSessionMessageSchema = z.object({
   taskExecutionMode: taskExecutionModeSchema.optional(),
   approvalMode: z.enum(["ask", "auto"]).optional(),
   skipPermissionPrompts: z.boolean().optional(),
-  runtimeMode: z.enum(["inkvoice", "pi", "codex", "agy"]).optional(),
+  runtimeMode: z.enum(["inkvoice", "pi", "codex", "agy", "claude"]).optional(),
   responseMode: z.enum(["text", "voice"]).optional(),
   inkMode: z.enum(inkModes).optional(),
   inkContext: z.string().max(MAX_INK_CONTEXT_CHARS).optional(),
@@ -251,7 +251,7 @@ export const createConversationSessionSchema = z.object({
   entrypoint: z.enum(["conversation", "voice", "background_agent"]).optional(),
   createdBy: z.enum(["user", "system", "background_agent"]).optional(),
   title: z.string().min(1).optional(),
-  runtimeMode: z.enum(["inkvoice", "pi", "codex", "agy"]).optional(),
+  runtimeMode: z.enum(["inkvoice", "pi", "codex", "agy", "claude"]).optional(),
   taskExecutionMode: taskExecutionModeSchema.optional()
 });
 
@@ -264,23 +264,23 @@ const runtimePreferenceSchema = z.object({
 
 export const updateConversationSessionSchema = z.object({
   modelSelection: z.object({
-    mode: z.enum(["inkvoice", "pi", "codex", "agy"]),
+    mode: z.enum(["inkvoice", "pi", "codex", "agy", "claude"]),
     modelId: z.string().trim().min(1),
     thinkingEffort: runtimeThinkingEffortSchema.nullable()
   }).optional(),
   agentId: z.string().min(1).optional(),
   title: z.string().trim().min(1).max(96).optional(),
-  runtimeMode: z.enum(["inkvoice", "pi", "codex", "agy"]).optional(),
+  runtimeMode: z.enum(["inkvoice", "pi", "codex", "agy", "claude"]).optional(),
   taskExecutionMode: taskExecutionModeSchema.optional(),
   preferredModelId: z.string().trim().min(1).nullable().optional(),
   thinkingEffort: modelThinkingEffortSchema.nullable().optional(),
-  runtimePreferences: z.partialRecord(z.enum(["inkvoice", "pi", "codex", "agy"]), runtimePreferenceSchema).optional()
+  runtimePreferences: z.partialRecord(z.enum(["inkvoice", "pi", "codex", "agy", "claude"]), runtimePreferenceSchema).optional()
 });
 
 export const globalVoiceSessionSchema = z.object({
   boardId: z.string().min(1).optional(),
   agentId: z.string().min(1).optional(),
-  runtimeMode: z.enum(["inkvoice", "pi", "codex", "agy"]).optional()
+  runtimeMode: z.enum(["inkvoice", "pi", "codex", "agy", "claude"]).optional()
 });
 
 export const resetSessionContextSchema = z.object({
@@ -290,7 +290,7 @@ export const resetSessionContextSchema = z.object({
 
 export const updateSessionApprovalModeSchema = z.object({
   skipPermissionPrompts: z.boolean(),
-  runtimeMode: z.enum(["inkvoice", "pi", "codex", "agy"]).optional(),
+  runtimeMode: z.enum(["inkvoice", "pi", "codex", "agy", "claude"]).optional(),
   approvePending: z.boolean().optional()
 });
 
