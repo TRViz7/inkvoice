@@ -1208,23 +1208,6 @@ export function InkLayout({ view }: { view: VoiceView }) {
                   }
                   rightControls={
                     <div className="ink-dock">
-                      {!voiceActive && modelThinking && (
-                        <div className="ink-replying-pill" role="status" aria-live="polite">
-                          <span className="ink-thinking-dots" aria-hidden="true"><i /><i /><i /></span>
-                          <span>{replyingStatusText}</span>
-                          {view.canInterrupt && (
-                            <button
-                              type="button"
-                              className="ink-replying-stop"
-                              title={view.labels.stopGeneration}
-                              aria-label={view.labels.stopGeneration}
-                              onClick={view.onInterrupt}
-                            >
-                              <Square />
-                            </button>
-                          )}
-                        </div>
-                      )}
                       {view.talkMode && !recordOnly && !live && (
                         <MenuButton className="ink-talk-mode" label={hold ? (zh ? '按住' : 'Hold') : (zh ? '实时' : 'Live')}
                           menuLabel={zh ? '语音模式' : 'Voice mode'} selectedValue={hold ? 'hold' : 'live'}

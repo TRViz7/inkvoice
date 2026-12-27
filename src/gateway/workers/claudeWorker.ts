@@ -53,6 +53,269 @@ const COMPACT_EFFORT_OPTIONS = (["low", "medium", "high"] as const).map((value) 
   label: formatEffortLabel(value)
 }));
 
+interface ClaudeControlModelEntry {
+  value?: string;
+  resolvedModel?: string;
+  displayName?: string;
+  description?: string;
+  supportsEffort?: boolean;
+  supportedEffortLevels?: string[];
+  contextWindow?: number;
+}
+
+function resolveClaudeEffortOptions(levels?: unknown, fallbackCompact = false) {
+  if (Array.isArray(levels)) {
+    const valid = levels
+      .filter((v): v is string => typeof v === "string" && VALID_CLAUDE_EFFORTS.has(v.trim().toLowerCase()))
+      .map((v) => v.trim().toLowerCase());
+    if (valid.length > 0) {
+      return [...new Set(valid)].map((value) => ({ value, label: formatEffortLabel(value) }));
+    }
+  }
+  return fallbackCompact ? COMPACT_EFFORT_OPTIONS : FULL_EFFORT_OPTIONS;
+}
+
+function guessClaudeContextWindow(modelId: string): number {
+  return /haiku/i.test(modelId) ? 200_000 : 1_000_000;
+}
+
+function formatClaudeProviderLabel(value?: string, displayName?: string): string | undefined {
+  const cleanDisplay = displayName?.trim();
+  if (cleanDisplay && cleanDisplay.toLowerCase() !== "default" && !cleanDisplay.toLowerCase().startsWith("default ")) {
+    return cleanDisplay;
+  }
+  const cleanVal = value?.trim();
+  if (!cleanVal || cleanVal.toLowerCase() === "default") return undefined;
+  return cleanVal.charAt(0).toUpperCase() + cleanVal.slice(1);
+}
+
+export function parseClaudeControlCatalog(
+  rawModels: unknown[],
+  settings: { model?: string; effortLevel?: string; env?: Record<string, string> } = {},
+  extraModelIds: string[] = []
+): RuntimeCatalog | null {
+  const entries = rawModels.filter(isRecord) as ClaudeControlModelEntry[];
+  if (!entries.length) return null;
+
+  let defaultResolved: string | undefined;
+  const aliasToResolved = new Map<string, string>();
+  const models: RuntimeModelOption[] = [];
+  const seen = new Set<string>();
+
+  for (const entry of entries) {
+    const value = optionalString(entry.value);
+    const resolved = optionalString(entry.resolvedModel);
+    if (value?.toLowerCase() === "default") {
+      if (resolved) defaultResolved = resolved;
+      continue;
+    }
+    const id = resolved ?? value;
+    if (!id) continue;
+    if (value && resolved) {
+      aliasToResolved.set(value.toLowerCase(), resolved);
+    }
+    if (seen.has(id.toLowerCase())) continue;
+    seen.add(id.toLowerCase());
+
+    const thinkingOptions = entry.supportsEffort === false
+      ? []
+      : resolveClaudeEffortOptions(entry.supportedEffortLevels, /haiku/i.test(id));
+    models.push({
+      id,
+      rawModelId: id,
+      label: id,
+      providerLabel: formatClaudeProviderLabel(value, entry.displayName),
+      description: optionalString(entry.description) ?? null,
+      contextWindow: typeof entry.contextWindow === "number" && entry.contextWindow > 0
+        ? entry.contextWindow
+        : guessClaudeContextWindow(id),
+      supportsThinking: thinkingOptions.length > 0,
+      thinkingOptions,
+      defaultThinkingValue: thinkingOptions.some((o) => o.value === "high")
+        ? "high"
+        : thinkingOptions[0]?.value ?? null
+    });
+  }
+
+  for (const rawId of extraModelIds) {
+    const id = rawId.trim();
+    if (!id || seen.has(id.toLowerCase())) continue;
+    seen.add(id.toLowerCase());
+    const thinkingOptions = resolveClaudeEffortOptions(undefined, /haiku/i.test(id));
+    models.push({
+      id,
+      rawModelId: id,
+      label: id,
+      providerLabel: /opus/i.test(id) ? "Opus" : /sonnet/i.test(id) ? "Sonnet" : /haiku/i.test(id) ? "Haiku" : "Claude",
+      description: "Available via configured Anthropic API endpoint",
+      contextWindow: guessClaudeContextWindow(id),
+      supportsThinking: true,
+      thinkingOptions,
+      defaultThinkingValue: thinkingOptions.some((o) => o.value === "high") ? "high" : thinkingOptions[0]?.value ?? null
+    });
+  }
+
+  if (!models.length) return null;
+
+  const configuredModel =
+    optionalString(process.env.ANTHROPIC_MODEL) ??
+    optionalString(settings.model) ??
+    optionalString(settings.env?.ANTHROPIC_MODEL);
+
+  let defaultModelId =
+    (defaultResolved && models.find((m) => m.id.toLowerCase() === defaultResolved!.toLowerCase())?.id) ??
+    models[0]!.id;
+
+  if (configuredModel) {
+    const mapped = aliasToResolved.get(configuredModel.toLowerCase()) ?? configuredModel;
+    const found = models.find((m) => m.id.toLowerCase() === mapped.toLowerCase());
+    if (found) {
+      defaultModelId = found.id;
+    } else {
+      models.unshift({
+        id: configuredModel,
+        rawModelId: configuredModel,
+        label: configuredModel,
+        providerLabel: "Default",
+        description: "Configured default in Claude Code settings",
+        contextWindow: guessClaudeContextWindow(configuredModel),
+        supportsThinking: true,
+        thinkingOptions: FULL_EFFORT_OPTIONS,
+        defaultThinkingValue: "high"
+      });
+      defaultModelId = configuredModel;
+    }
+  }
+
+  const configuredEffort = (
+    optionalString(process.env.CLAUDE_CODE_EFFORT_LEVEL) ??
+    optionalString(settings.effortLevel) ??
+    optionalString(settings.env?.CLAUDE_CODE_EFFORT_LEVEL)
+  )?.toLowerCase();
+
+  const selectedModel = models.find((item) => item.id === defaultModelId) ?? models[0]!;
+  const defaultThinkingValue =
+    configuredEffort && selectedModel.thinkingOptions.some((option) => option.value === configuredEffort)
+      ? configuredEffort
+      : selectedModel.defaultThinkingValue ?? "high";
+
+  return {
+    models,
+    defaultModelId,
+    defaultThinkingValue,
+    extraOptions: []
+  };
+}
+
+function probeClaudeControlModels(cwd?: string, timeoutMs = 6_000): Promise<unknown[] | null> {
+  return new Promise((resolve) => {
+    let child: ChildProcessByStdio<Writable, Readable, Readable>;
+    try {
+      child = spawnClaude(
+        [
+          "-p",
+          "--input-format",
+          "stream-json",
+          "--output-format",
+          "stream-json",
+          "--verbose",
+          "--strict-mcp-config",
+          "--no-session-persistence"
+        ],
+        { cwd }
+      );
+    } catch {
+      resolve(null);
+      return;
+    }
+
+    let settled = false;
+    const finish = (models: unknown[] | null) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      try {
+        child.kill("SIGTERM");
+      } catch {
+        // Ignore already-exited child.
+      }
+      resolve(models);
+    };
+
+    const timer = setTimeout(() => finish(null), timeoutMs);
+    timer.unref?.();
+
+    const rl = createInterface({ input: child.stdout, crlfDelay: Infinity });
+    rl.on("line", (line) => {
+      if (!line.trim()) return;
+      try {
+        const msg = JSON.parse(line) as unknown;
+        if (!isRecord(msg) || msg.type !== "control_response") return;
+        const outer = isRecord(msg.response) ? msg.response : null;
+        const inner = outer && isRecord(outer.response) ? outer.response : null;
+        const models = inner && Array.isArray(inner.models) ? inner.models : null;
+        finish(models);
+      } catch {
+        // Ignore non-JSON lines.
+      }
+    });
+
+    child.stderr.resume();
+    child.stdin.on("error", () => finish(null));
+    child.once("error", () => finish(null));
+    child.once("close", () => finish(null));
+
+    child.stdin.write(
+      `${JSON.stringify({ type: "control_request", request_id: "inkvoice-init", request: { subtype: "initialize" } })}\n`
+    );
+    child.stdin.end();
+  });
+}
+
+async function fetchConfiguredAnthropicModels(
+  settings: { env?: Record<string, string> }
+): Promise<string[]> {
+  if (process.env.VITEST) return [];
+  const baseUrl = optionalString(process.env.ANTHROPIC_BASE_URL) ?? optionalString(settings.env?.ANTHROPIC_BASE_URL);
+  const token =
+    optionalString(process.env.ANTHROPIC_AUTH_TOKEN) ??
+    optionalString(process.env.ANTHROPIC_API_KEY) ??
+    optionalString(settings.env?.ANTHROPIC_AUTH_TOKEN) ??
+    optionalString(settings.env?.ANTHROPIC_API_KEY);
+  if (!baseUrl || !token) return [];
+
+  const normalized = baseUrl.replace(/\/+$/, "");
+  const url = normalized.endsWith("/v1") ? `${normalized}/models` : `${normalized}/v1/models`;
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 2_500);
+  timer.unref?.();
+  try {
+    const res = await fetch(url, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "x-api-key": token,
+        "anthropic-version": "2023-06-01",
+        Accept: "application/json"
+      },
+      signal: abort.signal
+    });
+    if (!res.ok) return [];
+    const json = (await res.json()) as unknown;
+    const rows = isRecord(json) && Array.isArray(json.data) ? json.data : [];
+    const ids: string[] = [];
+    for (const row of rows) {
+      if (!isRecord(row)) continue;
+      const id = optionalString(row.id);
+      if (id && /^claude-/i.test(id)) ids.push(id);
+    }
+    return ids;
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function isRecord(value: unknown): value is JsonObject {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
@@ -154,13 +417,50 @@ function readClaudeSettings(): { model?: string; effortLevel?: string; env: Reco
   }
 }
 
-export function buildClaudeCatalog(settings: { model?: string; effortLevel?: string; env?: Record<string, string> } = {}): RuntimeCatalog {
+export function buildClaudeCatalog(
+  settings: { model?: string; effortLevel?: string; env?: Record<string, string> } = {},
+  extraModelIds: string[] = []
+): RuntimeCatalog {
   const models: RuntimeModelOption[] = [
+    {
+      id: "claude-opus-4-6",
+      rawModelId: "claude-opus-4-6",
+      label: "claude-opus-4-6",
+      providerLabel: "Opus",
+      description: "Claude Opus 4.6 via Claude Code CLI",
+      contextWindow: 1_000_000,
+      supportsThinking: true,
+      thinkingOptions: FULL_EFFORT_OPTIONS,
+      defaultThinkingValue: "high"
+    },
+    {
+      id: "claude-sonnet-4-6",
+      rawModelId: "claude-sonnet-4-6",
+      label: "claude-sonnet-4-6",
+      providerLabel: "Sonnet",
+      description: "Claude Sonnet 4.6 via Claude Code CLI",
+      contextWindow: 1_000_000,
+      supportsThinking: true,
+      thinkingOptions: FULL_EFFORT_OPTIONS,
+      defaultThinkingValue: "high"
+    },
+    {
+      id: "claude-haiku-4-5",
+      rawModelId: "claude-haiku-4-5",
+      label: "claude-haiku-4-5",
+      providerLabel: "Haiku",
+      description: "Claude Haiku 4.5 via Claude Code CLI",
+      contextWindow: 200_000,
+      supportsThinking: true,
+      thinkingOptions: COMPACT_EFFORT_OPTIONS,
+      defaultThinkingValue: "medium"
+    },
     {
       id: "sonnet",
       rawModelId: "sonnet",
-      label: "Claude Sonnet",
-      description: "Latest Claude Sonnet via Claude Code CLI",
+      label: "sonnet (latest)",
+      providerLabel: "Alias",
+      description: "Latest Claude Sonnet alias via Claude Code CLI",
       contextWindow: 1_000_000,
       supportsThinking: true,
       thinkingOptions: FULL_EFFORT_OPTIONS,
@@ -169,8 +469,9 @@ export function buildClaudeCatalog(settings: { model?: string; effortLevel?: str
     {
       id: "opus",
       rawModelId: "opus",
-      label: "Claude Opus",
-      description: "Latest Claude Opus via Claude Code CLI",
+      label: "opus (latest)",
+      providerLabel: "Alias",
+      description: "Latest Claude Opus alias via Claude Code CLI",
       contextWindow: 1_000_000,
       supportsThinking: true,
       thinkingOptions: FULL_EFFORT_OPTIONS,
@@ -179,8 +480,9 @@ export function buildClaudeCatalog(settings: { model?: string; effortLevel?: str
     {
       id: "haiku",
       rawModelId: "haiku",
-      label: "Claude Haiku",
-      description: "Fastest Claude Haiku via Claude Code CLI",
+      label: "haiku (latest)",
+      providerLabel: "Alias",
+      description: "Latest Claude Haiku alias via Claude Code CLI",
       contextWindow: 200_000,
       supportsThinking: true,
       thinkingOptions: COMPACT_EFFORT_OPTIONS,
@@ -188,24 +490,43 @@ export function buildClaudeCatalog(settings: { model?: string; effortLevel?: str
     }
   ];
 
+  const seen = new Set(models.map((m) => m.id.toLowerCase()));
+  for (const rawId of extraModelIds) {
+    const id = rawId.trim();
+    if (!id || seen.has(id.toLowerCase())) continue;
+    seen.add(id.toLowerCase());
+    const thinkingOptions = resolveClaudeEffortOptions(undefined, /haiku/i.test(id));
+    models.push({
+      id,
+      rawModelId: id,
+      label: id,
+      providerLabel: /opus/i.test(id) ? "Opus" : /sonnet/i.test(id) ? "Sonnet" : /haiku/i.test(id) ? "Haiku" : "Claude",
+      description: "Available via configured Anthropic API endpoint",
+      contextWindow: guessClaudeContextWindow(id),
+      supportsThinking: true,
+      thinkingOptions,
+      defaultThinkingValue: thinkingOptions.some((o) => o.value === "high") ? "high" : thinkingOptions[0]?.value ?? null
+    });
+  }
+
   const configuredModel =
     optionalString(process.env.ANTHROPIC_MODEL) ??
     optionalString(settings.model) ??
     optionalString(settings.env?.ANTHROPIC_MODEL);
 
-  let defaultModelId = "sonnet";
+  let defaultModelId = "claude-sonnet-4-6";
   if (configuredModel) {
     const lower = configuredModel.toLowerCase();
-    const aliasMatch = models.find((item) => item.id === lower);
-    if (aliasMatch) {
-      defaultModelId = aliasMatch.id;
+    const match = models.find((item) => item.id.toLowerCase() === lower);
+    if (match) {
+      defaultModelId = match.id;
     } else {
       models.unshift({
         id: configuredModel,
         rawModelId: configuredModel,
         label: configuredModel,
         description: "Configured default in Claude Code settings",
-        contextWindow: 200_000,
+        contextWindow: guessClaudeContextWindow(configuredModel),
         supportsThinking: true,
         thinkingOptions: FULL_EFFORT_OPTIONS,
         defaultThinkingValue: "high"
@@ -343,7 +664,16 @@ export class ClaudeWorkerAdapter {
       throw new Error("Claude Code CLI is installed but not signed in. Run `claude auth login` or configure ANTHROPIC_API_KEY.");
     }
 
-    return buildClaudeCatalog(settings);
+    const [controlModels, apiModels] = await Promise.all([
+      probeClaudeControlModels(cwd),
+      fetchConfiguredAnthropicModels(settings)
+    ]);
+    if (controlModels && controlModels.length > 0) {
+      const parsed = parseClaudeControlCatalog(controlModels, settings, apiModels);
+      if (parsed) return parsed;
+    }
+
+    return buildClaudeCatalog(settings, apiModels);
   }
 
   async runTurn(

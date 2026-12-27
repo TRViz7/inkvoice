@@ -2,7 +2,7 @@ import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { buildClaudeCatalog, ClaudeWorkerAdapter, type ClaudeWorkerEvent } from "../workers/claudeWorker.js";
+import { buildClaudeCatalog, ClaudeWorkerAdapter, parseClaudeControlCatalog, type ClaudeWorkerEvent } from "../workers/claudeWorker.js";
 
 function createFakeClaudeCli(scriptBody: string) {
   const dir = mkdtempSync(join(tmpdir(), "inkvoice-claude-cli-"));
@@ -40,7 +40,7 @@ process.stdin.on("end", () => {
 }
 
 describe("ClaudeWorkerAdapter", () => {
-  it("detects Claude Code CLI version, auth status, and configured default model", async () => {
+  it("detects Claude Code CLI version, auth status, and live concrete models from control_request initialize", async () => {
     const configDir = mkdtempSync(join(tmpdir(), "inkvoice-claude-cfg-"));
     writeFileSync(join(configDir, "settings.json"), JSON.stringify({ model: "opus", effortLevel: "max" }), "utf8");
     const cli = createFakeClaudeCli(`
@@ -52,6 +52,24 @@ describe("ClaudeWorkerAdapter", () => {
         console.log(JSON.stringify({ loggedIn: true, authMethod: "oauth_token" }));
         process.exit(0);
       }
+      if (args.includes("--input-format")) {
+        console.log(JSON.stringify({
+          type: "control_response",
+          response: {
+            subtype: "success",
+            request_id: "inkvoice-init",
+            response: {
+              models: [
+                { value: "default", resolvedModel: "claude-opus-5-6", displayName: "Default", supportsEffort: true, supportedEffortLevels: ["low", "medium", "high", "xhigh", "max"] },
+                { value: "opus", resolvedModel: "claude-opus-5-6", displayName: "Opus", supportsEffort: true, supportedEffortLevels: ["low", "medium", "high", "xhigh", "max"] },
+                { value: "sonnet", resolvedModel: "claude-sonnet-5-6", displayName: "Sonnet", supportsEffort: true, supportedEffortLevels: ["low", "medium", "high", "xhigh", "max"] },
+                { value: "haiku", resolvedModel: "claude-haiku-5-5", displayName: "Haiku", supportsEffort: true, supportedEffortLevels: ["low", "medium", "high"] }
+              ]
+            }
+          }
+        }));
+        process.exit(0);
+      }
     `);
     vi.stubEnv("INKVOICE_CLAUDE_BIN", cli.binary);
     vi.stubEnv("CLAUDE_CONFIG_DIR", configDir);
@@ -61,9 +79,9 @@ describe("ClaudeWorkerAdapter", () => {
     try {
       const adapter = new ClaudeWorkerAdapter();
       const caps = await adapter.getCapabilities(cli.cwd);
-      expect(caps.defaultModelId).toBe("opus");
+      expect(caps.defaultModelId).toBe("claude-opus-5-6");
       expect(caps.defaultThinkingValue).toBe("max");
-      expect(caps.models.map((m) => m.id)).toEqual(["sonnet", "opus", "haiku"]);
+      expect(caps.models.map((m) => m.id)).toEqual(["claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"]);
     } finally {
       vi.unstubAllEnvs();
       cli.cleanup();
@@ -163,10 +181,20 @@ describe("ClaudeWorkerAdapter", () => {
     }
   });
 
-  it("prepends custom configured model IDs in buildClaudeCatalog", () => {
+  it("prepends custom configured model IDs in buildClaudeCatalog and merges extra API models in parseClaudeControlCatalog", () => {
     const catalog = buildClaudeCatalog({ model: "claude-sonnet-4-6", effortLevel: "medium" });
     expect(catalog.defaultModelId).toBe("claude-sonnet-4-6");
     expect(catalog.defaultThinkingValue).toBe("medium");
-    expect(catalog.models[0]?.id).toBe("claude-sonnet-4-6");
+    expect(catalog.models.map((m) => m.id)).toContain("claude-opus-4-6");
+
+    const parsed = parseClaudeControlCatalog(
+      [
+        { value: "default", resolvedModel: "claude-sonnet-4-6" },
+        { value: "sonnet", resolvedModel: "claude-sonnet-4-6", displayName: "Sonnet", supportedEffortLevels: ["low", "high"] }
+      ],
+      {},
+      ["claude-opus-4-6", "claude-sonnet-4-6"]
+    );
+    expect(parsed?.models.map((m) => m.id)).toEqual(["claude-sonnet-4-6", "claude-opus-4-6"]);
   });
 });

@@ -1658,7 +1658,7 @@ describe("VoiceHomePage layouts", () => {
 
     expect(view.host.querySelector(".ink-voice-card.is-replying")).not.toBeNull();
     expect(view.host.querySelector(".ink-voice-card-head .ink-thinking-dots")).not.toBeNull();
-    expect(view.host.querySelector(".ink-composer-actions .ink-replying-pill .ink-thinking-dots")).not.toBeNull();
+    expect(view.host.querySelector(".ink-replying-pill")).toBeNull();
 
     // Phase 2: assistant starts streaming text — 3 dots MUST NOT disappear while turn is still active!
     act(() => {
@@ -1680,7 +1680,7 @@ describe("VoiceHomePage layouts", () => {
     expect(view.host.querySelector(".ink-voice-card.is-replying")).not.toBeNull();
     expect(view.host.querySelector(".ink-voice-card-head .ink-thinking-dots")).not.toBeNull();
     expect(view.host.querySelector(".ink-voice-card-head .ink-thinking")?.textContent).toContain("正在回复中");
-    expect(view.host.querySelector(".ink-composer-actions .ink-replying-pill")).not.toBeNull();
+    expect(view.host.querySelector(".ink-replying-pill")).toBeNull();
 
     // Phase 3: turn completes -> dots & replying pill cleanly disappear
     act(() => {
@@ -1699,7 +1699,6 @@ describe("VoiceHomePage layouts", () => {
     });
     expect(view.host.querySelector(".ink-voice-card.is-replying")).toBeNull();
     expect(view.host.querySelector(".ink-voice-card-head .ink-thinking-dots")).toBeNull();
-    expect(view.host.querySelector(".ink-composer-actions .ink-replying-pill")).toBeNull();
     view.unmount();
   });
 
