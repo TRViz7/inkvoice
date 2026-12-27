@@ -286,8 +286,22 @@ export class CodexWorkerAdapter {
           }
 
           if (method === "error") {
-            flushMessageDeltaBuffer();
             const messageText = turnErrorFromParams(params) ?? "Codex app-server reported an error.";
+            const willRetry = params.willRetry === true || /^reconnecting\b/i.test(messageText.trim());
+            if (willRetry) {
+              onEvent({
+                type: "item.completed",
+                item: {
+                  kind: "status",
+                  title: "Codex reconnecting",
+                  status: "running",
+                  detail: messageText,
+                  metadata: { threadId, turnId: turnId ?? activeTurnId, willRetry: true }
+                }
+              });
+              return;
+            }
+            flushMessageDeltaBuffer();
             settled = true;
             unsubscribe();
             reject(new Error(messageText));
@@ -740,6 +754,9 @@ export function normalizeCodexJsonEvent(raw: unknown): WorkerEvent {
   }
   if (type === "turn.failed" || type === "turn.error" || type === "error") {
     const error = textFromPayload(payload) ?? "Codex turn failed.";
+    if (payload.willRetry === true || /^reconnecting\b/i.test(error.trim())) {
+      return { type: "item.completed", item: { kind: "status", title: "Codex reconnecting", status: "running", detail: error, metadata: payload } };
+    }
     return { type: "turn.failed", item: { kind: "status", title: "Turn failed", status: "failed", detail: error, metadata: payload }, error };
   }
 

@@ -183,3 +183,39 @@ it("avoids merging runtime HTTP url onto an existing stdio mcp_servers.inkvoice 
     cli.cleanup();
   }
 });
+
+it("keeps the turn alive through retryable Reconnecting error notifications and completes normally", async () => {
+  const cli = runtimeCliFixture(`
+    switch (request.method) {
+      case 'initialize': rpc(request.id, {}); break;
+      case 'thread/start': rpc(request.id, { thread: { id: 'thread-retry' } }); break;
+      case 'turn/start':
+        rpc(request.id, { turn: { id: 'turn-retry' } });
+        send({ method: 'error', params: { threadId: 'thread-retry', turnId: 'turn-retry', error: { message: 'Reconnecting... 1/5' }, willRetry: true } });
+        send({ method: 'error', params: { threadId: 'thread-retry', turnId: 'turn-retry', error: { message: 'Reconnecting... 2/5' }, willRetry: true } });
+        send({ method: 'item/agentMessage/delta', params: { threadId: 'thread-retry', turnId: 'turn-retry', delta: 'Recovered cleanly!' } });
+        send({ method: 'turn/completed', params: { threadId: 'thread-retry', turn: { id: 'turn-retry', status: 'completed' } } });
+        process.stdin.destroy();
+        break;
+    }
+  `);
+  vi.stubEnv("INKVOICE_CODEX_BIN", cli.binary);
+  try {
+    const adapter = new CodexWorkerAdapter();
+    const statuses: string[] = [];
+    const result = await adapter.start("worker-retry", {
+      cwd: cli.cwd,
+      prompt: "draw",
+      model: "codex-native"
+    }, (event) => {
+      if (event.item.title === "Codex reconnecting" && event.item.detail) {
+        statuses.push(event.item.detail);
+      }
+    });
+    expect(statuses).toEqual(["Reconnecting... 1/5", "Reconnecting... 2/5"]);
+    expect(result.finalMessage).toBe("Recovered cleanly!");
+  } finally {
+    vi.unstubAllEnvs();
+    cli.cleanup();
+  }
+});
