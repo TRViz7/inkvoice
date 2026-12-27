@@ -1,130 +1,134 @@
 # InkVoice
 
-**给你的 AI Agent 配一块实时手绘白板（可选语音对话）。**
+<p align="left">
+  <b>English</b> · <a href="./README.zh-CN.md">简体中文</a>
+</p>
 
-InkVoice 是一个轻量、开源的手绘白板与 MCP 服务：既可以直接接入你本机已有的 **Antigravity、Codex CLI、Claude Code、Claude Desktop、Cursor**（**零 API Key、零语音配置，装好即画**），也自带独立网页工作台、可选实时语音交互与 `@inkvoice/sdk`。
+**Give your AI Agent a live hand-drawn whiteboard (optional voice).**
 
-Agent 在白板上实时落笔成图 → 你在浏览器白板上直接拖拽、涂改、圈注、写备注 → 点击 **「完成并交给 Agent」**（或由 Agent 调用 `canvas_snapshot`），把最新画面（多模态 PNG 截图 + 结构化场景 JSON + SVG + 本地导出路径）交回给 Agent 继续工作。
+InkVoice is a lightweight, open-source hand-drawn whiteboard and MCP server. Connect it directly to **Antigravity, Codex CLI, Claude Code, Claude Desktop, or Cursor** (**zero API keys, zero voice setup — install and draw immediately**), or use the built-in web workbench, optional real-time voice dialogue, and `@inkvoice/sdk`.
 
-## 真实画作与逐笔运笔展示（附复现提示词）
+Your agent draws stroke-by-stroke on the live canvas → you drag, sketch, circle, and annotate right in the browser → click **"Done & Hand Back to Agent"** (or have the agent call `canvas_snapshot`) to return the updated board (multimodal PNG screenshot + structured scene JSON + SVG + local export path) back to your agent.
 
-以下全部为 AI 通过 InkVoice Canvas V2 工具实时绘制的真实作品（完整保留原始笔顺动画、笔锋压感、水墨晕染与淡彩铺底，源文件位于 [`examples/`](./examples)）。虽然平时由 AI 自动选择最合适的风格，但如果你想精准复现某种笔触与画风，直接把每张作品下方的 **复现提示词** 发给 AI 即可：
+## Real Drawings & Stroke-by-Stroke Showcase (with Reproducible Prompts)
+
+Every artwork below was drawn live by an AI agent via InkVoice Canvas V2 tools—preserving original stroke order, pen pressure, ink wash layering, and watercolor shading (source files in [`examples/`](./examples)). While agents choose an appropriate style automatically, you can reproduce any specific brushwork or aesthetic by sending the **Reproducible Prompt** beneath each piece:
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <p align="center"><img src="./docs/showcase/ink-wash-landscape.webp" alt="雨歇江山 · 水墨晕染逐笔绘制演示" width="100%" /></p>
-      <b>雨歇江山 · 水墨晕染（<code>wash</code>）</b><br />
-      <sub><a href="./examples/ink-wash-landscape.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/ink-wash-landscape.png">高清成品 PNG</a></sub>
+      <p align="center"><img src="./docs/showcase/ink-wash-landscape.webp" alt="Ink Wash Landscape — stroke-by-stroke animation" width="100%" /></p>
+      <b>Ink Wash Landscape (<code>wash</code>)</b><br />
+      <sub><a href="./examples/ink-wash-landscape.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/ink-wash-landscape.png">Full-Res PNG</a></sub>
       <br /><br />
-      <sub><b>复现提示词：</b><code>画一幅中国水墨山水画《雨歇江山》：采用 wash 水墨风格，远山用低透明度淡墨晕染并留白出山腰云雾，中景画错落墨山与水岸树影，江面画一叶孤舟与淡淡水波倒影，右上角竖排题写「雨歇江山」并落一枚朱砂方印。</code></sub>
+      <sub><b>Reproducible Prompt:</b> <code>Draw a traditional Chinese ink-wash landscape titled "雨歇江山" in wash style: use low-opacity pale ink washes for distant mountains with blank negative space for valley mist, layered dark ink peaks and riverside trees in the midground, a lone boat with soft ripples on the river, vertical calligraphy in the top-right corner, and a small vermilion seal stamp.</code></sub>
     </td>
     <td width="50%" valign="top">
-      <p align="center"><img src="./docs/showcase/bamboo-shadow.webp" alt="竹影 · 东方水墨写意逐笔绘制演示" width="100%" /></p>
-      <b>竹影 · 墨竹写意 + 淡影留白（<code>ink</code> · 人文科技纸）</b><br />
-      <sub><a href="./examples/bamboo-shadow.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/bamboo-shadow.png">高清成品 PNG</a></sub>
+      <p align="center"><img src="./docs/showcase/bamboo-shadow.webp" alt="Bamboo Shadow — minimalist ink wash animation" width="100%" /></p>
+      <b>Bamboo Shadow · Minimalist Ink &amp; Negative Space (<code>ink</code> · Humanist Tech Paper)</b><br />
+      <sub><a href="./examples/bamboo-shadow.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/bamboo-shadow.png">Full-Res PNG</a></sub>
       <br /><br />
-      <sub><b>复现提示词：</b><code>画一幅极简东方水墨写意《竹影》：画面留白为主，从左下向右上方斜出一竿墨竹，用带笔锋压感的深青墨笔触写出细劲竹节与尖锐修长的竹叶，背后以极低透明度的淡墨叠画一层若有若无的墙面竹影，右下角点一片随风飘落的孤叶并盖一枚小巧朱砂方印。</code></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <p align="center"><img src="./docs/showcase/calligraphy-wordmark.webp" alt="Parlio 艺术字标 · 钢笔压感与水彩扫晕逐笔绘制演示" width="100%" /></p>
-      <b>Parlio 艺术字标 · 钢笔压感 + 水彩底晕（<code>pen</code> + <code>wash</code>）</b><br />
-      <sub><a href="./examples/calligraphy-wordmark.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/calligraphy-wordmark.png">高清成品 PNG</a></sub>
-      <br /><br />
-      <sub><b>复现提示词：</b><code>设计一个手写连笔艺术字标「parlio」：主字用带压感粗细变化的钢笔笔触（pen + pressure）写出流畅连笔与起收锋，i 字母上方点一抹朱砂火苗点缀，背景叠加淡青灰水彩扫晕（wash）和两道纤细暖金装饰弧线，右下角配小方印。</code></sub>
-    </td>
-    <td width="50%" valign="top">
-      <p align="center"><img src="./docs/showcase/pelican-bicycle-iphone.webp" alt="iPhone 锁屏 · 鹈鹕骑单车彩绘逐笔绘制演示" width="100%" /></p>
-      <b>鹈鹕骑单车 · 彩绘插画与 UI（<code>precision</code> + <code>wash</code>）</b><br />
-      <sub><a href="./examples/pelican-bicycle-iphone.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/pelican-bicycle-iphone.png">高清成品 PNG</a></sub>
-      <br /><br />
-      <sub><b>复现提示词：</b><code>画一部竖屏 iPhone 锁屏界面，壁纸是「一只鹈鹕骑着复古单车沿着海岸线骑行」的彩绘插画：上方保留灵动岛与 8:20 锁屏时钟，背景用 wash 淡彩铺出蓝天、白云、远海与沙滩，前景用精细钢笔描边搭配色块分层绘制鹈鹕、车架与辐条。</code></sub>
+      <sub><b>Reproducible Prompt:</b> <code>Draw a minimalist Eastern ink-wash painting "Bamboo Shadow (竹影)": leave generous clean negative space, sweep a diagonal ink bamboo culm from bottom-left to top-right with crisp nodes and sharp slender leaves using pressure-sensitive deep teal-ink strokes, layer a faint low-opacity wall bamboo shadow behind it, and finish with a single drifting leaf and a small vermilion chop seal at bottom-right.</code></sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <p align="center"><img src="./docs/showcase/isometric-gear.webp" alt="直齿圆柱齿轮 · 正等轴测 CAD 手绘逐笔绘制演示" width="100%" /></p>
-      <b>直齿圆柱齿轮 · 机械压感 CAD（<code>fountain</code> + <code>pencil</code> · 人文科技纸）</b><br />
-      <sub><a href="./examples/isometric-gear.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/isometric-gear.png">高清成品 PNG</a></sub>
+      <p align="center"><img src="./docs/showcase/calligraphy-wordmark.webp" alt="Parlio Calligraphy Wordmark — fountain pen pressure and watercolor wash" width="100%" /></p>
+      <b>Parlio Wordmark · Pen Pressure + Watercolor Wash (<code>pen</code> + <code>wash</code>)</b><br />
+      <sub><a href="./examples/calligraphy-wordmark.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/calligraphy-wordmark.png">Full-Res PNG</a></sub>
       <br /><br />
-      <sub><b>复现提示词：</b><code>用正等轴测视角画一个直齿圆柱齿轮的机械手绘 CAD 工程图：用带轻压感的钢笔（fountain/pen）勾勒完整 3D 外齿廓、齿厚立面、中央轮毂、减重孔与带键槽的内孔，再用淡色铅笔（pencil）补全轴测中心线与分度圆参考线。</code></sub>
+      <sub><b>Reproducible Prompt:</b> <code>Design a cursive handwritten calligraphy wordmark "parlio": write flowing connected letters with pressure-varied pen strokes (pen + pressure), dot the "i" with a vermilion flame accent, layer a soft slate-blue watercolor wash and two delicate warm-gold arcs behind it, and sign bottom-right with a small square seal.</code></sub>
     </td>
     <td width="50%" valign="top">
-      <p align="center"><img src="./docs/showcase/sketch-retro-pc-cottage.webp" alt="复古电脑与小屋 · 铅笔素描加淡彩晕染逐笔绘制演示" width="100%" /></p>
-      <b>复古电脑与小屋 · 铅笔素描 + 淡彩晕染（<code>sketch</code> + <code>wash</code>）</b><br />
-      <sub><a href="./examples/sketch-retro-pc-cottage.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/sketch-retro-pc-cottage.png">高清成品 PNG</a></sub>
+      <p align="center"><img src="./docs/showcase/pelican-bicycle-iphone.webp" alt="Pelican Riding a Bicycle iPhone Lock Screen — color illustration" width="100%" /></p>
+      <b>Pelican on a Bicycle · Illustrated UI Mockup (<code>precision</code> + <code>wash</code>)</b><br />
+      <sub><a href="./examples/pelican-bicycle-iphone.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/pelican-bicycle-iphone.png">Full-Res PNG</a></sub>
       <br /><br />
-      <sub><b>复现提示词：</b><code>在白板上左右并排画两幅温暖的铅笔淡彩手绘插画：左边是一台带 CRT 显示器、立式主机、键盘和鼠标的复古台式电脑并标注部件名，右边是一座冒着炊烟的小木屋与栅栏；用 pencil 铅笔柔和勾线，再叠加低饱和度暖黄与浅褐 wash 轻晕上色。</code></sub>
+      <sub><b>Reproducible Prompt:</b> <code>Draw a vertical iPhone lock screen whose wallpaper is a coastal illustration of a pelican riding a vintage bicycle along the shoreline: include the Dynamic Island and an 8:20 lock-screen clock at the top, lay down sky, clouds, sea, and beach in soft wash layers, and draw the pelican, bike frame, and wheel spokes with crisp precision strokes and layered fills.</code></sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <p align="center"><img src="./docs/showcase/inkvoice-mascot.webp" alt="InkVoice 语音白板助手 · 原创角色插画逐笔绘制演示" width="100%" /></p>
-      <b>InkVoice 语音白板助手 · 角色插画 + 柔彩光晕（<code>ink</code> + <code>wash</code>）</b><br />
-      <sub><a href="./examples/inkvoice-mascot.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/inkvoice-mascot.png">高清成品 PNG</a></sub>
+      <p align="center"><img src="./docs/showcase/isometric-gear.webp" alt="Isometric Spur Gear — CAD pen & pencil technical drawing" width="100%" /></p>
+      <b>Isometric Spur Gear · Technical CAD Drawing (<code>fountain</code> + <code>pencil</code> · Humanist Tech Paper)</b><br />
+      <sub><a href="./examples/isometric-gear.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/isometric-gear.png">Full-Res PNG</a></sub>
       <br /><br />
-      <sub><b>复现提示词：</b><code>画一个可爱的 AI 语音白板助手机器人半身角色插画：戴着蓝色耳麦、屏幕脸上露出弯弯笑眼、身穿深蓝西装外套、右手握着钢笔划出蓝色弧线与星光，背后叠加柔和的浅蓝圆形 wash 光晕，外轮廓用清晰钢笔描边，底部居中标注「InkVoice · 语音白板助手」。</code></sub>
+      <sub><b>Reproducible Prompt:</b> <code>Draw an isometric mechanical CAD illustration of a spur gear: use light-pressure fountain/pen strokes for the 3D outer involute teeth, face-width depth walls, central hub, lightening holes, and keyed bore, then add faint pencil isometric centerlines and pitch-circle construction lines.</code></sub>
     </td>
     <td width="50%" valign="top">
-      <p align="center"><img src="./docs/showcase/mcp-architecture.webp" alt="InkVoice MCP 实时协作架构逐笔绘制演示" width="100%" /></p>
-      <b>MCP 实时协作架构（<code>canvas_diagram</code> · 人文科技纸）</b><br />
-      <sub><a href="./examples/mcp-architecture.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/mcp-architecture.png">高清成品 PNG</a></sub>
+      <p align="center"><img src="./docs/showcase/sketch-retro-pc-cottage.webp" alt="Retro PC & Cottage — pencil sketch with light watercolor wash" width="100%" /></p>
+      <b>Retro PC &amp; Cottage · Pencil Sketch + Soft Wash (<code>sketch</code> + <code>wash</code>)</b><br />
+      <sub><a href="./examples/sketch-retro-pc-cottage.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/sketch-retro-pc-cottage.png">Full-Res PNG</a></sub>
       <br /><br />
-      <sub><b>复现提示词：</b><code>用架构图（canvas_diagram）画出 InkVoice MCP 实时协作闭环：上方分区「Agent 实时绘图链路」包含 AI Agents → MCP 网关 → Canvas V2；下方分区「人机协同修改闭环」包含手绘白板 → 人类圈注 → 快照交回，并连回 AI Agents 形成多模态闭环。</code></sub>
+      <sub><b>Reproducible Prompt:</b> <code>Draw two warm pencil-and-wash illustrations side by side: on the left, a retro desktop computer with CRT monitor, tower, keyboard, mouse, and part labels; on the right, a cozy wooden cottage with chimney smoke and fence. Sketch softly with pencil lines and tint with muted warm yellow and light brown watercolor washes.</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p align="center"><img src="./docs/showcase/inkvoice-mascot.webp" alt="InkVoice Mascot — character illustration with soft halo wash" width="100%" /></p>
+      <b>InkVoice Mascot · Character Illustration + Soft Halo (<code>ink</code> + <code>wash</code>)</b><br />
+      <sub><a href="./examples/inkvoice-mascot.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/inkvoice-mascot.png">Full-Res PNG</a></sub>
+      <br /><br />
+      <sub><b>Reproducible Prompt:</b> <code>Draw a friendly half-body AI whiteboard robot mascot wearing blue headphones, smiling crescent eyes on a screen face, and a navy blazer, holding a fountain pen sketching a blue arc and sparkles. Layer a soft circular sky-blue wash halo behind it, outline cleanly in ink, and add a centered caption below.</code></sub>
+    </td>
+    <td width="50%" valign="top">
+      <p align="center"><img src="./docs/showcase/mcp-architecture.webp" alt="InkVoice MCP Architecture — live diagram playback" width="100%" /></p>
+      <b>MCP Collaboration Loop (<code>canvas_diagram</code> · Humanist Tech Paper)</b><br />
+      <sub><a href="./examples/mcp-architecture.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/mcp-architecture.png">Full-Res PNG</a></sub>
+      <br /><br />
+      <sub><b>Reproducible Prompt:</b> <code>Draw an architecture diagram (canvas_diagram) of the InkVoice MCP collaboration loop: top group "Agent Live Drawing Pipeline" with AI Agents → MCP Gateway → Canvas V2; bottom group "Human-in-the-Loop Feedback" with Whiteboard → Human Annotations → Snapshot Handoff looping back to AI Agents.</code></sub>
     </td>
   </tr>
 </table>
 
 <details>
-<summary>查看更多案例源文件（工业设计轴测 / 复杂流程图 / 室内草图）、Live Showcase 界面与本地导入说明</summary>
+<summary>More Examples (Isometric Smartphone / Auth Flowchart / Isometric Vanity), Live Showcase UI &amp; Local Import</summary>
 
 <p align="center">
-  <img src="./docs/showcase/showcase-ui.png" alt="InkVoice Live Showcase 交互式回放界面" width="100%" />
+  <img src="./docs/showcase/showcase-ui.png" alt="InkVoice Live Showcase interactive replay interface" width="100%" />
 </p>
 
-- **更多内置源文件（[`examples/`](./examples) 共 11 套完整作品）**：
-  - [`isometric-smartphone.inkvoice.json`](./examples/isometric-smartphone.inkvoice.json)（智能手机正等轴测 · 工业线稿 + 渲染对照，[逐笔动图](./docs/showcase/isometric-smartphone.webp) · [成品 PNG](./docs/showcase/isometric-smartphone.png)）— 复现提示词：`画一张智能手机的正等轴测工业设计对照图：左侧先用精准工业线稿画出手机斜视角机身、圆角中框、屏幕与三摄模组结构，右侧并排绘制同一视角的上色渲染版（金属边框、深邃屏幕高光与镜头玻璃层次）。`
-  - [`auth-flowchart.inkvoice.json`](./examples/auth-flowchart.inkvoice.json)（16 节点 18 连线用户登录认证全流程）— 复现提示词：`用流程图（canvas_diagram）画出完整的用户登录认证流程：包含提交账号密码、服务端核验、失败次数检查与重试/限流分支、短信验证码发送与有效期校验分支，以及通过后建立会话进入首页；两条重试线分别回到各自输入框且不穿线。`
-  - [`isometric-vanity.inkvoice.json`](./examples/isometric-vanity.inkvoice.json)（梳妆台室内正等轴测铅笔草图）— 复现提示词：`用铅笔素描（sketch）风格画一张木质梳妆台的正等轴测室内家具草图：包含椭圆形台面镜、带双抽屉的桌体、圆凳与台面上的瓶罐摆件，保留轻松自然的手绘铅笔线条与结构辅助线。`
-- **在白板中无损导入重播**：启动 InkVoice 后点击左上角 **白板历史 → 导入**，选择 [`examples/`](./examples) 下任意 `.inkvoice.json`，即可无损缩放、切换 **人文科技** 等纸笔材质、调节倍速重播每一笔或继续手绘修改。
-- **零后端纯静态 Live Showcase（可直接发 GitHub Pages）**：仓库内置独立静态演示入口（[`showcase.html`](./showcase.html) + [`.github/workflows/pages.yml`](./.github/workflows/pages.yml)），每个作品左下角均附带**一键复制复现提示词**卡片；开启 GitHub 仓库的 **Settings → Pages → GitHub Actions** 即可自动部署免安装在线逐笔回放页。本地运行 `npm run build:showcase` 生成 `dist/showcase/`，运行 `npm run record:showcase` 可一键重新录制 `docs/showcase/` 中的动图与成品图。
+- **More built-in scene files (11 complete artworks in [`examples/`](./examples))**:
+  - [`isometric-smartphone.inkvoice.json`](./examples/isometric-smartphone.inkvoice.json) (Isometric smartphone wireframe vs. rendered industrial design, [Animation WebP](./docs/showcase/isometric-smartphone.webp) · [Full-Res PNG](./docs/showcase/isometric-smartphone.png)) — Prompt: `Draw a side-by-side isometric industrial design comparison of a smartphone: precise orthographic wireframe on the left showing rounded chassis, display, and triple-camera module, paired with a shaded rendered version on the right with metallic bezel, deep screen highlights, and glass lens layers.`
+  - [`auth-flowchart.inkvoice.json`](./examples/auth-flowchart.inkvoice.json) (16-node, 18-edge user authentication flowchart) — Prompt: `Draw a complete user authentication flowchart (canvas_diagram) covering credential submission, server verification, failed-attempt checks with retry/rate-limit branches, SMS OTP dispatch and TTL validation, and session creation to home page, routing both retry edges cleanly back to their respective inputs without crossing.`
+  - [`isometric-vanity.inkvoice.json`](./examples/isometric-vanity.inkvoice.json) (Isometric wooden vanity interior pencil sketch) — Prompt: `Draw an isometric interior furniture pencil sketch (sketch) of a wooden vanity table featuring an oval tabletop mirror, two drawers, a round stool, and tabletop jars, keeping natural hand-drawn graphite lines and light construction guides.`
+- **Lossless Local Import & Replay**: Start InkVoice, open **Board History → Import** at the top-left, and load any `.inkvoice.json` from [`examples/`](./examples) to zoom losslessly, switch paper/ink presets (including **Humanist Tech**), adjust playback speed, or keep sketching on top.
+- **Zero-Backend Static Live Showcase (GitHub Pages ready)**: Includes a standalone static showcase ([`showcase.html`](./showcase.html) + [`.github/workflows/pages.yml`](./.github/workflows/pages.yml)) with a one-click **Copy Reproducible Prompt** card for every piece. Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** to auto-publish the interactive replay page. Locally, run `npm run build:showcase` to build `dist/showcase/` or `npm run record:showcase` to re-record all animations and PNGs in `docs/showcase/`.
 
 </details>
 
-## 发给 Antigravity / Codex / Claude Code 一键安装（推荐）
+## One-Shot Setup via Antigravity / Codex / Claude Code / Cursor (Recommended)
 
-不用自己改任何配置文件。直接把下面这段话发给 **Antigravity / Codex / Claude Code / Cursor**，它会自动克隆并读取 [AGENTS.md](./AGENTS.md) 完成安装、构建、注册 MCP 与 Skill、启动白板服务并画一张验证图：
+No manual config edits needed. Send this single message to **Antigravity, Codex CLI, Claude Code, or Cursor**—it will clone the repo, follow [AGENTS.md](./AGENTS.md) to install, build, register MCP + Skill, start the server, and draw a verification diagram:
 
 ```text
-请帮我安装并接入 InkVoice 白板（仓库：https://github.com/TRViz7/inkvoice）：
-按照仓库根目录的 AGENTS.md 完成依赖安装、构建、运行 `node ./bin/inkvoice.mjs setup` 自动注册 MCP 与 Skill、在后台启动白板服务（127.0.0.1:4318），并画一张测试图验证，完成后告诉我浏览器打开地址。
+Please install and connect the InkVoice whiteboard (repo: https://github.com/TRViz7/inkvoice):
+Follow AGENTS.md in the repository root to install dependencies, build, run `node ./bin/inkvoice.mjs setup` to register the MCP server and skill, start the whiteboard server in the background on 127.0.0.1:4318, draw a test diagram to verify end-to-end, and share the browser URL when ready.
 ```
 
-如果你想自己手动跑，也是两条命令完成自动注册：
+Prefer running it manually? Three commands do the whole setup:
 
 ```bash
 npm install && npm run build
-npm run setup     # 自动检测并写入 Antigravity / Codex / Claude Code / Claude Desktop / Cursor 的 MCP 与 Skill 配置
-npm start         # 启动白板服务，浏览器打开 http://127.0.0.1:4318
+npm run setup     # Auto-detects & registers Antigravity / Codex / Claude Code / Claude Desktop / Cursor MCP & Skill
+npm start         # Starts the whiteboard server at http://127.0.0.1:4318
 ```
 
-> `npm run setup` 支持 `--client antigravity|codex|claude-code|claude-desktop|cursor|all`、`--home <目录>`（WSL2 跨配置 Windows 客户端）、`--dry-run`（仅预览不写入）、`--no-skills` 与 `--uninstall`（一键干净卸载）。
+> `npm run setup` supports `--client antigravity|codex|claude-code|claude-desktop|cursor|all`, `--home <dir>` (for WSL2 targeting Windows clients), `--dry-run`, `--no-skills`, and `--uninstall`.
 
-## 核心特性
+## Key Features
 
-- **开箱接入外部 AI Agent（Standalone Whiteboard MCP）**：内置零配置 `POST /mcp`（Streamable HTTP）与 `inkvoice mcp`（stdio 桥接），无需会话绑定即可让 Antigravity / Claude / Codex / Cursor 直接向浏览器中的白板实时绘图表与架构草图，并通过 `canvas_snapshot` / `canvas_wait_for_user` 将用户修改后的画面交回给 Agent。
-- **Canvas V2 权威分层手绘白板**：基于 `CanvasSceneV2` 分层场景模型与结构化绘图工具（`canvas_draw` / `canvas_diagram` / `canvas_edit` / `canvas_board`），支持命名画框与语义图层幂等更新、`patch_strokes` 精准局部修改、零重绘流式运笔动画、内置手写字体与笔顺数据（Excalifont / 小赖字体 / Hanzi Writer Data）、多种纸笔材质与历史回放。
-- **按需开启的轻量语音链路（默认关闭，零额外占用）**：默认以纯白板 MCP 模式启动（ASR / TTS 均为关闭，不下载模型、不占内存）；需要网页语音对话时，可在 `/settings` 一键下载启用**内置轻量本地 ASR（SenseVoiceSmall INT8 · 纯 CPU 约 270 MB · 无需 Python/显卡/ffmpeg，空闲自动卸载释放内存）**，或选用 Groq / 硅基流动 / OpenAI 云端预设，搭配内置免费纯 Node.js Edge TTS；同时完整保留可选自托管 GPU 伴侣服务（`services/funasr` / `cosyvoice` / `kittentts` / `sherpa-tts`）。
-- **轻量独立部署 & `@inkvoice/sdk`**：纯 SQLite 独立存储（默认 `.inkvoice/inkvoice.db`），无冗余记忆/看板模块；同时单一源码导出 `@inkvoice/sdk`，方便将白板与语音引擎嵌入其他应用。
+- **Drop-In Standalone Whiteboard MCP**: Zero-config `POST /mcp` (Streamable HTTP) and `inkvoice mcp` (stdio bridge). No session binding required—Antigravity, Claude, Codex, and Cursor can draw diagrams and illustrations live onto your open browser whiteboard, then receive your edits back via `canvas_snapshot` and `canvas_wait_for_user`.
+- **Authoritative Layered Canvas V2 Engine**: Built on `CanvasSceneV2` with structured tools (`canvas_draw`, `canvas_diagram`, `canvas_edit`, `canvas_board`), named frames and semantic layers, idempotent updates, surgical `patch_strokes` edits, jitter-free stroke-by-stroke pen animation, bundled handwritten fonts and stroke-order data (Excalifont / Xiaolai SC / Hanzi Writer Data), multiple paper/ink presets (including dot-free **Humanist Tech**), and board history replay.
+- **On-Demand Lightweight Speech Pipeline (OFF by default, zero footprint)**: Starts in pure whiteboard-MCP mode with ASR & TTS disabled (zero extra downloads or RAM usage). When you want browser voice dialogue, open `/settings` to enable the **built-in offline local ASR (SenseVoiceSmall INT8 · CPU-only ~270 MB · no Python/GPU/ffmpeg, auto-unloads when idle)** or cloud presets (Groq / SiliconFlow / OpenAI) paired with built-in pure Node.js Edge TTS. Optional self-hosted GPU companion adapters (`services/funasr`, `cosyvoice`, `kittentts`, `sherpa-tts`) are also included.
+- **Lightweight Standalone Runtime & `@inkvoice/sdk`**: Single-file SQLite storage (default `.inkvoice/inkvoice.db`) with zero bloated modules, plus `@inkvoice/sdk` exported from the same codebase so you can embed the whiteboard and speech engine in your own apps.
 
-## 环境要求
+## Requirements
 
-- Node.js `>= 20.19.0`（核心白板、MCP 服务与内置 Edge TTS 均为**纯 Node.js**，无需 Python 或本地语音服务）
-- 可选：系统安装 `ffmpeg` 时，Edge TTS 自动启用低延迟 PCM16 流式播报；未安装时自动以纯 Node.js MP3 合成播报。
+- Node.js `>= 20.19.0` (core whiteboard, MCP server, and built-in Edge TTS are **100% pure Node.js**—no Python or external speech daemon required).
+- Optional: if `ffmpeg` is installed, Edge TTS automatically enables low-latency PCM16 streaming; otherwise it plays pure Node.js synthesized MP3 seamlessly.
 
-## 快速开始
+## Quick Start
 
 ```bash
 cp .env.example .env
@@ -133,13 +137,13 @@ npm run build
 npm start
 ```
 
-默认监听 `http://127.0.0.1:4318`，打开浏览器即可看到实时手绘白板。
+InkVoice listens on `http://127.0.0.1:4318` by default. Open it in your browser to start drawing.
 
-如果你希望在白板页面内直接与内置 Agent 对话，可前往 `/settings`：
-1. 在「模型与引擎」填入 OpenAI 兼容模型 API Key（或使用本机已登录的 Codex / AGY / Pi CLI）。
-2. 在「语音服务」（默认关闭，零额外占用）按需开启：可一键下载内置轻量离线 **SenseVoiceSmall INT8（~270 MB，无需 Python/GPU）**（或运行 `node ./bin/inkvoice.mjs asr install --with-tts`），也可选择 **Groq / 硅基流动**云端预设，配合内置免费纯 Node.js **Edge TTS** 开始实时语音对话。
+To chat directly with a built-in agent inside the web page, visit `/settings`:
+1. Under **Models & Engines**, add an OpenAI-compatible API key (or use locally authenticated Codex / AGY / Pi CLIs).
+2. Under **Speech** (OFF by default), optionally enable one-click local offline **SenseVoiceSmall INT8 (~270 MB, CPU-only)** (or run `node ./bin/inkvoice.mjs asr install --with-tts`), or configure **Groq / SiliconFlow** alongside free built-in **Edge TTS**.
 
-开发模式与测试：
+Development & verification:
 
 ```bash
 npm run dev
@@ -147,29 +151,29 @@ npm run typecheck
 npm test
 ```
 
-## 接入你的 AI Agent（MCP 协议）
+## Connect Your AI Agent (MCP)
 
-### 方式 A：一键自动注册（推荐）
+### Option A: Automatic Registration (Recommended)
 
 ```bash
-# 自动检测本机已安装的 Antigravity / Codex CLI / Claude Code / Claude Desktop / Cursor
-# 无损写入 inkvoice MCP 配置，并同步安装 skills/inkvoice-whiteboard/SKILL.md
+# Auto-detect installed Antigravity / Codex CLI / Claude Code / Claude Desktop / Cursor
+# Safely merges inkvoice MCP config and installs skills/inkvoice-whiteboard/SKILL.md
 node ./bin/inkvoice.mjs setup
 
-# 预览变更 / 指定客户端 / WSL2 配置 Windows Antigravity / 卸载
+# Preview / target one client / WSL2 -> Windows Antigravity / clean uninstall
 node ./bin/inkvoice.mjs setup --dry-run
 node ./bin/inkvoice.mjs setup --client antigravity
-node ./bin/inkvoice.mjs setup --client antigravity --home /mnt/c/Users/<Windows用户名>
+node ./bin/inkvoice.mjs setup --client antigravity --home /mnt/c/Users/<WindowsUser>
 node ./bin/inkvoice.mjs setup --uninstall
 ```
 
-### 方式 B：手动配置 MCP
+### Option B: Manual MCP Configuration
 
-保持 InkVoice 在后台运行（`npm start`，默认 `http://127.0.0.1:4318`），并在浏览器打开白板页面，然后任选以下方式接入：
+Keep InkVoice running (`npm start`, default `http://127.0.0.1:4318`) and open the whiteboard in your browser, then connect via any option below:
 
-### 1. Claude Desktop / Cursor（stdio MCP）
+#### 1. Claude Desktop / Cursor (stdio MCP)
 
-在 Claude Desktop（`claude_desktop_config.json`）或 Cursor（`.cursor/mcp.json`）中添加：
+Add to `claude_desktop_config.json` (Claude Desktop) or `.cursor/mcp.json` (Cursor):
 
 ```json
 {
@@ -182,108 +186,108 @@ node ./bin/inkvoice.mjs setup --uninstall
 }
 ```
 
-如果服务运行在非默认地址，可追加 `"--url", "http://127.0.0.1:4318"`（以及可选 `"--board", "<workspaceId>"`）。
+If running on a custom host/port, append `"--url", "http://127.0.0.1:4318"` (and optionally `"--board", "<workspaceId>"`).
 
-### 2. Claude Code CLI
+#### 2. Claude Code CLI
 
 ```bash
 claude mcp add inkvoice -- node /absolute/path/to/inkvoice/bin/inkvoice.mjs mcp
 ```
 
-### 3. Codex CLI
+#### 3. Codex CLI
 
 ```bash
 codex mcp add inkvoice -- node /absolute/path/to/inkvoice/bin/inkvoice.mjs mcp
 ```
 
-### 4. 支持 Streamable HTTP 的 MCP 客户端直连
+#### 4. Streamable HTTP Clients (e.g. Antigravity)
 
-直接配置 MCP Server URL：
+Point your MCP client directly at:
 
 ```text
 http://127.0.0.1:4318/mcp
 ```
 
-### 可用 MCP 工具与画完交回闭环
+### Available MCP Tools & Human-in-the-Loop Handoff
 
-| 工具 / 资源 | 说明 |
+| Tool / Resource | Description |
 | --- | --- |
-| `canvas_draw` | 在命名画框/图层中绘制结构化图形、连线与标注，实时同步至已打开的浏览器白板 |
-| `canvas_diagram` | 按声明式节点与边自动排版生成流程图、架构图、状态图等 |
-| `canvas_edit` | 对已有画框/图层执行增量追加、改文案、锁定、删除或 `patch_strokes` 手术式微调 |
-| `canvas_board` | 列出页面（`list_pages`）、切换页面（`select_page`）、新建页（`new_page`）、清屏（`clear`）或查看当前场景结构（`inspect`） |
-| `canvas_snapshot` | 抓取当前白板实时画面，返回**多模态 PNG 图片**（浏览器在线时实时截图；离线时自动用纯 Node 无头渲染 SVG 兜底）、结构化 JSON 清单、用户标注与落盘路径（`.inkvoice/exports/*.png` / `.svg`） |
-| `canvas_wait_for_user` | 在浏览器白板顶部弹出审阅横幅并等待用户圈注/修改；用户点击 **「完成并交给 Agent」** 后，立即将最终 PNG + 备注 + 结构化清单返回给 Agent |
-| `board_list` | 列出当前可用白板工作区 |
-| `inkvoice://whiteboard/active` | 只读 MCP Resource，返回当前活跃白板页面及 `CanvasSceneV2` JSON |
-| `inkvoice://whiteboard/active.svg` | 只读 MCP Resource，返回当前活跃白板的无头 SVG 矢量图 |
+| `canvas_draw` | Draw structured strokes, shapes, curves, washes, and labels inside named frames/layers with live stroke animation in the browser |
+| `canvas_diagram` | Auto-layout flowcharts, architecture diagrams, and state machines from declarative nodes, groups, and edges |
+| `canvas_edit` | Incrementally append, relabel, lock, delete, or apply surgical `patch_strokes` edits to existing frames/layers |
+| `canvas_board` | List pages (`list_pages`), switch pages (`select_page`), create pages (`new_page`), clear (`clear`), or inspect current scene structure (`inspect`) |
+| `canvas_snapshot` | Capture the live board and return a **multimodal PNG** (live browser render when connected; pure Node.js headless SVG fallback when offline), structured JSON manifest, user annotations, and exported file paths (`.inkvoice/exports/*.png` / `.svg`) |
+| `canvas_wait_for_user` | Show a review banner on the browser whiteboard and pause until the user finishes circling/annotating and clicks **"Done & Hand Back to Agent"**, immediately returning the final PNG + notes + manifest |
+| `board_list` | List available whiteboard workspaces |
+| `inkvoice://whiteboard/active` | Read-only MCP resource returning the active page and `CanvasSceneV2` JSON |
+| `inkvoice://whiteboard/active.svg` | Read-only MCP resource returning headless SVG vector markup of the active board |
 
-## CLI 与环境变量
+## CLI & Environment Variables
 
 ```bash
-# 启动 Web 与 MCP 网关
+# Start Web + MCP server
 node ./bin/inkvoice.mjs start --dir /path/to/workspace --port 4318 --host 127.0.0.1 --data-dir /path/to/data
 
-# 启动 stdio MCP 桥接（供 Claude / Codex / Cursor 拉起）
+# Start stdio MCP bridge (launched by Claude / Codex / Cursor)
 node ./bin/inkvoice.mjs mcp --url http://127.0.0.1:4318
 ```
 
-常用环境变量（完整列表见 [.env.example](./.env.example)）：
+Key environment variables (see [.env.example](./.env.example) for the full list):
 
-- `INKVOICE_PORT`：服务端口（默认 `4318`）
-- `INKVOICE_HOST`：监听地址（默认 `127.0.0.1`）
-- `INKVOICE_DATA_DIR`：独立数据目录（默认 `.inkvoice`，存放 `inkvoice.db` 与白板导出 `exports/`）
-- `INKVOICE_WORKSPACE_DIR`：默认工作区路径（默认当前工作目录）
-- `INKVOICE_PROXY_URL` / `INKVOICE_USE_ENV_PROXY` / `INKVOICE_NO_PROXY`：出站代理配置。**InkVoice 自身默认直连**（不会静默劫持终端的 `HTTP_PROXY`/`HTTPS_PROXY`，同时不影响 `agy` / `codex` 子进程继承终端代理）；如需走代理，可显式设置 `INKVOICE_PROXY_URL`、`INKVOICE_USE_ENV_PROXY=1`，或在设置页为单个 API 供应商独立配置「出站代理」
-- `INKVOICE_AUTH_ENABLED` / `INKVOICE_AUTH_USERNAME` / `INKVOICE_AUTH_PASSWORD`：可选登录鉴权（本机回环默认关闭；**非回环地址监听时默认强制要求开启鉴权**，若部署在自带鉴权的 HTTPS 反向代理后方才可通过 `--allow-unauthenticated` 或 `INKVOICE_ALLOW_UNAUTHENTICATED_REMOTE=1` 显式放行）
+- `INKVOICE_PORT`: Server port (default `4318`)
+- `INKVOICE_HOST`: Bind address (default `127.0.0.1`)
+- `INKVOICE_DATA_DIR`: Standalone data directory (default `.inkvoice`, stores `inkvoice.db` and `exports/`)
+- `INKVOICE_WORKSPACE_DIR`: Default workspace directory (default current working directory)
+- `INKVOICE_PROXY_URL` / `INKVOICE_USE_ENV_PROXY` / `INKVOICE_NO_PROXY`: Outbound proxy controls. **InkVoice connects directly by default** (without hijacking terminal `HTTP_PROXY`/`HTTPS_PROXY`, while preserving terminal proxy inheritance for `agy`/`codex` subprocesses). Set `INKVOICE_PROXY_URL`, `INKVOICE_USE_ENV_PROXY=1`, or per-provider proxy settings in `/settings` when needed.
+- `INKVOICE_AUTH_ENABLED` / `INKVOICE_AUTH_USERNAME` / `INKVOICE_AUTH_PASSWORD`: Optional login auth (off on loopback; **enforced by default on non-loopback binds**, unless explicitly bypassed behind an authenticating HTTPS reverse proxy via `--allow-unauthenticated` or `INKVOICE_ALLOW_UNAUTHENTICATED_REMOTE=1`).
 
-云端免费语音方案（Groq / 硅基流动 / OpenAI / Edge TTS / Azure / MiniMax）与可选本地语音伴侣服务（FunASR / CosyVoice / KittenTTS / Sherpa-ONNX）配置说明见 [docs/local-speech.md](./docs/local-speech.md)，可选本地伴侣适配器脚本位于 `services/`。
+See [docs/local-speech.md](./docs/local-speech.md) for cloud speech providers (Groq / SiliconFlow / OpenAI / Edge TTS / Azure / MiniMax) and optional self-hosted local speech companion adapters under `services/` (FunASR / CosyVoice / KittenTTS / Sherpa-ONNX).
 
-> **Edge TTS 免责提示**：内置纯 Node.js Edge TTS 客户端直接连接微软在线朗读 WebSocket 接口，仅供个人与开发体验使用，不代表微软官方服务授权或可用性承诺；生产或稳定商用请使用 Azure Speech（含永久免费 F0 额度）、OpenAI TTS、MiniMax 或本地开源 TTS 引擎。
+> **Edge TTS Notice**: The built-in pure Node.js Edge TTS client connects to Microsoft's online read-aloud WebSocket endpoint for personal/dev convenience and carries no official SLA or commercial license from Microsoft. For production workloads, use Azure Speech (includes a free F0 tier), OpenAI TTS, MiniMax, or a local open-source TTS engine.
 
-## 安全说明
+## Security
 
-- InkVoice 默认仅监听 `127.0.0.1`，并对回环服务启用 `Host` 与跨站 `Origin` 校验，防止 DNS Rebinding 与跨站 WebSocket/API 调用。
-- 若绑定非回环地址（如 `--host 0.0.0.0`），程序默认拒绝在无鉴权状态下启动；开启 `INKVOICE_AUTH_ENABLED=1` 后内置登录接口提供 IP 失败限流、登出接口（`POST /api/auth/logout`）并在 HTTPS / 反向代理下自动启用 `Secure` Cookie。
-- 设置接口（`/api/settings/models` 与 `/api/audio/settings`）返回已保存的 API Key 时自动脱敏，不回传明文密钥。更多安全说明见 [SECURITY.md](./SECURITY.md)。
+- Binds to `127.0.0.1` by default with strict `Host` and cross-origin `Origin` validation to guard against DNS Rebinding and cross-site API/WebSocket abuse.
+- Refuses unauthenticated non-loopback binds (`--host 0.0.0.0`) by default; when `INKVOICE_AUTH_ENABLED=1`, includes per-IP login rate limiting, logout (`POST /api/auth/logout`), and automatic `Secure` cookies behind HTTPS / reverse proxies.
+- Settings endpoints (`/api/settings/models`, `/api/audio/settings`) mask saved API keys and never return plaintext secrets. See [SECURITY.md](./SECURITY.md) for details.
 
-## 打包与接入 `@inkvoice/sdk`
+## Packaging & `@inkvoice/sdk`
 
 ```bash
 npm run pack:sdk
-# 输出：dist/inkvoice-sdk-0.3.0.tgz
+# Output: dist/inkvoice-sdk-0.3.0.tgz
 ```
 
-导出入口：
-- `@inkvoice/sdk`：版本常量、`configureInkVoiceApi` / `createInkVoiceApi`、`VoiceHomePage`、`VoiceSettingsForm`
-- `@inkvoice/sdk/shared`：语音配置 Schema/类型、Canvas V2 协议/校验/Reducer/v1 迁移、白板协议、几何/布局/笔迹纯函数
-- `@inkvoice/sdk/server`：`LocalSpeechService`、`EdgeTtsWorkerClient`、`canvasStore`、`canvasStreamPreview`、`voiceFrontline`、`voiceTurn`、`voiceFolioPreview`、`inkTurn`、`inkStream`、`inkShell`、`inkMap`、`inkReview`、`registerInkAssetRoutes`
-- `@inkvoice/sdk/voice`：`useConversationSpeech`、`useVoiceDictation`、`useVoiceWake`、打断/候选/电平/延迟/标签页互斥与语音草稿工具
-- `@inkvoice/sdk/whiteboard`：`VoiceHomePage`、全部 `voiceSkins/*`（含 `canvasSceneV2` 与 `canvasDiffPlayback`）、`MenuButton`、`ModelMenus`、`Markdown`、`VoiceSubtitle`、`OpenSessionsProvider`
-- `@inkvoice/sdk/settings`：`VoiceSettingsForm`
-- `@inkvoice/sdk/styles/ink.css`：白板完整样式表
+Subpath exports:
+- `@inkvoice/sdk`: version constant, `configureInkVoiceApi` / `createInkVoiceApi`, `VoiceHomePage`, `VoiceSettingsForm`
+- `@inkvoice/sdk/shared`: speech config schemas/types, Canvas V2 protocol/validation/reducer/v1 migration, whiteboard protocol, pure geometry/layout/stroke utilities
+- `@inkvoice/sdk/server`: `LocalSpeechService`, `EdgeTtsWorkerClient`, `canvasStore`, `canvasStreamPreview`, `voiceFrontline`, `voiceTurn`, `voiceFolioPreview`, `inkTurn`, `inkStream`, `inkShell`, `inkMap`, `inkReview`, `registerInkAssetRoutes`
+- `@inkvoice/sdk/voice`: `useConversationSpeech`, `useVoiceDictation`, `useVoiceWake`, barge-in/level/latency/tab-lock and voice draft helpers
+- `@inkvoice/sdk/whiteboard`: `VoiceHomePage`, all `voiceSkins/*` (including `canvasSceneV2` & `canvasDiffPlayback`), `MenuButton`, `ModelMenus`, `Markdown`, `VoiceSubtitle`, `OpenSessionsProvider`
+- `@inkvoice/sdk/settings`: `VoiceSettingsForm`
+- `@inkvoice/sdk/styles/ink.css`: complete whiteboard stylesheet
 
-## 目录结构
+## Directory Structure
 
 ```text
-AGENTS.md                 供 Codex / Claude Code / Cursor 自动执行的一键安装说明书
-bin/inkvoice.mjs          独立 CLI 入口（start / setup / mcp）
-examples/                 精选真实案例 .inkvoice.json（可直接导入白板无损重播）
-docs/showcase/            README 展示用逐笔运笔动图（WebP）与高清成品图（PNG）
-showcase.html             零后端纯静态交互式回放页入口（支持 GitHub Pages 自动部署）
-skills/                   标准 Agent Skill（skills/inkvoice-whiteboard/SKILL.md）
-licenses/                 随包分发的第三方字体完整许可原文
-scripts/build-sdk.mjs     @inkvoice/sdk 打包脚本
-scripts/record-showcase.mjs  无头 Chromium + ffmpeg 自动录制逐笔动图脚本
-services/                 可选本地语音伴侣适配器（funasr / cosyvoice / kittentts / sherpa-tts）
-docs/local-speech.md      云端与本地语音服务配置文档
-src/shared/               共享白板、语音与工具契约
-src/gateway/              独立 Fastify 后端、SQLite 存储、独立白板 MCP 服务与纯 Node 语音服务
-src/web/                  独立前端应用与可复用白板/语音/设置组件
-src/sdk/                  @inkvoice/sdk 公开导出入口
+AGENTS.md                 Deterministic one-shot install & MCP setup runbook for AI coding agents
+bin/inkvoice.mjs          Standalone CLI entrypoint (start / setup / mcp / asr)
+examples/                 Curated real .inkvoice.json artworks (lossless import & replay)
+docs/showcase/            Stroke-by-stroke WebP animations and full-res PNGs for README
+showcase.html             Zero-backend static Live Showcase entrypoint (GitHub Pages ready)
+skills/                   Reusable Agent Skill (skills/inkvoice-whiteboard/SKILL.md)
+licenses/                 Bundled third-party font license texts
+scripts/build-sdk.mjs     @inkvoice/sdk build & pack script
+scripts/record-showcase.mjs  Headless Chromium + ffmpeg showcase recorder
+services/                 Optional local speech companion adapters (funasr / cosyvoice / kittentts / sherpa-tts)
+docs/local-speech.md      Cloud & local speech configuration guide
+src/shared/               Shared Canvas V2, speech, and tool contracts
+src/gateway/              Standalone Fastify backend, SQLite store, Whiteboard MCP server & pure-Node speech services
+src/web/                  Standalone web workbench & reusable whiteboard/voice/settings UI
+src/sdk/                  @inkvoice/sdk public exports
 ```
 
-## 许可与致谢
+## License & Attributions
 
-- 本项目原创代码采用 [MIT License](./LICENSE)（Copyright (c) 2026 zhaoxiao）。
-- 随包字体（Excalifont、小赖字体 Xiaolai SC）、笔顺数据（Hanzi Writer Data）及其他第三方依赖均受各自原始许可证约束，完整声明见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) 与 [third-party-assets-manifest.json](./third-party-assets-manifest.json)（运行后也可通过 `/ink-licenses.json`、`/ink-fonts/OFL.txt`、`/ink-fonts/XIAOLAI-OFL.txt`、`/ink-data/ARPHICPL.TXT` 查看）。
+- Original source code is licensed under the [MIT License](./LICENSE) (Copyright (c) 2026 zhaoxiao).
+- Bundled fonts (Excalifont, Xiaolai SC), stroke-order data (Hanzi Writer Data), and third-party dependencies remain subject to their respective upstream licenses. Full details are in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) and [third-party-assets-manifest.json](./third-party-assets-manifest.json) (also served at runtime via `/ink-licenses.json`, `/ink-fonts/OFL.txt`, `/ink-fonts/XIAOLAI-OFL.txt`, and `/ink-data/ARPHICPL.TXT`).
