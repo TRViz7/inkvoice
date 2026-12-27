@@ -69,7 +69,13 @@ it("uses one Codex connection for catalog, config and model selection", async ()
     const requests = cli.requests();
     expect(requests.filter(({ method }) => method === "initialize")).toHaveLength(1);
     expect(requests.find(({ method }) => method === "thread/start")?.params).toMatchObject({
-      model: "codex-native", config: { "mcp_servers.inkvoice": { url: "http://127.0.0.1/mcp/runtime", http_headers: { Authorization: "Bearer scoped" } } }
+      model: "codex-native",
+      config: {
+        "mcp_servers.inkvoice_runtime": {
+          url: "http://127.0.0.1/mcp/runtime",
+          http_headers: { Authorization: "Bearer scoped" }
+        }
+      }
     });
     expect(requests.find(({ method }) => method === "turn/start")?.params).toMatchObject({ model: "codex-native", effort: "ultra" });
   } finally {
@@ -122,6 +128,56 @@ it("emits the first Codex message delta immediately and skips redundant thread/r
     expect(methods.filter((method) => method === "thread/start")).toHaveLength(1);
     expect(methods.filter((method) => method === "thread/resume")).toHaveLength(0);
     expect(methods.filter((method) => method === "turn/start")).toHaveLength(2);
+  } finally {
+    vi.unstubAllEnvs();
+    cli.cleanup();
+  }
+});
+
+it("avoids merging runtime HTTP url onto an existing stdio mcp_servers.inkvoice entry and disables the duplicate", async () => {
+  const cli = runtimeCliFixture(`
+    switch (request.method) {
+      case 'initialize': rpc(request.id, {}); break;
+      case 'model/list': rpc(request.id, { data: [{ id: 'codex-native', model: 'codex-native', isDefault: true }] }); break;
+      case 'config/read':
+        rpc(request.id, {
+          config: {
+            model: 'codex-native',
+            mcp_servers: {
+              inkvoice: { command: 'node', args: ['/path/to/bin/inkvoice.mjs', 'mcp'] }
+            }
+          }
+        });
+        break;
+      case 'thread/start': rpc(request.id, { thread: { id: 'thread-isolated' } }); break;
+      case 'turn/start':
+        rpc(request.id, { turn: { id: 'turn-isolated' } });
+        send({ method: 'turn/completed', params: { threadId: 'thread-isolated', turn: { id: 'turn-isolated', status: 'completed' } } });
+        process.stdin.destroy();
+        break;
+    }
+  `);
+  vi.stubEnv("INKVOICE_CODEX_BIN", cli.binary);
+  try {
+    const adapter = new CodexWorkerAdapter();
+    await adapter.getCapabilities();
+    await adapter.start("worker-isolated", {
+      cwd: cli.cwd,
+      prompt: "draw a box",
+      model: "codex-native",
+      mcp: { url: "http://127.0.0.1:4318/mcp/runtime", token: "scoped" }
+    }, () => {});
+    const startParams = cli.requests().find(({ method }) => method === "thread/start")?.params as Record<string, unknown>;
+    const cfg = startParams?.config as Record<string, unknown>;
+    expect(cfg).toMatchObject({
+      "mcp_servers.inkvoice_runtime": {
+        url: "http://127.0.0.1:4318/mcp/runtime",
+        http_headers: { Authorization: "Bearer scoped" },
+        required: true
+      },
+      "mcp_servers.inkvoice.enabled": false
+    });
+    expect(cfg["mcp_servers.inkvoice"]).toBeUndefined();
   } finally {
     vi.unstubAllEnvs();
     cli.cleanup();

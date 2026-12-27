@@ -83,7 +83,11 @@ export function VoiceInteractionSection({
   const turnModelOptions = [
     {
       value: "auto",
-      label: `${zh ? "自动" : "Auto"} · ${autoDetectorModel ?? (zh ? "本地静音" : "Local silence")}`
+      label: `${zh ? "自动" : "Auto"} · ${autoDetectorModel ?? (zh ? "本地智能断句" : "Local smart")}`
+    },
+    {
+      value: "local",
+      label: zh ? "内置本地智能断句（免 API Key）" : "Built-in local smart (no API key)"
     },
     {
       value: "",
@@ -272,6 +276,13 @@ export function VoiceInteractionSection({
             options={turnModelOptions}
             onSelect={(modelId) => updateTurnPolicy({ ...turnPolicy, modelId })}
           />
+          {models.length === 0 ? (
+            <span className="iv-field-hint">
+              {zh
+                ? "未配置 API Key 时（如直接使用 Codex / AGY / Pi CLI），自动启用内置本地智能断句（0ms 延迟，免 API Key）。"
+                : "Without an API key (e.g. using Codex / AGY / Pi CLI directly), built-in local smart end-of-turn detection is active automatically."}
+            </span>
+          ) : null}
         </div>
 
         <div className="iv-choice-grid cols-3" role="radiogroup" aria-label={zh ? "接话节奏" : "Reply pace"}>

@@ -222,8 +222,12 @@ function Preferences({ view, close, children }: { view: VoiceView; close: () => 
         {control && (
           <>
             <InkChoice label={zh ? '断句模型' : 'End of turn'} value={control.value.modelId}
-              options={[{ value: 'auto', label: `${zh ? '自动' : 'Auto'} · ${control.auto ?? (zh ? '本地' : 'Local')}` },
-                { value: '', label: zh ? '仅本地等待' : 'Silence only' }, ...control.models.map(m => ({ value: m.id, label: m.model }))]}
+              options={[
+                { value: 'auto', label: `${zh ? '自动' : 'Auto'} · ${control.auto ?? (zh ? '本地智能断句' : 'Local smart')}` },
+                { value: 'local', label: zh ? '本地智能断句（免 API）' : 'Local smart (no API)' },
+                { value: '', label: zh ? '仅静音计时' : 'Silence only' },
+                ...control.models.map(m => ({ value: m.id, label: m.model }))
+              ]}
               change={modelId => control.change({ ...control.value, modelId })} />
             <InkChoice label={zh ? '接话节奏' : 'Reply pace'} value={control.value.pace}
               options={[{ value: 'quick', label: zh ? '敏捷' : 'Quick' }, { value: 'natural', label: zh ? '自然' : 'Natural' }, { value: 'thoughtful', label: zh ? '思考' : 'Thoughtful' }]}

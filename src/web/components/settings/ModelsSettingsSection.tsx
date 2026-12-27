@@ -786,8 +786,8 @@ export function ModelsSettingsSection({
                     <AlertTriangle size={14} className="runtime-transparency-icon" />
                     <span className="runtime-transparency-text">
                       {zh
-                        ? "语音断句快判与插话分流需要上方「API 供应商与模型池」配置有效 API Key。"
-                        : "Voice turn-check and frontline triage require a configured API Key in API Providers above."}
+                        ? "未配置 API Key 时会自动使用内置本地智能断句与规则分流（支持直接搭配 Codex / AGY / Pi CLI）；如需大模型语义快判，可在上方「API 供应商与模型池」按需添加。"
+                        : "Without an API key, built-in local smart end-of-turn detection and rule-based triage work automatically with Codex / AGY / Pi CLI. Add an API provider above only if you want LLM-based fast triage."}
                     </span>
                   </div>
                 ) : null}

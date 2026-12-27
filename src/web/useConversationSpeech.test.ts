@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { draftDecision, draftDiscard, VoiceTurn } from './voiceTurn.js';
+import { classifyLocalVoiceTurn, draftDecision, draftDiscard, VoiceTurn } from './voiceTurn.js';
 import {
   thinkingTrigger,
   cleanupScheduledAudioResources,
@@ -34,6 +34,29 @@ describe('spoken drafts', () => {
     expect(thinkingTrigger('先别回答，我还有一个要求', []).text).toBe('我还有一个要求');
     expect(draftDecision('如果', undefined, 'wait')).toBe('listening');
     expect(draftDecision('应该怎么做？', 'listening', 'end')).toBeUndefined();
+  });
+
+  it('classifies end-of-turn locally without an API key (e.g. Codex CLI mode)', async () => {
+    expect(classifyLocalVoiceTurn('帮我画一个架构图')).toBe('end');
+    expect(classifyLocalVoiceTurn('这个方案你觉得怎么样？')).toBe('end');
+    expect(classifyLocalVoiceTurn('帮我把左边改成蓝色。')).toBe('end');
+    expect(classifyLocalVoiceTurn('帮我画一个')).toBe('wait');
+    expect(classifyLocalVoiceTurn('我觉得然后。')).toBe('wait');
+    expect(classifyLocalVoiceTurn('先听我说，')).toBe('wait');
+    expect(classifyLocalVoiceTurn('我想做一个管理系统')).toBe('thinking');
+    expect(classifyLocalVoiceTurn('主要是管理员工。', 'thinking')).toBe('thinking');
+    expect(classifyLocalVoiceTurn('你帮我设计一下吧。', 'thinking')).toBe('end');
+
+    const waitTurn = new VoiceTurn();
+    await waitTurn.segment(new Blob(['audio']), performance.now() - 60000, { pace: 'natural', modelId: 'local' }, [],
+      async () => ({ text: '帮我画一个' }), () => false);
+    expect(waitTurn.hold).toBe('listening');
+
+    const endTurn = new VoiceTurn();
+    const out = await endTurn.segment(new Blob(['audio']), performance.now() - 60000, { pace: 'natural', modelId: 'local' }, [],
+      async () => ({ text: '帮我画一个登录流程图。' }), () => false);
+    expect(endTurn.hold).toBeUndefined();
+    expect(out).toBe('帮我画一个登录流程图。');
   });
 });
 

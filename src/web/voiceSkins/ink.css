@@ -513,6 +513,39 @@
   border-color: var(--line-2);
   box-shadow: var(--shadow-lg);
 }
+.ink-composer-models .pop-panel .pop-item {
+  background: transparent;
+  color: var(--ink);
+}
+.ink-composer-models .pop-panel .pop-item-sub {
+  color: var(--muted);
+}
+.ink-composer-models .pop-panel .pop-item:not(:disabled):hover {
+  background: var(--hover);
+  color: var(--ink);
+  opacity: 1;
+}
+.ink-composer-models .pop-panel .pop-item:not(:disabled):hover .pop-item-sub,
+.ink-composer-models .pop-panel .pop-item.active .pop-item-sub {
+  color: var(--ink-2);
+}
+.ink-composer-models .pop-panel .pop-item.active,
+.ink-composer-models .pop-panel .pop-item.active:not(:disabled):hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  opacity: 1;
+}
+.ink-composer-models .pop-panel .model-effort-grid button:not(:disabled):hover {
+  background: var(--hover);
+  color: var(--ink);
+  opacity: 1;
+}
+.ink-composer-models .pop-panel .model-effort-grid button.active,
+.ink-composer-models .pop-panel .model-effort-grid button.active:not(:disabled):hover {
+  background: var(--panel);
+  color: var(--ink);
+  opacity: 1;
+}
 .ink-composer-sep {
   display: inline-block; width: 1px; height: 15px; background: var(--line-2); flex: none; margin: 0 1px;
 }
@@ -893,7 +926,7 @@
 @media (hover:hover) {
   :is(.ink-scene,.ink-focus,.ink-preferences) button:not(:disabled):hover { background-color: var(--hover); color: var(--ink); }
   .ink-history-actions button:first-child:not(:disabled):hover,
-  .ink-commands form.ink-input-form button:not(:disabled):hover,
+  .ink-commands form.ink-input-form button.ink-send-btn:not(:disabled):hover,
   .ink-dock button.ink-mic:not(:disabled):hover { opacity: .88; background-color: var(--ink); color: var(--on-ink); }
   .ink-dock button.ink-mic.is-live:not(:disabled):hover { background-color: var(--ok); color: #fff; }
   .ink-dock button.ink-end:not(:disabled):hover { background-color: var(--err-soft); color: var(--err); opacity: .85; }

@@ -212,7 +212,12 @@ export function VoiceHomePage({
   const models = useMemo(() => configuredModelsFromConfig(data.config), [data.config]);
   const [turnPolicy, setTurnPolicy] = useState(readTurnPolicy);
   const autoDetector = models.find(item => item.id === data.config.auxiliaryModels?.fastModelId) ?? models.find(item => /deepseek.*flash/i.test(item.model));
-  const detector = turnPolicy.modelId === "auto" ? autoDetector : models.find(item => item.id === turnPolicy.modelId);
+  const detector = turnPolicy.modelId === "auto"
+    ? autoDetector
+    : turnPolicy.modelId === "local" || turnPolicy.modelId === ""
+      ? undefined
+      : models.find(item => item.id === turnPolicy.modelId);
+  const resolvedTurnModelId = detector?.id ?? (turnPolicy.modelId === "" ? "" : "local");
   const defaultModel = defaultConfiguredModel(data.config) ?? models[0] ?? null;
   const [selectedModelId, setSelectedModelId] = useState<string | null>(() => {
     if (effectiveVoiceRuntime.mode === "inkvoice" && effectiveVoiceRuntime.modelId && models.some((item) => item.id === effectiveVoiceRuntime.modelId)) {
@@ -2259,7 +2264,7 @@ export function VoiceHomePage({
     onVoiceSubmit: handleVoiceSubmit,
     onVoiceBusySubmit: handleVoiceBusySubmit,
     endSilenceMs: 420,
-    turnPolicy: { ...turnPolicy, modelId: detector?.id ?? "" },
+    turnPolicy: { ...turnPolicy, modelId: resolvedTurnModelId },
     onVoiceInterrupt: interrupt,
     onInterruptionReview: reviewDeskUpdates,
     activeTurnId,

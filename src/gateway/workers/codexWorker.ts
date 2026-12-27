@@ -340,9 +340,13 @@ class CodexAppServerClient {
   private readonly permissionHandlers = new Map<string, NonNullable<CodexWorkerInput["onPermission"]>>();
   private readonly startedThreads = new Set<string>();
   private readonly loadedThreadFingerprints = new Map<string, string>();
+  private hasExternalInkvoiceMcp = false;
 
   isThreadReady(threadId: string, cwd?: string, options?: Pick<CodexWorkerInput, "model" | "mcp" | "skipPermissionPrompts">) {
-    return Boolean(this.child && this.loadedThreadFingerprints.get(threadId) === codexThreadFingerprint(cwd, options));
+    return Boolean(
+      this.child &&
+      this.loadedThreadFingerprints.get(threadId) === codexThreadFingerprint(cwd, options, this.hasExternalInkvoiceMcp)
+    );
   }
 
   forgetThread(threadId: string) {
@@ -373,34 +377,38 @@ class CodexAppServerClient {
       return models;
     };
     const [models, settings] = await Promise.all([list(), config]);
+    const rawConfig = isRecord(settings) && isRecord(settings.config) ? settings.config : {};
+    this.hasExternalInkvoiceMcp = Boolean(isRecord(rawConfig.mcp_servers) && isRecord(rawConfig.mcp_servers.inkvoice));
     return parseCodexCatalog(models, settings);
   }
 
   async startThread(cwd?: string, options?: Pick<CodexWorkerInput, "model" | "mcp" | "skipPermissionPrompts">) {
+    const disableExternalInkvoice = this.hasExternalInkvoiceMcp;
     const result = await this.request("thread/start", {
       cwd: cwd || null,
       sandbox: "danger-full-access",
       approvalPolicy: options?.skipPermissionPrompts === false ? "on-request" : "never",
       serviceName: "inkvoice",
       threadSource: "inkvoice",
-      ...codexThreadOverrides(options)
+      ...codexThreadOverrides(options, disableExternalInkvoice)
     });
     const threadId = threadIdFromResult(result);
     if (!threadId) throw new Error("Codex app-server did not return a thread id.");
     this.startedThreads.add(threadId);
-    this.loadedThreadFingerprints.set(threadId, codexThreadFingerprint(cwd, options));
+    this.loadedThreadFingerprints.set(threadId, codexThreadFingerprint(cwd, options, disableExternalInkvoice));
     return threadId;
   }
 
   async resumeThread(threadId: string, cwd?: string, options?: Pick<CodexWorkerInput, "model" | "mcp" | "skipPermissionPrompts">) {
-    const fingerprint = codexThreadFingerprint(cwd, options);
+    const disableExternalInkvoice = this.hasExternalInkvoiceMcp;
+    const fingerprint = codexThreadFingerprint(cwd, options, disableExternalInkvoice);
     try {
       const result = await this.request("thread/resume", {
         threadId,
         cwd: cwd || null,
         sandbox: "danger-full-access",
         approvalPolicy: options?.skipPermissionPrompts === false ? "on-request" : "never",
-        ...codexThreadOverrides(options)
+        ...codexThreadOverrides(options, disableExternalInkvoice)
       });
       const resolvedId = threadIdFromResult(result) ?? threadId;
       this.loadedThreadFingerprints.set(resolvedId, fingerprint);
@@ -478,6 +486,7 @@ class CodexAppServerClient {
       this.connected = null;
       this.startedThreads.clear();
       this.loadedThreadFingerprints.clear();
+      this.hasExternalInkvoiceMcp = false;
       this.failAll(error);
     });
 
@@ -618,22 +627,39 @@ function optionalString(value: unknown) {
   return typeof value === "string" && value ? value : undefined;
 }
 
-function codexThreadFingerprint(cwd?: string, options?: Pick<CodexWorkerInput, "model" | "mcp" | "skipPermissionPrompts">) {
+function codexThreadFingerprint(
+  cwd?: string,
+  options?: Pick<CodexWorkerInput, "model" | "mcp" | "skipPermissionPrompts">,
+  disableExternalInkvoice = false
+) {
   return JSON.stringify({
     cwd: cwd || null,
     model: options?.model ?? null,
     approvalPolicy: options?.skipPermissionPrompts === false ? "on-request" : "never",
-    mcp: options?.mcp ? [options.mcp.url, options.mcp.token] : null
+    mcp: options?.mcp ? [options.mcp.url, options.mcp.token, disableExternalInkvoice] : null
   });
 }
 
-function codexThreadOverrides(options?: Pick<CodexWorkerInput, "model" | "mcp">) {
+function codexThreadOverrides(
+  options?: Pick<CodexWorkerInput, "model" | "mcp">,
+  disableExternalInkvoice = false
+) {
   const mcp = options?.mcp;
   return {
     ...(options?.model ? { model: options.model } : {}),
-    ...(mcp ? { config: { "mcp_servers.inkvoice": {
-      url: mcp.url, http_headers: { Authorization: `Bearer ${mcp.token}` }, required: true, tool_timeout_sec: 86_460
-    } } } : {})
+    ...(mcp ? {
+      config: {
+        // Use a dedicated runtime key so we never merge HTTP `url` onto a user's
+        // stdio `[mcp_servers.inkvoice]` entry in ~/.codex/config.toml.
+        "mcp_servers.inkvoice_runtime": {
+          url: mcp.url,
+          http_headers: { Authorization: `Bearer ${mcp.token}` },
+          required: true,
+          tool_timeout_sec: 86_460
+        },
+        ...(disableExternalInkvoice ? { "mcp_servers.inkvoice.enabled": false } : {})
+      }
+    } : {})
   };
 }
 
