@@ -1,0 +1,295 @@
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.iv-showcase-shell {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+}
+
+.iv-showcase-bar {
+  position: relative;
+  z-index: 40;
+  flex: none;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--raised) 98%, transparent);
+  border-bottom: 1px solid var(--line-2);
+  box-shadow: var(--shadow-sm);
+}
+
+.iv-showcase-brand {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 650;
+  font-size: 13.5px;
+  white-space: nowrap;
+  padding-right: 4px;
+}
+
+.iv-showcase-brand .lucide {
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.iv-showcase-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-right: 16px;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent 100%);
+}
+.iv-showcase-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.iv-showcase-tab {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.iv-showcase-tab:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.iv-showcase-tab[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.iv-showcase-tab small {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  opacity: 0.72;
+}
+
+.iv-showcase-controls {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.iv-showcase-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.iv-showcase-btn:hover {
+  background: var(--hover);
+}
+
+.iv-showcase-btn.is-primary {
+  background: var(--ink);
+  color: var(--on-ink);
+  border-color: var(--ink);
+}
+
+.iv-showcase-btn .lucide {
+  width: 14px;
+  height: 14px;
+}
+
+.iv-showcase-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+}
+
+.iv-showcase-stage .ink-board {
+  flex: 1;
+  --tool-top: 14px;
+  --control-bottom: 14px;
+  --east: 16px;
+  --west: 16px;
+}
+
+.iv-showcase-badge {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--raised) 90%, transparent);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 12px;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.iv-showcase-badge b {
+  font-weight: 650;
+}
+
+.iv-showcase-badge span {
+  color: var(--ink-2);
+}
+
+.iv-showcase-badge code {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--sunk);
+  color: var(--ink-2);
+}
+
+/* Interactive reproducible prompt card (hidden in ?clean=1 capture mode) */
+.iv-showcase-prompt {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  z-index: 35;
+  width: min(560px, calc(100vw - 260px));
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--raised) 96%, transparent);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.iv-showcase-shell:not(.is-clean) .ink-hud-status {
+  display: none;
+}
+
+.iv-showcase-prompt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.iv-showcase-prompt-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.iv-showcase-prompt-title .lucide {
+  width: 14px;
+  height: 14px;
+  color: #c65d2e;
+  flex: none;
+}
+
+.iv-showcase-prompt-title b {
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.iv-showcase-prompt-title span {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.iv-showcase-copy {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.iv-showcase-copy:hover {
+  background: var(--hover);
+}
+
+.iv-showcase-copy .lucide {
+  width: 12.5px;
+  height: 12.5px;
+}
+
+.iv-showcase-prompt p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  user-select: text;
+}
+
+/* Clean stage mode (?clean=1) for crisp automated GIF/WebP/PNG capture */
+.iv-showcase-shell.is-clean .ink-drawing-hud,
+.iv-showcase-shell.is-clean .ink-hud-right,
+.iv-showcase-shell.is-clean .ink-hud-status,
+.iv-showcase-shell.is-clean .iv-showcase-prompt {
+  display: none !important;
+}

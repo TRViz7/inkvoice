@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "auditedAt": "2026-12-26",
+  "releaseVersion": "0.3.0",
+  "mainLicenseStatus": {
+    "status": "approved",
+    "file": "LICENSE",
+    "spdxLicense": "MIT",
+    "copyright": "Copyright (c) 2026 zhaoxiao",
+    "replacesThirdPartyNotices": false,
+    "note": "MIT applies only to InkVoice original source code and does not replace third-party font, stroke data, or dependency licenses."
+  },
+  "staticContentAssets": [
+    {
+      "id": "excalifont",
+      "packageName": "excalifont",
+      "installedVersion": "1.0.0",
+      "declaredRange": "^1.0.0",
+      "spdxLicense": "OFL-1.1",
+      "verifiedLicenseFile": "node_modules/excalifont/OFL.txt",
+      "licenseFilePresentInNodeModules": true,
+      "copyright": "Copyright (c) 2024 by Excalidraw. All rights reserved.",
+      "bundledOutputPaths": [
+        "ink-fonts/Excalifont-Regular.woff2",
+        "ink-fonts/OFL.txt",
+        "ink-licenses.json"
+      ],
+      "auditStatus": "verified_ok",
+      "legalReviewRequired": false,
+      "notes": "Complete OFL-1.1 license text is present and emitted/served with build outputs."
+    },
+    {
+      "id": "xiaolai",
+      "packageName": "@chinese-fonts/xiaolai",
+      "installedVersion": "3.0.0",
+      "declaredRange": "^3.0.0",
+      "wrapperPackageJsonLicense": "MIT",
+      "embeddedFontMetadataLicense": "OFL-1.1",
+      "verifiedWrapperLicenseFile": "node_modules/@chinese-fonts/xiaolai/LICENSE",
+      "verifiedOriginalFontOflFile": "licenses/XIAOLAI-OFL.txt",
+      "originalFontOflFileBundled": true,
+      "embeddedFontMetadataEvidence": "node_modules/@chinese-fonts/xiaolai/dist/Xiaolai/reporter.bin -> Xiaolai SC:Version 3.11 | Copyright 2020 LXGW / Nozomi Seto | SIL Open Font License, Version 1.1 (http://scripts.sil.org/OFL)",
+      "bundledOutputPaths": [
+        "ink-fonts/*.woff2",
+        "ink-fonts/fonts.css",
+        "ink-fonts/XIAOLAI-OFL.txt",
+        "ink-fonts/XIAOLAI-WRAPPER-LICENSE.txt",
+        "ink-licenses.json"
+      ],
+      "auditStatus": "verified_ok",
+      "legalReviewRequired": false,
+      "notes": "Full upstream SIL OFL 1.1 text (LXGW / Nozomi Seto) is bundled in licenses/XIAOLAI-OFL.txt and emitted/served alongside the wrapper MIT license."
+    },
+    {
+      "id": "hanzi-writer-data",
+      "packageName": "hanzi-writer-data",
+      "installedVersion": "2.0.1",
+      "declaredRange": "2.0.1",
+      "spdxLicense": "SEE LICENSE IN ARPHICPL.TXT",
+      "verifiedLicenseFile": "node_modules/hanzi-writer-data/ARPHICPL.TXT",
+      "licenseFilePresentInNodeModules": true,
+      "copyright": "Copyright (C) 1999 Arphic Technology Co., Ltd. (Make Me a Hanzi / Hanzi Writer Data)",
+      "bundledOutputPaths": [
+        "ink-data/welcome.json",
+        "ink-data/common.json",
+        "ink-data/*.json",
+        "ink-data/ARPHICPL.TXT",
+        "ink-licenses.json"
+      ],
+      "auditStatus": "verified_ok",
+      "legalReviewRequired": false,
+      "notes": "Unmodified ARPHICPL.TXT is emitted and served under /ink-data/, and each partitioned bucket JSON includes modification date and license notice per ARPHICPL Clause 2(a)."
+    }
+  ],
+  "directRuntimeDependencies": [
+    { "name": "@chinese-fonts/xiaolai", "declaredRange": "^3.0.0", "license": "MIT (wrapper) / OFL-1.1 (font)" },
+    { "name": "@fastify/static", "declaredRange": "^8.3.0", "license": "MIT" },
+    { "name": "@fastify/websocket", "declaredRange": "^11.2.0", "license": "MIT" },
+    { "name": "@openai/agents", "declaredRange": "^0.13.5", "license": "MIT" },
+    { "name": "@tanstack/react-query", "declaredRange": "^5.90.7", "license": "MIT" },
+    { "name": "@tanstack/react-router", "declaredRange": "^1.170.18", "license": "MIT" },
+    { "name": "better-sqlite3", "declaredRange": "^12.4.1", "license": "MIT", "nativeAddon": true },
+    { "name": "excalifont", "declaredRange": "^1.0.0", "license": "OFL-1.1" },
+    { "name": "fastify", "declaredRange": "^5.6.2", "license": "MIT" },
+    { "name": "hanzi-writer-data", "declaredRange": "2.0.1", "license": "SEE LICENSE IN ARPHICPL.TXT" },
+    { "name": "https-proxy-agent", "declaredRange": "^9.1.0", "license": "MIT" },
+    { "name": "lucide-react", "declaredRange": "^0.548.0", "license": "ISC" },
+    { "name": "nanoid", "declaredRange": "^5.1.6", "license": "MIT" },
+    { "name": "openai", "declaredRange": "^6.48.0", "license": "Apache-2.0" },
+    { "name": "perfect-freehand", "declaredRange": "^1.2.3", "license": "MIT" },
+    { "name": "react", "declaredRange": "^19.2.0", "license": "MIT" },
+    { "name": "react-dom", "declaredRange": "^19.2.0", "license": "MIT" },
+    { "name": "react-markdown", "declaredRange": "^10.1.0", "license": "MIT" },
+    { "name": "remark-gfm", "declaredRange": "^4.0.1", "license": "MIT" },
+    { "name": "roughjs", "declaredRange": "^4.6.6", "license": "MIT" },
+    { "name": "undici", "declaredRange": "^7.30.5", "license": "MIT" },
+    { "name": "ws", "declaredRange": "^8.23.4", "license": "MIT" },
+    { "name": "zod", "declaredRange": "^4.1.12", "license": "MIT" }
+  ],
+  "publishBlockers": []
+}

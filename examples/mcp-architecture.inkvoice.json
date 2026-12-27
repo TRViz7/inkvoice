@@ -1,0 +1,177 @@
+{
+  "id": "example-mcp-architecture",
+  "folioNumber": 1,
+  "kind": "whiteboard",
+  "kicker": "WHITEBOARD",
+  "title": "InkVoice MCP 实时协作架构",
+  "version": 1,
+  "updatedAt": "2026-12-27T00:00:00.000Z",
+  "sceneV2": {
+    "version": 2,
+    "id": "example-mcp-architecture",
+    "title": "InkVoice MCP 实时协作架构",
+    "revision": 1,
+    "style": "sketch",
+    "order": [
+      "agents",
+      "mcp",
+      "v2",
+      "board",
+      "human",
+      "snap"
+    ],
+    "frames": {},
+    "nodes": {
+      "agents": {
+        "id": "agents",
+        "kind": "box",
+        "label": "AI Agents",
+        "detail": "Codex / Claude / Cursor",
+        "color": "blue",
+        "world": {
+          "x": 40,
+          "y": 65,
+          "width": 240,
+          "height": 84
+        }
+      },
+      "mcp": {
+        "id": "mcp",
+        "kind": "box",
+        "label": "MCP 网关",
+        "detail": "HTTP & stdio 协议",
+        "color": "ink",
+        "world": {
+          "x": 425,
+          "y": 65,
+          "width": 240,
+          "height": 84
+        }
+      },
+      "v2": {
+        "id": "v2",
+        "kind": "box",
+        "label": "Canvas V2",
+        "detail": "分层场景与幂等更新",
+        "color": "green",
+        "world": {
+          "x": 810,
+          "y": 65,
+          "width": 240,
+          "height": 84
+        }
+      },
+      "board": {
+        "id": "board",
+        "kind": "box",
+        "label": "手绘白板",
+        "detail": "SSE 逐笔运笔动画",
+        "color": "green",
+        "world": {
+          "x": 810,
+          "y": 315,
+          "width": 240,
+          "height": 84
+        }
+      },
+      "human": {
+        "id": "human",
+        "kind": "box",
+        "label": "人类圈注",
+        "detail": "红笔标注 / 拖拽 / 备注",
+        "color": "amber",
+        "world": {
+          "x": 425,
+          "y": 315,
+          "width": 240,
+          "height": 84
+        }
+      },
+      "snap": {
+        "id": "snap",
+        "kind": "box",
+        "label": "快照交回",
+        "detail": "PNG + SVG + JSON",
+        "color": "blue",
+        "world": {
+          "x": 40,
+          "y": 315,
+          "width": 240,
+          "height": 84
+        }
+      }
+    },
+    "edges": {
+      "e1": {
+        "id": "e1",
+        "from": "agents",
+        "to": "mcp",
+        "label": "canvas_draw",
+        "color": "blue"
+      },
+      "e2": {
+        "id": "e2",
+        "from": "mcp",
+        "to": "v2",
+        "label": "校验落库",
+        "color": "ink"
+      },
+      "e3": {
+        "id": "e3",
+        "from": "v2",
+        "to": "board",
+        "label": "实时推流",
+        "color": "green"
+      },
+      "e4": {
+        "id": "e4",
+        "from": "board",
+        "to": "human",
+        "label": "等待审阅",
+        "color": "amber"
+      },
+      "e5": {
+        "id": "e5",
+        "from": "human",
+        "to": "snap",
+        "label": "提交修改",
+        "color": "amber"
+      },
+      "e6": {
+        "id": "e6",
+        "from": "snap",
+        "to": "agents",
+        "label": "多模态闭环",
+        "color": "blue"
+      }
+    },
+    "groups": {
+      "g-ai": {
+        "id": "g-ai",
+        "label": "Agent 实时绘图链路",
+        "members": [
+          "agents",
+          "mcp",
+          "v2"
+        ],
+        "color": "blue"
+      },
+      "g-loop": {
+        "id": "g-loop",
+        "label": "人机协同修改闭环",
+        "members": [
+          "board",
+          "human",
+          "snap"
+        ],
+        "color": "amber"
+      }
+    },
+    "plots": {},
+    "emphases": {},
+    "locks": {},
+    "userMarks": [],
+    "updatedAt": "2026-12-27T00:00:00.000Z"
+  },
+  "marks": []
+}

@@ -1,0 +1,400 @@
+{
+  "id": "example-auth-flowchart",
+  "folioNumber": 1,
+  "kind": "whiteboard",
+  "kicker": "WHITEBOARD",
+  "title": "用户登录认证全流程",
+  "version": 4,
+  "updatedAt": "2026-12-28T00:00:00.000Z",
+  "sceneV2": {
+    "version": 2,
+    "id": "example-auth-flowchart",
+    "title": "用户登录认证全流程",
+    "revision": 4,
+    "style": "precision",
+    "order": [
+      "wait",
+      "retry",
+      "verify",
+      "login",
+      "reenter",
+      "failure",
+      "check",
+      "smsNeeded",
+      "session",
+      "home",
+      "smsSend",
+      "smsInput",
+      "smsValid",
+      "smsRetry",
+      "smsReenter",
+      "smsStop"
+    ],
+    "frames": {},
+    "nodes": {
+      "wait": {
+        "id": "wait",
+        "kind": "box",
+        "label": "暂时限制登录",
+        "detail": "请稍后再试",
+        "color": "red",
+        "world": {
+          "x": 28,
+          "y": 28,
+          "width": 220,
+          "height": 97.28
+        }
+      },
+      "retry": {
+        "id": "retry",
+        "kind": "box",
+        "label": "允许再次登录？",
+        "detail": "检查登录失败次数",
+        "color": "amber",
+        "placeBeside": "wait",
+        "side": "right",
+        "world": {
+          "x": 296,
+          "y": 28,
+          "width": 250,
+          "height": 97.28
+        }
+      },
+      "verify": {
+        "id": "verify",
+        "kind": "box",
+        "label": "核验账号和密码",
+        "detail": "服务端检查账号状态",
+        "color": "blue",
+        "placeBeside": "retry",
+        "side": "right",
+        "world": {
+          "x": 594,
+          "y": 28,
+          "width": 250,
+          "height": 97.28
+        }
+      },
+      "login": {
+        "id": "login",
+        "kind": "box",
+        "label": "提交登录信息",
+        "detail": "输入账号和密码",
+        "color": "blue",
+        "placeBeside": "verify",
+        "side": "above",
+        "world": {
+          "x": 609,
+          "y": -117.28,
+          "width": 220,
+          "height": 97.28
+        }
+      },
+      "reenter": {
+        "id": "reenter",
+        "kind": "box",
+        "label": "重新输入密码",
+        "detail": "可同时修改账号",
+        "color": "blue",
+        "placeBeside": "retry",
+        "side": "above",
+        "world": {
+          "x": 311,
+          "y": -117.28,
+          "width": 220,
+          "height": 97.28
+        }
+      },
+      "failure": {
+        "id": "failure",
+        "kind": "box",
+        "label": "提示登录失败",
+        "detail": "记录本次失败",
+        "color": "red",
+        "placeBeside": "retry",
+        "side": "below",
+        "world": {
+          "x": 311,
+          "y": 173.28,
+          "width": 220,
+          "height": 97.28
+        }
+      },
+      "check": {
+        "id": "check",
+        "kind": "box",
+        "label": "核验是否通过？",
+        "detail": "账号正常且密码正确",
+        "color": "amber",
+        "placeBeside": "verify",
+        "side": "below",
+        "world": {
+          "x": 594,
+          "y": 173.28,
+          "width": 250,
+          "height": 97.28
+        }
+      },
+      "smsNeeded": {
+        "id": "smsNeeded",
+        "kind": "box",
+        "label": "需短信验证？",
+        "detail": "根据登录策略判断",
+        "color": "amber",
+        "placeBeside": "check",
+        "side": "below",
+        "world": {
+          "x": 607.8,
+          "y": 318.56,
+          "width": 222.4,
+          "height": 97.28
+        }
+      },
+      "session": {
+        "id": "session",
+        "kind": "box",
+        "label": "建立登录会话",
+        "detail": "认证成功",
+        "color": "green",
+        "placeBeside": "smsNeeded",
+        "side": "below",
+        "world": {
+          "x": 609,
+          "y": 463.84,
+          "width": 220,
+          "height": 97.28
+        }
+      },
+      "home": {
+        "id": "home",
+        "kind": "box",
+        "label": "进入首页",
+        "color": "green",
+        "placeBeside": "session",
+        "side": "below",
+        "world": {
+          "x": 639,
+          "y": 609.12,
+          "width": 160,
+          "height": 62
+        }
+      },
+      "smsSend": {
+        "id": "smsSend",
+        "kind": "box",
+        "label": "发送短信验证码",
+        "detail": "发送至已绑定手机号",
+        "color": "blue",
+        "placeBeside": "smsNeeded",
+        "side": "right",
+        "world": {
+          "x": 962.68,
+          "y": 154.35,
+          "width": 250,
+          "height": 97.28
+        }
+      },
+      "smsInput": {
+        "id": "smsInput",
+        "kind": "box",
+        "label": "输入短信验证码",
+        "detail": "过期可申请重发",
+        "color": "blue",
+        "placeBeside": "smsSend",
+        "side": "right",
+        "world": {
+          "x": 1176.2,
+          "y": 318.56,
+          "width": 250,
+          "height": 97.28
+        }
+      },
+      "smsValid": {
+        "id": "smsValid",
+        "kind": "box",
+        "label": "验证码有效？",
+        "detail": "核对验证码和有效期",
+        "color": "amber",
+        "placeBeside": "smsInput",
+        "side": "below",
+        "world": {
+          "x": 1178.6,
+          "y": 463.84,
+          "width": 245.2,
+          "height": 97.28
+        }
+      },
+      "smsRetry": {
+        "id": "smsRetry",
+        "kind": "box",
+        "label": "允许再次验证？",
+        "detail": "检查并记录失败次数",
+        "color": "amber",
+        "placeBeside": "smsValid",
+        "side": "right",
+        "world": {
+          "x": 1471.8,
+          "y": 463.84,
+          "width": 250,
+          "height": 97.28
+        }
+      },
+      "smsReenter": {
+        "id": "smsReenter",
+        "kind": "box",
+        "label": "重新填写验证码",
+        "detail": "核对收到的短信",
+        "color": "blue",
+        "placeBeside": "smsRetry",
+        "side": "above",
+        "world": {
+          "x": 1471.8,
+          "y": 318.56,
+          "width": 250,
+          "height": 97.28
+        }
+      },
+      "smsStop": {
+        "id": "smsStop",
+        "kind": "box",
+        "label": "暂停短信验证",
+        "detail": "请稍后重新登录",
+        "color": "red",
+        "placeBeside": "smsRetry",
+        "side": "below",
+        "world": {
+          "x": 1486.8,
+          "y": 609.12,
+          "width": 220,
+          "height": 97.28
+        }
+      }
+    },
+    "edges": {
+      "submit": {
+        "id": "submit",
+        "from": "login",
+        "to": "verify",
+        "color": "blue"
+      },
+      "result": {
+        "id": "result",
+        "from": "verify",
+        "to": "check",
+        "color": "blue"
+      },
+      "pass": {
+        "id": "pass",
+        "from": "check",
+        "to": "smsNeeded",
+        "label": "是",
+        "color": "green"
+      },
+      "smsSkip": {
+        "id": "smsSkip",
+        "from": "smsNeeded",
+        "to": "session",
+        "label": "否",
+        "color": "green"
+      },
+      "enter": {
+        "id": "enter",
+        "from": "session",
+        "to": "home",
+        "color": "green"
+      },
+      "deny": {
+        "id": "deny",
+        "from": "check",
+        "to": "failure",
+        "label": "否",
+        "color": "red"
+      },
+      "count": {
+        "id": "count",
+        "from": "failure",
+        "to": "retry",
+        "color": "red"
+      },
+      "again": {
+        "id": "again",
+        "from": "retry",
+        "to": "reenter",
+        "label": "是",
+        "color": "blue"
+      },
+      "return": {
+        "id": "return",
+        "from": "reenter",
+        "to": "login",
+        "color": "blue"
+      },
+      "limit": {
+        "id": "limit",
+        "from": "retry",
+        "to": "wait",
+        "label": "否",
+        "color": "red"
+      },
+      "smsStart": {
+        "id": "smsStart",
+        "from": "smsNeeded",
+        "to": "smsSend",
+        "label": "是",
+        "color": "blue"
+      },
+      "smsEnter": {
+        "id": "smsEnter",
+        "from": "smsSend",
+        "to": "smsInput",
+        "color": "blue"
+      },
+      "smsSubmit": {
+        "id": "smsSubmit",
+        "from": "smsInput",
+        "to": "smsValid",
+        "color": "blue"
+      },
+      "smsPass": {
+        "id": "smsPass",
+        "from": "smsValid",
+        "to": "session",
+        "label": "是",
+        "color": "green"
+      },
+      "smsFail": {
+        "id": "smsFail",
+        "from": "smsValid",
+        "to": "smsRetry",
+        "label": "否",
+        "color": "red"
+      },
+      "smsAgain": {
+        "id": "smsAgain",
+        "from": "smsRetry",
+        "to": "smsReenter",
+        "label": "是",
+        "color": "blue"
+      },
+      "smsReturn": {
+        "id": "smsReturn",
+        "from": "smsReenter",
+        "to": "smsInput",
+        "color": "blue"
+      },
+      "smsLimit": {
+        "id": "smsLimit",
+        "from": "smsRetry",
+        "to": "smsStop",
+        "label": "否",
+        "color": "red"
+      }
+    },
+    "groups": {},
+    "plots": {},
+    "emphases": {},
+    "locks": {},
+    "userMarks": [],
+    "updatedAt": "2026-12-27T16:09:16.459Z"
+  }
+}

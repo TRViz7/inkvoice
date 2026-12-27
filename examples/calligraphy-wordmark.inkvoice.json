@@ -1,0 +1,1216 @@
+{
+  "id": "example-calligraphy-wordmark",
+  "folioNumber": 1,
+  "kind": "whiteboard",
+  "kicker": "WHITEBOARD",
+  "title": "Parlio 艺术字标",
+  "version": 1,
+  "updatedAt": "2026-12-28T00:00:00.000Z",
+  "sceneV2": {
+    "version": 2,
+    "id": "example-calligraphy-wordmark",
+    "title": "Parlio 艺术字标",
+    "revision": 1,
+    "style": "precision",
+    "order": [
+      "sheet"
+    ],
+    "frames": {
+      "sheet": {
+        "id": "sheet",
+        "viewBox": [
+          0,
+          0,
+          640,
+          360
+        ],
+        "world": {
+          "x": 28,
+          "y": 28,
+          "width": 955
+        },
+        "layerOrder": [
+          "base",
+          "filigree",
+          "shadow",
+          "letter_p",
+          "letter_a",
+          "letter_r",
+          "letter_l",
+          "letter_i",
+          "letter_o",
+          "accents"
+        ],
+        "layers": {
+          "base": {
+            "id": "base",
+            "revision": 1,
+            "strokes": [
+              {
+                "id": "wash_warm",
+                "d": "M94 218 C160 156 268 142 356 174 C412 194 468 184 548 148",
+                "stroke": "#ebbaa8",
+                "strokeWidth": 16,
+                "opacity": 0.18,
+                "brush": "wash",
+                "pressure": [
+                  0.2,
+                  0.85,
+                  1,
+                  0.9,
+                  0.6,
+                  0.15
+                ]
+              },
+              {
+                "id": "wash_warm",
+                "d": "M116 178 C194 148 286 168 378 154 C444 144 498 162 552 192",
+                "stroke": "#f3d3c1",
+                "strokeWidth": 16,
+                "opacity": 0.16,
+                "brush": "wash",
+                "pressure": [
+                  0.15,
+                  0.75,
+                  1,
+                  0.85,
+                  0.2
+                ]
+              },
+              {
+                "id": "wash_cool",
+                "d": "M264 134 C334 102 426 118 518 158 C546 170 564 188 538 214",
+                "stroke": "#aec4d6",
+                "strokeWidth": 16,
+                "opacity": 0.18,
+                "brush": "wash",
+                "pressure": [
+                  0.15,
+                  0.8,
+                  1,
+                  0.9,
+                  0.2
+                ]
+              },
+              {
+                "id": "wash_cool",
+                "d": "M134 244 C228 228 342 214 456 226 C504 232 544 218 564 202",
+                "stroke": "#9bb4c9",
+                "strokeWidth": 15,
+                "opacity": 0.15,
+                "brush": "wash",
+                "pressure": [
+                  0.2,
+                  0.85,
+                  1,
+                  0.7,
+                  0.15
+                ]
+              },
+              {
+                "id": "wash_glow",
+                "d": "M340 104 C374 72 428 84 446 124 C456 146 436 168 408 176",
+                "stroke": "#e8b09e",
+                "strokeWidth": 14,
+                "opacity": 0.14,
+                "brush": "wash",
+                "pressure": [
+                  0.2,
+                  0.9,
+                  1,
+                  0.5,
+                  0.1
+                ]
+              },
+              {
+                "id": "wash_gold",
+                "d": "M84 264 C166 250 282 246 414 242 C474 240 526 230 562 216",
+                "stroke": "#d9b382",
+                "strokeWidth": 10,
+                "opacity": 0.12,
+                "brush": "wash",
+                "pressure": [
+                  0.15,
+                  0.7,
+                  0.9,
+                  0.6,
+                  0.1
+                ]
+              }
+            ],
+            "labels": []
+          },
+          "filigree": {
+            "id": "filigree",
+            "revision": 1,
+            "strokes": [
+              {
+                "id": "gold_orbit",
+                "d": "M88 188 C102 108 242 66 402 74 C504 80 572 114 568 152",
+                "stroke": "#c99342",
+                "strokeWidth": 1.6,
+                "opacity": 0.48,
+                "brush": "pen",
+                "pressure": [
+                  0.1,
+                  0.6,
+                  0.95,
+                  1,
+                  0.7,
+                  0.15
+                ]
+              },
+              {
+                "id": "underline_gold",
+                "d": "M104 282 C154 268 256 252 388 248 C464 246 522 238 558 222",
+                "stroke": "#c99342",
+                "strokeWidth": 2.2,
+                "opacity": 0.72,
+                "brush": "pen",
+                "pressure": [
+                  0.2,
+                  0.85,
+                  1,
+                  0.8,
+                  0.45,
+                  0.1
+                ]
+              },
+              {
+                "id": "underline_echo",
+                "d": "M152 276 C232 264 338 258 446 256 C488 255 522 248 544 238",
+                "stroke": "#5b6d82",
+                "strokeWidth": 1.2,
+                "opacity": 0.5,
+                "brush": "pen",
+                "pressure": [
+                  0.15,
+                  0.75,
+                  1,
+                  0.65,
+                  0.1
+                ]
+              },
+              {
+                "id": "upper_filigree",
+                "d": "M332 94 C362 60 418 58 448 84",
+                "stroke": "#c99342",
+                "strokeWidth": 1.3,
+                "opacity": 0.45,
+                "brush": "pen",
+                "pressure": [
+                  0.1,
+                  0.8,
+                  1,
+                  0.2
+                ]
+              },
+              {
+                "id": "right_filigree",
+                "d": "M484 238 C524 234 568 210 582 174",
+                "stroke": "#c99342",
+                "strokeWidth": 1.2,
+                "opacity": 0.4,
+                "brush": "pen",
+                "pressure": [
+                  0.1,
+                  0.75,
+                  0.9,
+                  0.15
+                ]
+              }
+            ],
+            "labels": []
+          },
+          "shadow": {
+            "id": "shadow",
+            "revision": 1,
+            "strokes": [
+              {
+                "id": "sh_p",
+                "d": "M133 154 C127 192 119 242 109 288",
+                "stroke": "#6b7c93",
+                "strokeWidth": 10.2,
+                "opacity": 0.18,
+                "brush": "pen",
+                "pressure": [
+                  0.35,
+                  0.95,
+                  1,
+                  0.9,
+                  0.4
+                ]
+              },
+              {
+                "id": "sh_p",
+                "d": "M177 162 C189 178 183 216 153 230",
+                "stroke": "#6b7c93",
+                "strokeWidth": 9.6,
+                "opacity": 0.16,
+                "brush": "pen",
+                "pressure": [
+                  0.35,
+                  0.95,
+                  1,
+                  0.8,
+                  0.3
+                ]
+              },
+              {
+                "id": "sh_a",
+                "d": "M203 174 C191 196 195 228 219 231",
+                "stroke": "#6b7c93",
+                "strokeWidth": 9.8,
+                "opacity": 0.16,
+                "brush": "pen",
+                "pressure": [
+                  0.4,
+                  0.95,
+                  1,
+                  0.75,
+                  0.3
+                ]
+              },
+              {
+                "id": "sh_a",
+                "d": "M259 156 C255 180 249 204 246 222",
+                "stroke": "#6b7c93",
+                "strokeWidth": 9.4,
+                "opacity": 0.18,
+                "brush": "pen",
+                "pressure": [
+                  0.35,
+                  0.9,
+                  1,
+                  0.95,
+                  0.5
+                ]
+              },
+              {
+                "id": "sh_r",
+                "d": "M294 156 C290 180 285 206 281 230",
+                "stroke": "#6b7c93",
+                "strokeWidth": 9.6,
+                "opacity": 0.18,
+                "brush": "pen",
+                "pressure": [
+                  0.4,
+                  0.95,
+                  1,
+                  0.95,
+                  0.45
+                ]
+              },
+              {
+                "id": "sh_l",
+                "d": "M377 96 C369 134 359 182 353 220",
+                "stroke": "#6b7c93",
+                "strokeWidth": 10.2,
+                "opacity": 0.18,
+                "brush": "pen",
+                "pressure": [
+                  0.45,
+                  0.9,
+                  1,
+                  0.98,
+                  0.5
+                ]
+              },
+              {
+                "id": "sh_i",
+                "d": "M420 156 C416 178 411 202 407 220",
+                "stroke": "#6b7c93",
+                "strokeWidth": 9.6,
+                "opacity": 0.18,
+                "brush": "pen",
+                "pressure": [
+                  0.4,
+                  0.95,
+                  1,
+                  0.92,
+                  0.5
+                ]
+              },
+              {
+                "id": "sh_o",
+                "d": "M503 154 C471 156 455 188 461 212 C465 226 477 232 491 231",
+                "stroke": "#6b7c93",
+                "strokeWidth": 10,
+                "opacity": 0.16,
+                "brush": "pen",
+                "pressure": [
+                  0.25,
+                  0.75,
+                  1,
+                  0.95,
+                  0.3
+                ]
+              },
+              {
+                "id": "sh_o",
+                "d": "M491 231 C519 228 533 200 527 172",
+                "stroke": "#6b7c93",
+                "strokeWidth": 7,
+                "opacity": 0.14,
+                "brush": "pen",
+                "pressure": [
+                  0.3,
+                  0.8,
+                  0.9,
+                  0.35
+                ]
+              }
+            ],
+            "labels": []
+          },
+          "letter_p": {
+            "id": "letter_p",
+            "revision": 1,
+            "strokes": [
+              {
+                "id": "p_entry",
+                "d": "M96 164 Q112 148 128 148",
+                "stroke": "#192231",
+                "strokeWidth": 2.6,
+                "opacity": 0.95,
+                "brush": "pen",
+                "pressure": [
+                  0.15,
+                  0.75,
+                  0.9,
+                  0.45
+                ]
+              },
+              {
+                "id": "p_stem",
+                "d": "M128 148 C122 186 114 236 104 282",
+                "stroke": "#192231",
+                "strokeWidth": 10.6,
+                "opacity": 0.98,
+                "brush": "pen",
+                "pressure": [
+                  0.38,
+                  0.96,
+                  1,
+                  0.94,
+                  0.42
+                ]
+              },
+              {
+                "id": "p_tail",
+                "d": "M104 282 C98 298 76 300 72 284 C69 272 84 264 102 270",
+                "stroke": "#192231",
+                "strokeWidth": 3.2,
+                "opacity": 0.95,
+                "brush": "pen",
+                "pressure": [
+                  0.85,
+                  0.6,
+                  0.4,
+                  0.65,
+                  0.15
+                ]
+              },
+              {
+                "id": "p_bowl_top",
+                "d": "M123 176 C132 152 156 142 172 156",
+                "stroke": "#192231",
+                "strokeWidth": 3,
+                "opacity": 0.95,
+                "brush": "pen",
+                "pressure": [
+                  0.25,
+                  0.65,
+                  0.95,
+                  0.65
+                ]
+              },
+              {
+                "id": "p_bowl_right",
+                "d": "M172 156 C184 172 178 210 148 224",
+                "stroke": "#192231",
+                "strokeWidth": 10.2,
+                "opacity": 0.98,
+                "brush": "pen",
+                "pressure": [
+                  0.35,
+                  0.95,
+                  1,
+                  0.82,
+                  0.32
+                ]
+              },
+              {
+                "id": "p_bowl_bot",
+                "d": "M148 224 C132 230 116 222 117 208",
+                "stroke": "#192231",
+                "strokeWidth": 2.8,
+                "opacity": 0.94,
+                "brush": "pen",
+                "pressure": [
+                  0.72,
+                  0.55,
+                  0.32,
+                  0.15
+                ]
+              },
+              {
+                "id": "p_sheen",
+                "d": "M125 156 C120 190 113 232 106 270",
+                "stroke": "#5c7394",
+                "strokeWidth": 1.3,
+                "opacity": 0.42,
+                "brush": "pen",
+                "pressure": [
+                  0.15,
+                  0.8,
+                  0.9,
+                  0.2
+                ]
+              },
+              {
+                "id": "p_sheen",
+                "d": "M173 164 C180 179 175 204 156 218",
+                "stroke": "#d4a154",
+                "strokeWidth": 1.2,
+                "opacity": 0.4,
+                "brush": "pen",
+                "pressure": [
+                  0.15,
+                  0.85,
+                  0.7,
+                  0.15
+                ]
+              },
+              {
+                "id": "p_hatch",
+                "d": "M120 194 L128 186",
+                "stroke": "#36465e",
+                "strokeWidth": 1,
+                "opacity": 0.32,
+                "brush": "pencil",
+                "pressure": [
+                  0.2,
+                  0.9,
+                  0.2
+                ]
+              },
+              {
+                "id": "p_hatch",
+                "d": "M118 202 L129 191",
+                "stroke": "#36465e",
+                "strokeWidth": 1,
+                "opacity": 0.28,
+                "brush": "pencil",
+                "pressure": [
+                  0.2,
+                  0.9,
+                  0.2
+                ]
+              }
+            ],
+            "labels": []
+          },
+          "letter_a": {
+            "id": "letter_a",
+            "revision": 1,
+            "strokes": [
+              {
+                "id": "a_top",
+                "d": "M245 166 C238 146 212 144 198 168",
+                "stroke": "#192231",
+                "strokeWidth": 3.2,
+                "opacity": 0.95,
+                "brush": "pen",
+                "pressure": [
+                  0.25,
+                  0.68,
+                  0.88,
+                  0.7
+                ]
+              },
+              {
+                "id": "a_left",
+                "d": "M198 168 C186 190 190 222 214 225",
+                "stroke": "#192231",
+                "strokeWidth": 10.4,
+                "opacity": 0.98,
+                "brush": "pen",
+                "pressure": [
+                  0.4,
+                  0.95,
+                  1,
+                  0.78,
+                  0.32
+                ]
+              },
+              {
+                "id": "a_return",
+                "d": "M214 225 C230 226 242 212 246 192",
+                "stroke": "#192231",
+                "strokeWidth": 2.6,
+                "opacity": 0.94,
+                "brush": "pen",
+                "pressure": [
+                  0.52,
+                  0.62,
+                  0.42,
+                  0.2
+                ]
+              },
+              {
+                "id": "a_stem",
+                "d": "M254 150 C250 174 244 198 241 216",
+                "stroke": "#192231",
+                "strokeWidth": 9.8,
+                "opacity": 0.98,
+                "brush": "pen",
+                "pressure": [
+                  0.38,
+                  0.92,
+                  1,
+                  0.94,
+                  0.55
+                ]
+              },
+              {
+                "id": "a_exit",
+                "d": "M241 216 C242 228 256 228 270 206",
+                "stroke": "#192231",
+                "strokeWidth": 2.8,
+                "opacity": 0.94,
+                "brush": "pen",
+                "pressure": [
+                  0.72,
+                  0.52,
+                  0.35,
+                  0.18
+                ]
+              },
+              {
+                "id": "a_sheen",
+                "d": "M196 175 C189 193 193 214 208 221",
+                "stroke": "#5c7394",
+                "strokeWidth": 1.2,
+                "opacity": 0.42,
+                "brush": "pen",
+                "pressure": [
+                  0.15,
+                  0.85,
+                  0.8,
+                  0.2
+                ]
+              },
+              {
+                "id": "a_sheen",
+                "d": "M252 158 C248 178 244 198 242 210",
+                "stroke": "#d4a154",
+                "strokeWidth": 1.1,
+                "opacity": 0.38,
+                "brush": "pen",
+                "pressure": [
+                  0.15,
+                  0.85,
+                  0.6,
+                  0.15
+                ]
+              }
+            ],
+            "labels": []
+          },
+          "letter_r": {
+            "id": "letter_r",
+            "revision": 1,
+            "strokes": [
+              {
+                "id": "r_entry",
+                "d": "M272 162 Q280 150 289 150",
+                "stroke": "#192231",
+                "strokeWidth": 2.5,
+                "opacity": 0.95,
+                "brush": "pen",
+                "pressure": [
+                  0.18,
+                  0.75,
+                  0.5
+                ]
+              },
+              {
+                "id": "r_stem",
+                "d": "M289 150 C285 174 280 200 276 224",
+                "stroke": "#192231",
+                "strokeWidth": 10,
+                "opacity": 0.98,
+                "brush": "pen",
+                "pressure": [
+                  0.4,
+                  0.95,
+                  1,
+                  0.95,
+                  0.46
+                ]
+              },
+              {
+                "id": "r_serif",
+                "d": "M268 224 Q277 226 287 222",
+                "stroke": "#192231",
+                "strokeWidth": 2.4,
+                "opacity": 0.92,
+                "brush": "pen",
+                "pressure": [
+                  0.18,
+                  0.85,
+                  0.2
+                ]
+              },
+              {
+                "id": "r_arch",
+                "d": "M284 180 C292 158 308 145 322 150",
+                "stroke": "#192231",
+                "strokeWidth": 3.2,
+                "opacity": 0.95,
+                "brush": "pen",
+                "pressure": [
+                  0.25,
+                  0.68,
+                  0.95,
+                  0.78
+                ]
+              },
+              {
+                "id": "r_finial",
+                "d": "M322 150 C333 153 334 166 322 168 C314 168 313 159 320 156",
+                "stroke": "#192231",
+                "strokeWidth": 6.2,
+                "opacity": 0.97,
+                "brush": "pen",
+                "pressure": [
+                  0.55,
+                  1,
+                  0.92,
+                  0.52,
+                  0.22
+                ]
+              },
+              {
+                "id": "r_sheen",
+                "d": "M287 158 C283 180 279 202 277 217",
+                "stroke": "#5c7394",
+                "strokeWidth": 1.2,
+                "opacity": 0.42,
+                "brush": "pen",
+                "pressure": [
+                  0.15,
+                  0.85,
+                  0.75,
+                  0.2
+                ]
+              },
+              {
+                "id": "r_sheen",
+                "d": "M322 153 C328 155 329 162 323 164",
+                "stroke": "#d4a154",
+                "strokeWidth": 1.1,
+                "opacity": 0.5,
+                "brush": "pen",
+                "pressure": [
+                  0.2,
+                  0.9,
+                  0.2
+                ]
+              }
+            ],
+            "labels": []
+          },
+          "letter_l": {
+            "id": "letter_l",
+            "revision": 1,
+            "strokes": [
+              {
+                "id": "l_up",
+                "d": "M342 206 C362 174 388 128 398 92",
+                "stroke": "#192231",
+                "strokeWidth": 2.8,
+                "opacity": 0.95,
+                "brush": "pen",
+                "pressure": [
+                  0.2,
+                  0.52,
+                  0.78,
+                  0.9,
+                  0.52
+                ]
+              },
+              {
+                "id": "l_crest",
+                "d": "M398 92 C400 76 382 72 372 90",
+                "stroke": "#192231",
+                "strokeWidth": 3.6,
+                "opacity": 0.96,
+                "brush": "pen",
+                "pressure": [
+                  0.42,
+                  0.72,
+                  0.88,
+                  0.76
+                ]
+              },
+              {
+                "id": "l_stem",
+                "d": "M372 90 C364 128 354 176 348 214",
+                "stroke": "#192231",
+                "strokeWidth": 10.8,
+                "opacity": 0.99,
+                "brush": "pen",
+                "pressure": [
+                  0.45,
+                  0.92,
+                  1,
+                  0.98,
+                  0.82,
+                  0.48
+                ]
+              },
+              {
+                "id": "l_exit",
+                "d": "M348 214 C346 229 366 230 386 204",
+                "stroke": "#192231",
+                "strokeWidth": 3,
+                "opacity": 0.95,
+                "brush": "pen",
+                "pressure": [
+                  0.8,
+                  0.55,
+                  0.36,
+                  0.16
+                ]
+              },
+              {
+                "id": "l_sheen",
+                "d": "M370 100 C362 136 354 176 349 208",
+                "stroke": "#5c7394",
+                "strokeWidth": 1.3,
+                "opacity": 0.44,
+                "brush": "pen",
+                "pressure": [
+                  0.15,
+                  0.85,
+                  0.9,
+                  0.2
+                ]
+              },
+              {
+                "id": "l_sheen",
+                "d": "M395 92 C396 81 384 77 376 88",
+                "stroke": "#d4a154",
+                "strokeWidth": 1.1,
+                "opacity": 0.45,
+                "brush": "pen",
+                "pressure": [
+                  0.2,
+                  0.9,
+                  0.2
+                ]
+              },
+              {
+                "id": "l_hatch",
+                "d": "M362 154 L372 146",
+                "stroke": "#36465e",
+                "strokeWidth": 1,
+                "opacity": 0.3,
+                "brush": "pencil",
+                "pressure": [
+                  0.2,
+                  0.9,
+                  0.2
+                ]
+              },
+              {
+                "id": "l_hatch",
+                "d": "M358 164 L369 155",
+                "stroke": "#36465e",
+                "strokeWidth": 1,
+                "opacity": 0.26,
+                "brush": "pencil",
+                "pressure": [
+                  0.2,
+                  0.9,
+                  0.2
+                ]
+              }
+            ],
+            "labels": []
+          },
+          "letter_i": {
+            "id": "letter_i",
+            "revision": 1,
+            "strokes": [
+              {
+                "id": "i_entry",
+                "d": "M395 165 Q405 152 415 150",
+                "stroke": "#192231",
+                "strokeWidth": 2.5,
+                "opacity": 0.95,
+                "brush": "pen",
+                "pressure": [
+                  0.2,
+                  0.72,
+                  0.5
+                ]
+              },
+              {
+                "id": "i_stem",
+                "d": "M415 150 C411 172 406 196 402 214",
+                "stroke": "#192231",
+                "strokeWidth": 10,
+                "opacity": 0.98,
+                "brush": "pen",
+                "pressure": [
+                  0.4,
+                  0.95,
+                  1,
+                  0.92,
+                  0.52
+                ]
+              },
+              {
+                "id": "i_exit",
+                "d": "M402 214 C401 228 418 229 436 206",
+                "stroke": "#192231",
+                "strokeWidth": 2.8,
+                "opacity": 0.94,
+                "brush": "pen",
+                "pressure": [
+                  0.76,
+                  0.52,
+                  0.35,
+                  0.16
+                ]
+              },
+              {
+                "id": "i_sheen",
+                "d": "M413 158 C409 178 405 198 403 210",
+                "stroke": "#5c7394",
+                "strokeWidth": 1.2,
+                "opacity": 0.42,
+                "brush": "pen",
+                "pressure": [
+                  0.15,
+                  0.85,
+                  0.7,
+                  0.2
+                ]
+              }
+            ],
+            "labels": []
+          },
+          "letter_o": {
+            "id": "letter_o",
+            "revision": 1,
+            "strokes": [
+              {
+                "id": "o_left",
+                "d": "M498 148 C466 150 450 182 456 206 C460 220 472 226 486 225",
+                "stroke": "#192231",
+                "strokeWidth": 10.4,
+                "opacity": 0.98,
+                "brush": "pen",
+                "pressure": [
+                  0.28,
+                  0.78,
+                  1,
+                  0.96,
+                  0.62,
+                  0.28
+                ]
+              },
+              {
+                "id": "o_right",
+                "d": "M486 225 C514 222 528 194 522 166 C518 152 508 146 496 148",
+                "stroke": "#192231",
+                "strokeWidth": 7.4,
+                "opacity": 0.97,
+                "brush": "pen",
+                "pressure": [
+                  0.28,
+                  0.62,
+                  0.92,
+                  0.86,
+                  0.46,
+                  0.28
+                ]
+              },
+              {
+                "id": "o_swash",
+                "d": "M498 164 C504 178 524 180 546 164 C558 155 568 144 574 134",
+                "stroke": "#192231",
+                "strokeWidth": 3,
+                "opacity": 0.95,
+                "brush": "pen",
+                "pressure": [
+                  0.25,
+                  0.68,
+                  0.88,
+                  0.58,
+                  0.16
+                ]
+              },
+              {
+                "id": "o_sheen",
+                "d": "M490 153 C467 157 455 184 460 205",
+                "stroke": "#5c7394",
+                "strokeWidth": 1.2,
+                "opacity": 0.44,
+                "brush": "pen",
+                "pressure": [
+                  0.15,
+                  0.85,
+                  0.85,
+                  0.2
+                ]
+              },
+              {
+                "id": "o_sheen",
+                "d": "M521 174 C522 194 510 214 492 221",
+                "stroke": "#d4a154",
+                "strokeWidth": 1.2,
+                "opacity": 0.42,
+                "brush": "pen",
+                "pressure": [
+                  0.15,
+                  0.85,
+                  0.75,
+                  0.2
+                ]
+              },
+              {
+                "id": "o_hatch",
+                "d": "M464 198 L474 190",
+                "stroke": "#36465e",
+                "strokeWidth": 1,
+                "opacity": 0.28,
+                "brush": "pencil",
+                "pressure": [
+                  0.2,
+                  0.9,
+                  0.2
+                ]
+              },
+              {
+                "id": "o_hatch",
+                "d": "M467 206 L477 198",
+                "stroke": "#36465e",
+                "strokeWidth": 1,
+                "opacity": 0.24,
+                "brush": "pencil",
+                "pressure": [
+                  0.2,
+                  0.9,
+                  0.2
+                ]
+              }
+            ],
+            "labels": []
+          },
+          "accents": {
+            "id": "accents",
+            "revision": 1,
+            "strokes": [
+              {
+                "id": "i_tittle",
+                "d": "M424 101 C429 111 434 114 424 127 C414 114 419 111 424 101 Z",
+                "stroke": "none",
+                "strokeWidth": 0,
+                "fill": "#d94e3b",
+                "opacity": 0.96,
+                "brush": "pen"
+              },
+              {
+                "id": "i_tittle",
+                "d": "M424 101 C429 111 434 114 424 127 C414 114 419 111 424 101 Z",
+                "stroke": "#a83224",
+                "strokeWidth": 1.2,
+                "opacity": 0.85,
+                "brush": "pen",
+                "pressure": [
+                  0.4,
+                  0.9,
+                  0.7,
+                  0.9,
+                  0.4
+                ]
+              },
+              {
+                "id": "i_spark",
+                "d": "M424 91 L424 97",
+                "stroke": "#c99342",
+                "strokeWidth": 1.3,
+                "opacity": 0.85,
+                "brush": "pen",
+                "pressure": [
+                  0.2,
+                  1,
+                  0.2
+                ]
+              },
+              {
+                "id": "i_spark",
+                "d": "M436 114 L443 114",
+                "stroke": "#c99342",
+                "strokeWidth": 1.3,
+                "opacity": 0.85,
+                "brush": "pen",
+                "pressure": [
+                  0.2,
+                  1,
+                  0.2
+                ]
+              },
+              {
+                "id": "i_spark",
+                "d": "M406 114 L412 114",
+                "stroke": "#c99342",
+                "strokeWidth": 1.2,
+                "opacity": 0.75,
+                "brush": "pen",
+                "pressure": [
+                  0.2,
+                  1,
+                  0.2
+                ]
+              },
+              {
+                "id": "i_spark",
+                "d": "M433 103 L438 98",
+                "stroke": "#c99342",
+                "strokeWidth": 1.1,
+                "opacity": 0.75,
+                "brush": "pen",
+                "pressure": [
+                  0.2,
+                  1,
+                  0.2
+                ]
+              },
+              {
+                "id": "i_spark",
+                "d": "M411 103 L415 107",
+                "stroke": "#c99342",
+                "strokeWidth": 1,
+                "opacity": 0.65,
+                "brush": "pen",
+                "pressure": [
+                  0.2,
+                  1,
+                  0.2
+                ]
+              },
+              {
+                "id": "coral_underline",
+                "d": "M134 274 C206 260 314 252 436 250 C482 249 522 242 548 230",
+                "stroke": "#d94e3b",
+                "strokeWidth": 1.5,
+                "opacity": 0.78,
+                "brush": "pen",
+                "pressure": [
+                  0.12,
+                  0.75,
+                  1,
+                  0.7,
+                  0.15
+                ]
+              },
+              {
+                "id": "coral_swash",
+                "d": "M508 174 C524 176 544 166 562 148",
+                "stroke": "#d94e3b",
+                "strokeWidth": 1.3,
+                "opacity": 0.72,
+                "brush": "pen",
+                "pressure": [
+                  0.15,
+                  0.8,
+                  0.9,
+                  0.15
+                ]
+              },
+              {
+                "id": "fleck_1",
+                "d": "M84 134 C87 131 90 134 87 137 C84 140 81 137 84 134 Z",
+                "stroke": "none",
+                "strokeWidth": 0,
+                "fill": "#c99342",
+                "opacity": 0.75,
+                "brush": "pen"
+              },
+              {
+                "id": "fleck_2",
+                "d": "M356 96 C358 94 361 96 359 99 C357 101 354 99 356 96 Z",
+                "stroke": "none",
+                "strokeWidth": 0,
+                "fill": "#d94e3b",
+                "opacity": 0.72,
+                "brush": "pen"
+              },
+              {
+                "id": "fleck_3",
+                "d": "M548 196 C550 194 553 196 551 199 C549 201 546 199 548 196 Z",
+                "stroke": "none",
+                "strokeWidth": 0,
+                "fill": "#c99342",
+                "opacity": 0.7,
+                "brush": "pen"
+              },
+              {
+                "id": "fleck_4",
+                "d": "M218 264 C220 262 223 264 221 267 C219 269 216 267 218 264 Z",
+                "stroke": "none",
+                "strokeWidth": 0,
+                "fill": "#d94e3b",
+                "opacity": 0.68,
+                "brush": "pen"
+              },
+              {
+                "id": "artist_seal",
+                "d": "M548 250 L568 250 L568 270 L548 270 Z",
+                "stroke": "#d94e3b",
+                "strokeWidth": 1.5,
+                "opacity": 0.82,
+                "brush": "pen",
+                "pressure": [
+                  0.5,
+                  0.9,
+                  0.8,
+                  0.9,
+                  0.5
+                ]
+              },
+              {
+                "id": "artist_seal",
+                "d": "M553 256 L563 256 M558 256 L558 265 M553 261 L562 261",
+                "stroke": "#d94e3b",
+                "strokeWidth": 1.3,
+                "opacity": 0.82,
+                "brush": "pen",
+                "pressure": [
+                  0.3,
+                  0.9,
+                  0.4
+                ]
+              }
+            ],
+            "labels": []
+          }
+        }
+      }
+    },
+    "nodes": {},
+    "edges": {},
+    "groups": {},
+    "plots": {},
+    "emphases": {},
+    "locks": {},
+    "userMarks": [],
+    "updatedAt": "2026-12-23T03:48:02.978Z"
+  }
+}

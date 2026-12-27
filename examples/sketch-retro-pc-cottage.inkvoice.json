@@ -1,0 +1,776 @@
+{
+  "id": "example-sketch-retro-pc-cottage",
+  "folioNumber": 1,
+  "kind": "whiteboard",
+  "kicker": "WHITEBOARD",
+  "title": "复古电脑与小屋 · 铅笔淡彩",
+  "version": 20,
+  "updatedAt": "2026-12-28T00:00:00.000Z",
+  "sceneV2": {
+    "version": 2,
+    "id": "example-sketch-retro-pc-cottage",
+    "title": "复古电脑与小屋 · 铅笔淡彩",
+    "revision": 20,
+    "style": "sketch",
+    "order": [
+      "main",
+      "house"
+    ],
+    "frames": {
+      "main": {
+        "id": "main",
+        "title": "小电脑",
+        "viewBox": [
+          0,
+          0,
+          640,
+          480
+        ],
+        "world": {
+          "x": 28,
+          "y": 28,
+          "width": 680
+        },
+        "layerOrder": [
+          "base",
+          "monitor",
+          "screen_ui",
+          "tower",
+          "peripherals",
+          "labels",
+          "details_extra"
+        ],
+        "layers": {
+          "base": {
+            "id": "base",
+            "revision": 2,
+            "strokes": [
+              {
+                "d": "M64 375 Q173 369 283 374 Q393 379 567 372 M95 385 Q240 390 368 384 Q496 378 541 383",
+                "stroke": "#6b625a",
+                "strokeWidth": 2,
+                "opacity": 0.52,
+                "brush": "pencil"
+              },
+              {
+                "d": "M122 348 Q204 330 301 341 Q408 333 513 350 Q541 361 489 376 Q314 393 138 371 Q94 360 122 348 Z",
+                "stroke": "none",
+                "fill": "#c8baa0",
+                "fillOpacity": 0.22,
+                "brush": "wash"
+              },
+              {
+                "d": "M118 365 L138 376 M130 362 L153 377 M145 361 L168 377 M159 361 L182 376 M393 361 L411 373 M405 359 L426 372 M419 357 L442 370 M434 356 L457 367 M450 353 L472 363",
+                "stroke": "#877568",
+                "strokeWidth": 1.3,
+                "opacity": 0.56,
+                "brush": "pencil"
+              }
+            ],
+            "labels": []
+          },
+          "monitor": {
+            "id": "monitor",
+            "revision": 2,
+            "strokes": [
+              {
+                "d": "M248 275 Q249 302 237 323 L293 324 Q279 303 281 275 Z M219 327 Q248 319 296 324 Q310 326 313 336 Q262 341 214 337 Z",
+                "stroke": "#4f4740",
+                "strokeWidth": 3,
+                "fill": "#dfd1ba",
+                "brush": "pencil"
+              },
+              {
+                "d": "M151 119 Q159 113 172 114 L354 116 Q369 117 369 133 L368 263 Q370 279 355 282 Q252 286 150 282 Q139 281 139 268 L141 132 Q142 122 151 119 Z",
+                "stroke": "#493d36",
+                "strokeWidth": 3.6,
+                "fill": "#ebdec7",
+                "brush": "pencil",
+                "pressure": [
+                  0.42,
+                  0.76,
+                  0.52,
+                  0.65,
+                  0.38
+                ]
+              },
+              {
+                "d": "M154 135 Q250 130 353 135 L351 257 Q256 260 155 258 Q152 203 154 135 Z",
+                "stroke": "#4f5047",
+                "strokeWidth": 2.5,
+                "fill": "#bfd3c9",
+                "brush": "pencil"
+              },
+              {
+                "d": "M136 143 Q132 218 137 266 M158 111 Q239 109 315 112 M157 271 L167 279 M167 271 L177 280 M178 271 L187 279 M342 269 L352 278 M351 268 L360 275",
+                "stroke": "#67564b",
+                "strokeWidth": 1.3,
+                "opacity": 0.63,
+                "brush": "pencil"
+              },
+              {
+                "d": "M333 269 Q336 264 340 268 Q343 274 337 275 Q332 275 333 269 Z",
+                "stroke": "#4f5047",
+                "strokeWidth": 1.4,
+                "fill": "#7ca285",
+                "brush": "pencil"
+              }
+            ],
+            "labels": []
+          },
+          "screen_ui": {
+            "id": "screen_ui",
+            "revision": 2,
+            "strokes": [
+              {
+                "d": "M168 147 Q214 141 272 146 Q293 143 338 148 M165 242 Q218 239 250 243 M295 237 Q319 231 341 236",
+                "stroke": "#709789",
+                "strokeWidth": 3,
+                "opacity": 0.43,
+                "brush": "pencil"
+              },
+              {
+                "d": "M181 160 Q236 157 310 162 L309 232 Q255 237 180 232 Q178 194 181 160 Z",
+                "stroke": "#596d61",
+                "strokeWidth": 2.3,
+                "fill": "#f4ebd6",
+                "brush": "pencil"
+              },
+              {
+                "d": "M182 175 Q243 173 309 176",
+                "stroke": "#7d8b72",
+                "strokeWidth": 1.7,
+                "brush": "pencil"
+              },
+              {
+                "d": "M190 167 L192 168 M199 166 L201 167 M208 166 L210 167 M194 191 Q209 188 225 191 M194 201 Q207 199 218 201 M194 211 Q209 209 229 212",
+                "stroke": "#987459",
+                "strokeWidth": 2.3,
+                "brush": "pencil"
+              },
+              {
+                "d": "M244 219 L260 197 L269 208 L282 191 L298 218 Q273 214 244 219 Z M250 191 Q253 186 257 189 Q260 194 255 196 Q249 197 250 191 Z",
+                "stroke": "#638272",
+                "strokeWidth": 2,
+                "brush": "pencil"
+              }
+            ],
+            "labels": []
+          },
+          "tower": {
+            "id": "tower",
+            "revision": 2,
+            "strokes": [
+              {
+                "d": "M416 148 L447 132 Q475 132 506 137 L485 151 Z M485 152 L506 137 Q510 235 505 324 L486 344 Z",
+                "stroke": "#584940",
+                "strokeWidth": 2.8,
+                "fill": "#c6b39c",
+                "brush": "pencil"
+              },
+              {
+                "d": "M415 150 Q450 145 487 151 Q491 249 486 344 Q448 349 414 344 Q410 252 415 150 Z",
+                "stroke": "#493d36",
+                "strokeWidth": 3.2,
+                "fill": "#e8d6bd",
+                "brush": "pencil"
+              },
+              {
+                "d": "M426 172 Q450 170 475 174 L474 189 Q451 191 426 188 Z M429 180 Q453 178 470 181 M428 204 Q449 202 468 205",
+                "stroke": "#605046",
+                "strokeWidth": 2,
+                "brush": "pencil"
+              },
+              {
+                "d": "M444 235 C433 230 432 248 442 251 C454 254 458 238 449 234 M443 228 L444 240",
+                "stroke": "#557865",
+                "strokeWidth": 2.4,
+                "brush": "pencil"
+              },
+              {
+                "d": "M426 304 Q447 302 473 304 M426 313 Q448 311 472 313 M426 321 Q449 320 471 322 M487 321 L504 303 M487 330 L504 312 M488 338 L503 322 M412 166 Q407 246 411 322",
+                "stroke": "#67564b",
+                "strokeWidth": 1.3,
+                "opacity": 0.68,
+                "brush": "pencil"
+              }
+            ],
+            "labels": []
+          },
+          "peripherals": {
+            "id": "peripherals",
+            "revision": 2,
+            "strokes": [
+              {
+                "d": "M456 342 C454 319 410 314 390 324 Q376 331 391 344",
+                "stroke": "#716258",
+                "strokeWidth": 1.7,
+                "brush": "pencil"
+              },
+              {
+                "d": "M167 332 Q248 329 330 334 L351 366 Q254 372 143 367 Q145 357 167 332 Z",
+                "stroke": "#493d36",
+                "strokeWidth": 3,
+                "fill": "#eadbc3",
+                "brush": "pencil",
+                "pressure": [
+                  0.55,
+                  0.72,
+                  0.45,
+                  0.66
+                ]
+              },
+              {
+                "d": "M165 346 Q248 342 337 346 M155 357 Q247 354 342 358 M184 335 L179 356 M199 334 L196 355 M214 334 L213 355 M231 333 L230 355 M248 333 L249 355 M266 334 L268 355 M284 334 L287 356 M302 335 L307 357 M320 335 L327 357 M212 362 Q248 361 277 362",
+                "stroke": "#756254",
+                "strokeWidth": 1.45,
+                "brush": "pencil"
+              },
+              {
+                "d": "M374 356 C375 345 386 340 396 341 C411 342 421 355 417 368 C413 380 393 381 382 372 Q374 366 374 356 Z",
+                "stroke": "#493d36",
+                "strokeWidth": 2.8,
+                "fill": "#e3cfb5",
+                "brush": "pencil"
+              },
+              {
+                "d": "M393 343 Q390 350 393 356 M377 356 Q396 352 414 358 M384 369 Q393 376 403 375 M156 371 Q236 376 320 371",
+                "stroke": "#756254",
+                "strokeWidth": 1.35,
+                "opacity": 0.7,
+                "brush": "pencil"
+              }
+            ],
+            "labels": []
+          },
+          "labels": {
+            "id": "labels",
+            "revision": 2,
+            "strokes": [
+              {
+                "d": "M111 124 Q124 127 134 139 M523 167 Q516 170 510 176 M220 394 Q223 384 232 375 M408 395 Q405 387 400 383",
+                "stroke": "#88756a",
+                "strokeWidth": 1.2,
+                "opacity": 0.74,
+                "brush": "pencil"
+              }
+            ],
+            "labels": [
+              {
+                "id": "monitor-note",
+                "text": "显示器",
+                "x": 103,
+                "y": 119,
+                "size": 15,
+                "color": "#67564b",
+                "align": "center"
+              },
+              {
+                "id": "tower-note",
+                "text": "主机",
+                "x": 529,
+                "y": 164,
+                "size": 15,
+                "color": "#67564b"
+              },
+              {
+                "id": "keyboard-note",
+                "text": "键盘",
+                "x": 218,
+                "y": 413,
+                "size": 15,
+                "color": "#67564b",
+                "align": "center"
+              },
+              {
+                "id": "mouse-note",
+                "text": "鼠标",
+                "x": 412,
+                "y": 414,
+                "size": 15,
+                "color": "#67564b",
+                "align": "center"
+              }
+            ],
+            "say": "小电脑换成铅笔手绘风了。"
+          },
+          "details_extra": {
+            "id": "details_extra",
+            "revision": 1,
+            "strokes": [
+              {
+                "d": "M172 336 L173 342 M187 336 L188 342 M202 336 L203 342 M217 336 L218 342 M232 336 L233 342 M247 336 L248 342 M262 336 L263 342 M277 336 L278 342 M292 336 L293 342 M307 336 L308 342 M322 336 L323 342",
+                "stroke": "#756254",
+                "strokeWidth": 1.3,
+                "opacity": 0.7,
+                "brush": "pencil"
+              },
+              {
+                "d": "M168 345 L169 351 M183 345 L184 351 M198 345 L199 351 M213 345 L214 351 M228 345 L229 351 M243 345 L244 351 M258 345 L259 351 M273 345 L274 351 M288 345 L289 351 M303 345 L304 351 M318 345 L319 351",
+                "stroke": "#756254",
+                "strokeWidth": 1.3,
+                "opacity": 0.7,
+                "brush": "pencil"
+              },
+              {
+                "d": "M163 354 L164 360 M179 354 L180 360 M195 354 L196 360 M211 354 L212 360 M227 354 L228 360 M291 354 L292 360 M307 354 L308 360 M323 354 L324 360",
+                "stroke": "#756254",
+                "strokeWidth": 1.3,
+                "opacity": 0.7,
+                "brush": "pencil"
+              },
+              {
+                "d": "M235 353 L285 353 L285 360 Q260 361 235 360 Z",
+                "stroke": "#756254",
+                "strokeWidth": 1.4,
+                "opacity": 0.7
+              },
+              {
+                "d": "M424 286 L478 286 M424 294 L478 294 M424 302 L478 302",
+                "stroke": "#8a7a66",
+                "strokeWidth": 1.3,
+                "opacity": 0.42,
+                "brush": "pencil"
+              }
+            ],
+            "labels": [],
+            "say": "键盘排上键位，主机加散热格栅。"
+          }
+        }
+      },
+      "house": {
+        "id": "house",
+        "title": "小房子",
+        "viewBox": [
+          0,
+          0,
+          360,
+          340
+        ],
+        "world": {
+          "x": 756,
+          "y": -38.11,
+          "width": 680
+        },
+        "placement": {
+          "relativeTo": "main",
+          "side": "right"
+        },
+        "layerOrder": [
+          "base",
+          "walls",
+          "roof",
+          "details",
+          "texture",
+          "scene"
+        ],
+        "layers": {
+          "base": {
+            "id": "base",
+            "revision": 1,
+            "strokes": [
+              {
+                "d": "M44 302 Q112 297 178 301 Q244 305 318 299 M70 312 Q160 316 250 310 Q340 304 322 308",
+                "stroke": "#6b625a",
+                "strokeWidth": 2,
+                "opacity": 0.5,
+                "brush": "pencil"
+              },
+              {
+                "d": "M108 300 Q180 292 252 300 Q266 312 180 318 Q102 312 108 300 Z",
+                "stroke": "none",
+                "fill": "#c8baa0",
+                "fillOpacity": 0.2,
+                "brush": "wash"
+              },
+              {
+                "d": "M112 300 L108 290 M116 300 L114 289 M122 298 L124 289 M256 300 L252 291 M260 299 L261 289 M267 298 L270 290",
+                "stroke": "#8a7f70",
+                "strokeWidth": 1.4,
+                "opacity": 0.55,
+                "brush": "pencil"
+              }
+            ],
+            "labels": [],
+            "say": "旁边画个手绘小房子，先起地基。"
+          },
+          "walls": {
+            "id": "walls",
+            "revision": 1,
+            "strokes": [
+              {
+                "d": "M119 298 Q116 250 118 193 Q180 188 242 193 Q244 250 241 298 Q180 302 119 298 Z",
+                "stroke": "none",
+                "fill": "#efe3cc",
+                "fillOpacity": 0.5,
+                "brush": "pencil"
+              },
+              {
+                "d": "M126 292 L126 266 M133 292 L133 262 M140 292 L140 268",
+                "stroke": "#9a8f80",
+                "strokeWidth": 1.3,
+                "opacity": 0.4,
+                "brush": "pencil"
+              },
+              {
+                "d": "M209 172 L210 112 Q221 107 232 112 L232 172",
+                "stroke": "#6b625a",
+                "strokeWidth": 2,
+                "brush": "pencil"
+              },
+              {
+                "d": "M204 110 Q221 104 238 110 L237 119 Q221 123 205 119 Z",
+                "stroke": "#6b625a",
+                "strokeWidth": 2,
+                "brush": "pencil"
+              },
+              {
+                "d": "M119 299 Q116 250 118 192 Q150 187 181 188 Q212 187 242 192 Q244 250 241 299",
+                "stroke": "#6b625a",
+                "strokeWidth": 2.4,
+                "brush": "pencil"
+              }
+            ],
+            "labels": [],
+            "say": "烟囱和墙面立起来。"
+          },
+          "roof": {
+            "id": "roof",
+            "revision": 1,
+            "strokes": [
+              {
+                "d": "M96 201 Q138 158 178 120 Q224 158 265 201 Q222 207 180 203 Q140 207 96 201 Z",
+                "stroke": "none",
+                "fill": "#d19a78",
+                "fillOpacity": 0.32,
+                "brush": "wash"
+              },
+              {
+                "d": "M96 201 Q138 158 178 120 Q224 158 265 201 Q222 207 180 203 Q140 207 96 201 Z",
+                "stroke": "#6b625a",
+                "strokeWidth": 2.6,
+                "brush": "pencil"
+              },
+              {
+                "d": "M118 196 L128 184 M138 196 L148 184 M160 194 L170 182 M180 196 L190 184 M200 195 L210 183 M222 196 L232 184 M240 197 L250 186",
+                "stroke": "#8a6a52",
+                "strokeWidth": 1.3,
+                "opacity": 0.6,
+                "brush": "pencil"
+              },
+              {
+                "d": "M142 172 L151 161 M160 170 L169 159 M180 172 L189 161 M200 170 L209 159 M218 172 L227 162",
+                "stroke": "#8a6a52",
+                "strokeWidth": 1.2,
+                "opacity": 0.55,
+                "brush": "pencil"
+              }
+            ],
+            "labels": [],
+            "say": "斜屋顶压上瓦片。"
+          },
+          "details": {
+            "id": "details",
+            "revision": 1,
+            "strokes": [
+              {
+                "d": "M160 298 Q158 270 161 242 Q180 236 198 241 Q200 270 197 298 Z",
+                "stroke": "none",
+                "fill": "#c9a177",
+                "fillOpacity": 0.4,
+                "brush": "wash"
+              },
+              {
+                "d": "M160 298 Q158 270 161 242 Q180 236 198 241 Q200 270 197 298",
+                "stroke": "#6b625a",
+                "strokeWidth": 2.2,
+                "brush": "pencil"
+              },
+              {
+                "d": "M167 288 Q180 284 192 288 Q193 292 191 295 Q180 298 168 295 Z",
+                "stroke": "#8a7a66",
+                "strokeWidth": 1.4,
+                "opacity": 0.6,
+                "brush": "pencil"
+              },
+              {
+                "d": "M185 267 Q188 264 191 267 Q188 270 185 267 Z",
+                "stroke": "none",
+                "fill": "#6b625a",
+                "fillOpacity": 0.9,
+                "brush": "pencil"
+              },
+              {
+                "d": "M131 216 Q142 213 155 216 Q157 230 155 245 Q143 247 131 245 Q129 230 131 216 Z",
+                "stroke": "none",
+                "fill": "#bfd6e2",
+                "fillOpacity": 0.45,
+                "brush": "wash"
+              },
+              {
+                "d": "M131 216 Q142 213 155 216 Q157 230 155 245 Q143 247 131 245 Q129 230 131 216 Z",
+                "stroke": "#6b625a",
+                "strokeWidth": 2,
+                "brush": "pencil"
+              },
+              {
+                "d": "M143 216 L143 245 M131 230 L155 230",
+                "stroke": "#6b625a",
+                "strokeWidth": 1.5,
+                "opacity": 0.8,
+                "brush": "pencil"
+              },
+              {
+                "d": "M205 216 Q216 213 229 216 Q231 230 229 245 Q217 247 205 245 Q203 230 205 216 Z",
+                "stroke": "none",
+                "fill": "#bfd6e2",
+                "fillOpacity": 0.45,
+                "brush": "wash"
+              },
+              {
+                "d": "M205 216 Q216 213 229 216 Q231 230 229 245 Q217 247 205 245 Q203 230 205 216 Z",
+                "stroke": "#6b625a",
+                "strokeWidth": 2,
+                "brush": "pencil"
+              },
+              {
+                "d": "M217 216 L217 245 M205 230 L229 230",
+                "stroke": "#6b625a",
+                "strokeWidth": 1.5,
+                "opacity": 0.8,
+                "brush": "pencil"
+              },
+              {
+                "d": "M169 167 C169 173.08 173.92 178 180 178 C186.08 178 191 173.08 191 167 C191 160.92 186.08 156 180 156 C173.92 156 169 160.92 169 167",
+                "stroke": "#6b625a",
+                "strokeWidth": 1.8,
+                "fill": "#f4e3c4",
+                "fillOpacity": 0.6,
+                "brush": "pencil"
+              },
+              {
+                "d": "M169 167 L191 167 M180 156 L180 178",
+                "stroke": "#6b625a",
+                "strokeWidth": 1.3,
+                "opacity": 0.7,
+                "brush": "pencil"
+              },
+              {
+                "d": "M221 104 Q213 96 221 88 Q230 80 222 71 Q214 63 222 54",
+                "stroke": "#9a8f86",
+                "strokeWidth": 1.8,
+                "opacity": 0.5,
+                "brush": "pencil"
+              },
+              {
+                "d": "M108 299 Q101 288 110 282 Q118 277 126 285 Q130 293 124 299 Z",
+                "stroke": "none",
+                "fill": "#a9b79a",
+                "fillOpacity": 0.45,
+                "brush": "wash"
+              },
+              {
+                "d": "M108 299 Q101 288 110 282 Q118 277 126 285 Q130 293 124 299 M236 299 Q231 289 240 284 Q249 280 254 288 Q257 295 250 299",
+                "stroke": "#7c8a6e",
+                "strokeWidth": 1.7,
+                "opacity": 0.7,
+                "brush": "pencil"
+              }
+            ],
+            "labels": [],
+            "say": "门、窗和炊烟添上，小房子就齐了。"
+          },
+          "texture": {
+            "id": "texture",
+            "revision": 1,
+            "strokes": [
+              {
+                "d": "M150 149 Q157.5 156 165 149 Q172.5 156 180 149 Q187.5 156 195 149 Q202.5 156 210 149",
+                "stroke": "#8a6a52",
+                "strokeWidth": 1.4,
+                "opacity": 0.55,
+                "brush": "pencil"
+              },
+              {
+                "d": "M132 168 Q140 175 148 168 Q156 175 164 168 Q172 175 180 168 Q188 175 196 168 Q204 175 212 168 Q220 175 228 168",
+                "stroke": "#8a6a52",
+                "strokeWidth": 1.4,
+                "opacity": 0.55,
+                "brush": "pencil"
+              },
+              {
+                "d": "M113 187 Q122 194 131 187 Q140 194 149 187 Q158 194 167 187 Q176 194 185 187 Q194 194 203 187 Q212 194 221 187 Q230 194 239 187",
+                "stroke": "#8a6a52",
+                "strokeWidth": 1.4,
+                "opacity": 0.55,
+                "brush": "pencil"
+              },
+              {
+                "d": "M211 124 L219 124 M221 128 L230 128 M212 136 L221 136 M223 140 L230 140",
+                "stroke": "#9a8f80",
+                "strokeWidth": 1.2,
+                "opacity": 0.6,
+                "brush": "pencil"
+              },
+              {
+                "d": "M122 256 L132 256 M137 264 L146 264 M124 274 L135 274 M206 256 L215 256 M222 252 L231 252 M212 268 L221 268 M224 276 L232 276 M231 288 L238 288",
+                "stroke": "#a08b76",
+                "strokeWidth": 1.3,
+                "opacity": 0.45,
+                "brush": "pencil"
+              },
+              {
+                "d": "M167 243 Q168 262 167 284 M175 242 Q176 264 175 284 M183 243 Q182 262 183 284 M191 243 Q192 262 191 284",
+                "stroke": "#8a6a52",
+                "strokeWidth": 1.2,
+                "opacity": 0.45,
+                "brush": "pencil"
+              },
+              {
+                "d": "M166 247 Q178 244 192 247 L191 262 Q178 264 166 262 Z",
+                "stroke": "#8a6a52",
+                "strokeWidth": 1.3,
+                "opacity": 0.55,
+                "brush": "pencil"
+              }
+            ],
+            "labels": [],
+            "say": "屋顶加瓦片，门板和砖缝补上细线。"
+          },
+          "scene": {
+            "id": "scene",
+            "revision": 2,
+            "strokes": [
+              {
+                "d": "M54 289 Q77 287 100 289 M54 295 Q77 293 100 295 M258 289 Q289 287 320 289 M258 295 Q289 293 320 295",
+                "stroke": "#8a7a66",
+                "strokeWidth": 1.7,
+                "opacity": 0.75,
+                "brush": "pencil"
+              },
+              {
+                "d": "M62 300 L61 287 L64 282 L67 287 L66 300 M78 300 L77 287 L80 282 L83 287 L82 300 M94 300 L93 287 L96 282 L99 287 L98 300",
+                "stroke": "#8a7a66",
+                "strokeWidth": 1.7,
+                "opacity": 0.75,
+                "brush": "pencil"
+              },
+              {
+                "d": "M266 300 L265 287 L268 282 L271 287 L270 300 M282 300 L281 287 L284 282 L287 287 L286 300 M298 300 L297 287 L300 282 L303 287 L302 300 M314 300 L313 287 L316 282 L319 287 L318 300",
+                "stroke": "#8a7a66",
+                "strokeWidth": 1.7,
+                "opacity": 0.75,
+                "brush": "pencil"
+              },
+              {
+                "d": "M130 215 L156 215 L156 222 Q151 229 146 222 Q141 229 136 222 Q133 229 130 222 Z",
+                "stroke": "#a97d5c",
+                "strokeWidth": 1.1,
+                "fill": "#f6ecda",
+                "fillOpacity": 0.78,
+                "opacity": 0.85
+              },
+              {
+                "d": "M204 215 L230 215 L230 222 Q225 229 220 222 Q215 229 210 222 Q207 229 204 222 Z",
+                "stroke": "#a97d5c",
+                "strokeWidth": 1.1,
+                "fill": "#f6ecda",
+                "fillOpacity": 0.78,
+                "opacity": 0.85
+              },
+              {
+                "d": "M180 157 L180 177 M170 167 L190 167",
+                "stroke": "#6b625a",
+                "strokeWidth": 1.3,
+                "opacity": 0.7,
+                "brush": "pencil"
+              },
+              {
+                "d": "M127 248 L155 248 L152 258 L130 258 Z",
+                "stroke": "#6b625a",
+                "strokeWidth": 1.5,
+                "fill": "#b98a63",
+                "fillOpacity": 0.9
+              },
+              {
+                "d": "M133 248 L133 243 M141 248 L141 240 M149 248 L149 244",
+                "stroke": "#7c8a6e",
+                "strokeWidth": 1.4,
+                "opacity": 0.85,
+                "brush": "pencil"
+              },
+              {
+                "d": "M130 241 C130 242.66 131.34 244 133 244 C134.66 244 136 242.66 136 241 C136 239.34 134.66 238 133 238 C131.34 238 130 239.34 130 241 Z",
+                "stroke": "none",
+                "fill": "#d98c8c",
+                "fillOpacity": 0.85
+              },
+              {
+                "d": "M138 238 C138 239.66 139.34 241 141 241 C142.66 241 144 239.66 144 238 C144 236.34 142.66 235 141 235 C139.34 235 138 236.34 138 238 Z",
+                "stroke": "none",
+                "fill": "#e0b458",
+                "fillOpacity": 0.9
+              },
+              {
+                "d": "M146 242 C146 243.66 147.34 245 149 245 C150.66 245 152 243.66 152 242 C152 240.34 150.66 239 149 239 C147.34 239 146 240.34 146 242 Z",
+                "stroke": "none",
+                "fill": "#d98c8c",
+                "fillOpacity": 0.85
+              },
+              {
+                "d": "M164 303 Q180 300 197 303 Q199 309 180 310 Q161 309 164 303 Z",
+                "stroke": "#8a6a52",
+                "strokeWidth": 1.3,
+                "fill": "#c08f66",
+                "fillOpacity": 0.45,
+                "opacity": 0.7,
+                "brush": "pencil"
+              },
+              {
+                "d": "M72 311 L75 305 L78 311 M90 313 L93 307 L96 313 M228 311 L231 305 L234 311 M304 312 L307 306 L310 312",
+                "stroke": "#7c8a6e",
+                "strokeWidth": 1.4,
+                "opacity": 0.65,
+                "brush": "pencil"
+              },
+              {
+                "d": "M70 68 Q75 62 80 68 Q85 62 90 68 M100 54 Q104 49 108 54 Q112 49 116 54",
+                "stroke": "#8a7f70",
+                "strokeWidth": 1.5,
+                "opacity": 0.55,
+                "brush": "pencil"
+              },
+              {
+                "d": "M224 54 Q232 49 229 42 Q226 35 234 29",
+                "stroke": "#9a8f86",
+                "strokeWidth": 1.8,
+                "opacity": 0.4,
+                "brush": "pencil"
+              }
+            ],
+            "labels": [
+              {
+                "id": "house_caption",
+                "text": "小房子",
+                "x": 180,
+                "y": 330,
+                "size": 14,
+                "color": "#8a7f70",
+                "align": "center"
+              }
+            ],
+            "say": "两边加了矮栅栏，窗台摆花箱，门口铺块小垫子。"
+          }
+        }
+      }
+    },
+    "nodes": {},
+    "edges": {},
+    "groups": {},
+    "plots": {},
+    "emphases": {},
+    "locks": {},
+    "userMarks": [],
+    "updatedAt": "2026-12-27T09:14:51.901Z"
+  }
+}

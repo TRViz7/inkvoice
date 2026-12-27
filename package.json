@@ -1,0 +1,105 @@
+{
+  "name": "inkvoice",
+  "version": "0.3.0",
+  "description": "InkVoice — voice-first hand-drawn whiteboard & MCP server for AI agents (Antigravity, Claude, Codex, Cursor), plus @inkvoice/sdk",
+  "author": "zhaoxiao",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TRViz7/inkvoice.git"
+  },
+  "homepage": "https://github.com/TRViz7/inkvoice#readme",
+  "bugs": {
+    "url": "https://github.com/TRViz7/inkvoice/issues"
+  },
+  "keywords": [
+    "inkvoice",
+    "whiteboard",
+    "mcp",
+    "model-context-protocol",
+    "antigravity",
+    "claude",
+    "codex",
+    "cursor",
+    "voice",
+    "handwriting",
+    "ai-agent",
+    "markdown",
+    "tts",
+    "asr",
+    "sdk"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "bin": {
+    "inkvoice": "./bin/inkvoice.mjs"
+  },
+  "files": [
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "third-party-assets-manifest.json",
+    "licenses",
+    "skills",
+    "bin/inkvoice.mjs",
+    "dist/server",
+    "dist/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n gateway,web -c cyan,green \"tsx watch src/gateway/main.ts\" \"vite --host 127.0.0.1\"",
+    "build:web": "vite build",
+    "build:showcase": "vite build -c vite.showcase.config.ts",
+    "record:showcase": "node scripts/record-showcase.mjs",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:sdk": "tsc -p tsconfig.sdk.json && node scripts/build-sdk.mjs",
+    "pack:sdk": "npm run build:sdk && node scripts/build-sdk.mjs --pack",
+    "build": "npm run build:web && npm run build:server && npm run build:sdk",
+    "start": "node ./bin/inkvoice.mjs start",
+    "setup": "node ./bin/inkvoice.mjs setup",
+    "test": "vitest run src",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.sdk.json --noEmit"
+  },
+  "dependencies": {
+    "@chinese-fonts/xiaolai": "^3.0.0",
+    "@fastify/static": "^8.3.0",
+    "@fastify/websocket": "^11.2.0",
+    "@openai/agents": "^0.13.5",
+    "@tanstack/react-query": "^5.90.7",
+    "@tanstack/react-router": "^1.170.18",
+    "better-sqlite3": "^12.4.1",
+    "excalifont": "^1.0.0",
+    "fastify": "^5.6.2",
+    "hanzi-writer-data": "2.0.1",
+    "https-proxy-agent": "^9.1.0",
+    "lucide-react": "^0.548.0",
+    "nanoid": "^5.1.6",
+    "openai": "^6.48.0",
+    "perfect-freehand": "^1.2.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "roughjs": "^4.6.6",
+    "undici": "^7.30.5",
+    "ws": "^8.23.4",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.8.1",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^5.0.4",
+    "concurrently": "^9.2.1",
+    "jsdom": "27.0.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.10",
+    "vitest": "^4.1.10"
+  }
+}

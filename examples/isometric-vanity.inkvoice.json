@@ -1,0 +1,322 @@
+{
+  "id": "example-isometric-vanity",
+  "folioNumber": 1,
+  "kind": "whiteboard",
+  "kicker": "WHITEBOARD",
+  "title": "梳妆台 · 正等轴测草图",
+  "version": 7,
+  "updatedAt": "2026-12-24T02:54:41.086Z",
+  "sceneV2": {
+    "version": 2,
+    "id": "example-isometric-vanity",
+    "title": "梳妆台 · 正等轴测草图",
+    "revision": 7,
+    "style": "sketch",
+    "order": [
+      "vanity",
+      "sketchVanity"
+    ],
+    "frames": {
+      "vanity": {
+        "id": "vanity",
+        "title": "梳妆台｜正等轴测图",
+        "viewBox": [
+          0,
+          0,
+          800,
+          1010
+        ],
+        "world": {
+          "x": 28,
+          "y": 28,
+          "width": 538.61
+        },
+        "layerOrder": [
+          "structure",
+          "details",
+          "mirror-drawers-review"
+        ],
+        "layers": {
+          "structure": {
+            "id": "structure",
+            "revision": 1,
+            "strokes": [
+              {
+                "d": "M110 405 L266 315 L640 531 L484 621 Z M110 405 L110 416 L484 632 L640 542 L640 531 M484 621 L484 632",
+                "stroke": "#17212b",
+                "strokeWidth": 2.1
+              },
+              {
+                "d": "M110 416 L110 675 L120 681 L270 594 L270 553 M120 460 L120 681 M110 416 L110 454 L360 598 L360 560 M120 460 L126 457 M360 560 L360 819 L484 891 L640 801 L640 542 M484 632 L484 891",
+                "stroke": "#17212b",
+                "strokeWidth": 2
+              },
+              {
+                "d": "M360 801 L484 873 L640 783 M365 804 L365 822 M479 870 L479 888 M115 419 L115 457 M355 557 L355 595",
+                "stroke": "#17212b",
+                "strokeWidth": 1
+              }
+            ],
+            "labels": [],
+            "say": "台面左边用侧板支撑，右边配三屉柜。"
+          },
+          "details": {
+            "id": "details",
+            "revision": 1,
+            "strokes": [
+              {
+                "d": "M303 79 C303 31 345 4 397 4 C449 4 491 31 491 79 L491 298 L397 352 L303 298 Z M313 83 C313 43 349 15 397 15 C445 15 481 43 481 83 L481 292 L397 340 L313 292 Z M397 15 L397 340",
+                "stroke": "#17212b",
+                "strokeWidth": 1.7
+              },
+              {
+                "d": "M317 300 L397 346 L477 300 M343 309 L343 324 M451 309 L451 324 M397 348 L397 384 M367 367 L397 384 L427 367",
+                "stroke": "#17212b",
+                "strokeWidth": 1.5
+              },
+              {
+                "d": "M498 630 L630 554 M498 711 L630 635 M498 792 L630 716 M554 602 L554 616 M554 683 L554 697 M554 764 L554 778 M118 479 L350 614 M350 614 L350 798 M498 630 L498 792",
+                "stroke": "#17212b",
+                "strokeWidth": 1.4
+              },
+              {
+                "d": "M95 394 L268 294 M96 690 L268 590 M646 530 L646 810 M653 526 L676 514 M653 810 L676 797 M95 394 L95 367 M268 294 L286 284 M96 690 L96 717 M268 590 L286 600",
+                "stroke": "#17212b",
+                "strokeWidth": 1.2
+              },
+              {
+                "d": "M106 724 L272 628 M272 628 L360 678 M360 678 L484 749 M484 749 L644 656",
+                "stroke": "#17212b",
+                "strokeWidth": 1
+              }
+            ],
+            "labels": [
+              {
+                "id": "dimensions",
+                "text": "轴测示意｜尺寸按需标注",
+                "x": 235,
+                "y": 953,
+                "size": 15,
+                "color": "#17212b"
+              }
+            ],
+            "say": "再加椭圆镜、抽屉分缝、把手和简洁尺寸线。"
+          },
+          "mirror-drawers-review": {
+            "id": "mirror-drawers-review",
+            "revision": 1,
+            "strokes": [
+              {
+                "d": "M215 292 C215 235 254 199 305 199 C356 199 395 235 395 292 L395 450 L305 502 L215 450 Z M225 295 C225 245 259 210 305 210 C351 210 385 245 385 295 L385 444 L305 490 L225 444 Z",
+                "stroke": "#17212b",
+                "strokeWidth": 2
+              },
+              {
+                "d": "M496 650 L630 573 M496 727 L630 650 M496 804 L630 727 M547 620 L560 628 M547 697 L560 705 M547 774 L560 782",
+                "stroke": "#17212b",
+                "strokeWidth": 1.7
+              }
+            ],
+            "labels": [],
+            "say": "补上圆角椭圆镜和三层抽屉分缝。"
+          }
+        }
+      },
+      "sketchVanity": {
+        "id": "sketchVanity",
+        "title": "梳妆台 · 手绘轴测",
+        "viewBox": [
+          0,
+          0,
+          600,
+          740
+        ],
+        "world": {
+          "x": 614.61,
+          "y": 35,
+          "width": 540
+        },
+        "placement": {
+          "relativeTo": "vanity",
+          "side": "right"
+        },
+        "layerOrder": [
+          "wood",
+          "details"
+        ],
+        "layers": {
+          "wood": {
+            "id": "wood",
+            "revision": 2,
+            "strokes": [
+              {
+                "d": "M70 282 L205 204 L505 377 L370 455 Z M70 282 L70 293 L370 466 L505 388 L505 377 M370 455 L370 466",
+                "stroke": "#242424",
+                "strokeWidth": 2.1,
+                "brush": "pencil"
+              },
+              {
+                "d": "M80 299 L80 548 L89 553 L89 304 M89 553 L209 484 L209 364 M87 322 L266 425",
+                "stroke": "#282828",
+                "strokeWidth": 2,
+                "brush": "pencil"
+              },
+              {
+                "d": "M266 406 L266 655 L362 710 L362 461 M362 710 L486 638 L486 399 M266 639 L362 694 L486 622",
+                "stroke": "#222222",
+                "strokeWidth": 2.2,
+                "brush": "pencil"
+              },
+              {
+                "d": "M270 413 L358 464 L358 534 L270 483 Z M270 488 L358 539 L358 609 L270 558 Z M270 563 L358 614 L358 684 L270 633 Z",
+                "stroke": "#353535",
+                "strokeWidth": 1.45,
+                "brush": "pencil"
+              },
+              {
+                "d": "M300 457 L296 460 L296 465 L324 481 L329 478 L329 473 L300 457 M296 460 L324 476 L329 473 M324 476 L324 481 M300 532 L296 535 L296 540 L324 556 L329 553 L329 548 L300 532 M296 535 L324 551 L329 548 M324 551 L324 556 M300 607 L296 610 L296 615 L324 631 L329 628 L329 623 L300 607 M296 610 L324 626 L329 623 M324 626 L324 631",
+                "stroke": "#252525",
+                "strokeWidth": 1.4
+              },
+              {
+                "d": "M234 233 L234 25 L444 146 L444 354 Z M234 25 L242 20 L452 141 L452 349 L444 354 M444 146 L452 141 M244 219 L244 43 L434 153 L434 329 Z M244 219 L250 215 L250 47 M250 215 L434 321",
+                "stroke": "#252525",
+                "strokeWidth": 1.9,
+                "brush": "pencil"
+              },
+              {
+                "d": "M229 236 L445 361 L459 353 L459 361 L445 369 L229 244 Z M229 236 L234 233 M452 349 L459 353 M445 361 L445 369",
+                "stroke": "#252525",
+                "strokeWidth": 1.5
+              },
+              {
+                "d": "M155 342 L155 434 L266 498 M155 434 L150 437 L266 504 M150 437 L150 339",
+                "stroke": "#343434",
+                "strokeWidth": 1.5
+              }
+            ],
+            "labels": [],
+            "say": "台面、左侧支板和右侧抽屉柜都按同一组轴测方向画。"
+          },
+          "details": {
+            "id": "details",
+            "revision": 2,
+            "strokes": [
+              {
+                "d": "M270 64 L417 149 M270 84 L417 169 M270 104 L417 189 M270 124 L417 209 M270 144 L417 229 M270 164 L417 249 M270 184 L417 269",
+                "stroke": "#737373",
+                "strokeWidth": 0.8,
+                "opacity": 0.6,
+                "brush": "pencil"
+              },
+              {
+                "d": "M252 35 L438 143 M252 215 L438 323",
+                "stroke": "#555555",
+                "strokeWidth": 0.9,
+                "brush": "pencil"
+              },
+              {
+                "d": "M270 457 L357 508 M270 532 L357 583 M270 607 L357 658",
+                "stroke": "#666666",
+                "strokeWidth": 0.8,
+                "opacity": 0.75,
+                "brush": "pencil"
+              },
+              {
+                "d": "M385 478 L398 486 M385 553 L398 561 M385 628 L398 636",
+                "stroke": "#222222",
+                "strokeWidth": 1.5,
+                "brush": "pencil"
+              },
+              {
+                "d": "M70 282 L42 266 M70 548 L42 532 M42 266 L42 532",
+                "stroke": "#555555",
+                "strokeWidth": 0.9,
+                "brush": "pencil"
+              },
+              {
+                "d": "M42 266 L50 270 M42 532 L50 528",
+                "stroke": "#555555",
+                "strokeWidth": 0.9
+              },
+              {
+                "d": "M70 570 L266 684 M70 583 L266 697",
+                "stroke": "#555555",
+                "strokeWidth": 0.9,
+                "brush": "pencil"
+              },
+              {
+                "d": "M70 570 L80 570 M70 583 L80 583 M266 684 L256 684 M266 697 L256 697",
+                "stroke": "#555555",
+                "strokeWidth": 0.9
+              },
+              {
+                "d": "M505 377 L540 397 M486 638 L521 658 M540 397 L521 658",
+                "stroke": "#555555",
+                "strokeWidth": 0.9,
+                "brush": "pencil"
+              },
+              {
+                "d": "M540 397 L533 402 M521 658 L514 653",
+                "stroke": "#555555",
+                "strokeWidth": 0.9
+              }
+            ],
+            "labels": [
+              {
+                "id": "title",
+                "text": "梳妆台  手绘轴测工程图",
+                "x": 70,
+                "y": 728,
+                "size": 17,
+                "color": "#252525"
+              },
+              {
+                "id": "dimW",
+                "text": "1200",
+                "x": 237,
+                "y": 700,
+                "size": 14,
+                "color": "#252525"
+              },
+              {
+                "id": "dimD",
+                "text": "450",
+                "x": 470,
+                "y": 520,
+                "size": 14,
+                "color": "#252525"
+              },
+              {
+                "id": "dimH",
+                "text": "1500",
+                "x": 98,
+                "y": 180,
+                "size": 14,
+                "color": "#252525"
+              },
+              {
+                "id": "note",
+                "text": "铅笔线稿｜正等轴测",
+                "x": 370,
+                "y": 728,
+                "size": 12,
+                "color": "#555555"
+              }
+            ],
+            "say": "补上镜面分格、抽屉把手和尺寸标注，完成手绘工程图表达。"
+          }
+        }
+      }
+    },
+    "nodes": {},
+    "edges": {},
+    "groups": {},
+    "plots": {},
+    "emphases": {},
+    "locks": {},
+    "userMarks": [],
+    "updatedAt": "2026-12-24T02:54:41.086Z"
+  },
+  "marks": []
+}

@@ -1,0 +1,1246 @@
+/* Unified InkVoice Settings Page — strictly follows design-tokens.css & workspace-v3.css */
+
+.iv-settings-page {
+  height: var(--app-height, 100dvh);
+  max-height: 100%;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+
+.iv-settings-page *,
+.iv-settings-page *::before,
+.iv-settings-page *::after {
+  box-sizing: border-box;
+}
+
+/* Sticky top bar */
+.iv-settings-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 52px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  flex: none;
+}
+
+.iv-settings-topbar-inner {
+  max-width: 1180px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.iv-settings-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.iv-settings-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.iv-settings-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--line-2);
+  flex: none;
+}
+
+.iv-settings-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.iv-settings-brand-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--on-ink);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+
+.iv-settings-crumb strong {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.iv-settings-crumb span {
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.iv-settings-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+/* Two-column body */
+.iv-settings-body {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 24px 96px;
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+/* Left navigation rail */
+.iv-settings-rail {
+  position: sticky;
+  top: 76px;
+  max-height: calc(var(--app-height, 100dvh) - 96px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.iv-settings-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.iv-settings-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.iv-settings-nav-label {
+  padding: 0 10px 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.iv-settings-nav-item {
+  width: 100%;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 450;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast);
+}
+
+.iv-settings-nav-item > svg {
+  flex: none;
+  color: var(--muted);
+  transition: color var(--fast);
+}
+
+.iv-settings-nav-item > span {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iv-settings-nav-item:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.iv-settings-nav-item:hover > svg {
+  color: var(--ink);
+}
+
+.iv-settings-nav-item.active {
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.iv-settings-nav-item.active > svg {
+  color: var(--ink);
+}
+
+.iv-nav-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+
+.iv-nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.iv-nav-dot.is-dirty {
+  background: var(--warn);
+}
+
+.iv-nav-dot.is-warn {
+  background: var(--err);
+}
+
+.iv-nav-count {
+  font: 500 11px/1 var(--mono);
+  color: var(--muted);
+  padding: 2px 5px;
+  border-radius: 99px;
+  background: var(--sunk);
+}
+
+/* Rail live summary card */
+.iv-settings-status-card {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  display: grid;
+  gap: 8px;
+}
+
+.iv-settings-status-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.iv-settings-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.iv-settings-status-key {
+  color: var(--muted);
+  flex: none;
+}
+
+.iv-settings-status-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: var(--ink);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iv-status-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--faint);
+}
+
+.iv-status-led.is-ok {
+  background: var(--ok);
+}
+
+.iv-status-led.is-warn {
+  background: var(--warn);
+}
+
+/* Right main content column */
+.iv-settings-content {
+  min-width: 0;
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.iv-settings-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.iv-settings-section-copy {
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.iv-settings-section-copy h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.iv-settings-section-copy p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.iv-settings-section-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.iv-instant-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  transition: background var(--fast), border-color var(--fast), color var(--fast);
+}
+
+.iv-instant-pill.is-saved {
+  border-color: color-mix(in srgb, var(--ok) 40%, var(--line));
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.iv-settings-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: var(--r-md);
+  border: 1px solid color-mix(in srgb, var(--ok) 35%, transparent);
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* Stack layout inside sections */
+.iv-settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Single-column flow for VoiceSettingsForm when inside unified settings */
+.iv-settings-page .voice-settings-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.iv-settings-page .voice-settings-layout .voice-settings-panel:nth-child(3) {
+  grid-column: auto;
+}
+
+.iv-panel-desc {
+  margin: -4px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.iv-inline-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ASR quick preset pills */
+.iv-asr-presets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.iv-asr-presets-label {
+  font-size: 12px;
+  color: var(--muted);
+  flex: none;
+}
+
+.iv-asr-presets-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.iv-preset-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 99px;
+  background: var(--sunk);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--fast), border-color var(--fast), color var(--fast);
+}
+
+.iv-preset-pill:hover {
+  background: var(--hover);
+  border-color: var(--line-3);
+  color: var(--ink);
+}
+
+.iv-preset-pill.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+}
+
+/* Built-in lightweight local ASR card */
+.iv-local-asr-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--sunk);
+}
+
+.iv-local-asr-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.iv-local-asr-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.iv-local-asr-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.iv-local-asr-path {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.iv-local-asr-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.iv-local-asr-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.iv-local-asr-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.iv-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.iv-progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--ink);
+  transition: width 180ms ease;
+}
+
+/* Collapsible optional local TTS drawer */
+.iv-local-disclosure {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--sunk);
+  overflow: hidden;
+}
+
+.iv-local-disclosure-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast);
+}
+
+.iv-local-disclosure-head:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.iv-local-disclosure-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.iv-local-disclosure-badge {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.iv-local-disclosure-body {
+  padding: 10px 11px 11px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Collapsible Local CLI Runtimes panel */
+.iv-cli-collapse-head {
+  gap: 10px;
+}
+
+.iv-cli-collapse-toggle {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.iv-cli-collapse-toggle > svg {
+  color: var(--muted);
+  flex: none;
+}
+
+/* Selectable choice card grids */
+.iv-choice-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.iv-choice-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.iv-choice-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.iv-choice-grid.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.iv-choice-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 13px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+
+.iv-choice-card:hover {
+  background: var(--hover);
+  border-color: var(--line-3);
+}
+
+.iv-choice-card.active {
+  background: var(--sunk);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink) inset;
+}
+
+.iv-choice-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.iv-choice-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.iv-choice-card-title > svg {
+  color: var(--ink-2);
+  flex: none;
+}
+
+.iv-choice-card-check {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--line-3);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  color: var(--on-ink);
+}
+
+.iv-choice-card.active .iv-choice-card-check {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.iv-choice-card-desc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+/* Theme mini preview inside Appearance choice cards */
+.iv-theme-preview {
+  height: 52px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  padding: 7px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  margin-bottom: 2px;
+}
+
+.iv-theme-preview.is-light {
+  background: #fafafa;
+  border-color: #e2e2e4;
+}
+
+.iv-theme-preview.is-dark {
+  background: #121212;
+  border-color: #2c2c2c;
+}
+
+.iv-theme-preview.is-system {
+  background: linear-gradient(135deg, #fafafa 50%, #121212 50%);
+  border-color: var(--line-2);
+}
+
+.iv-theme-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.iv-theme-preview-bar i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.iv-theme-preview.is-light .iv-theme-preview-bar i {
+  background: #d4d4d8;
+}
+
+.iv-theme-preview.is-dark .iv-theme-preview-bar i {
+  background: #3a3a3e;
+}
+
+.iv-theme-preview.is-system .iv-theme-preview-bar i {
+  background: #8f8f96;
+}
+
+.iv-theme-preview-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.iv-theme-preview-lines span {
+  height: 5px;
+  border-radius: 3px;
+}
+
+.iv-theme-preview.is-light .iv-theme-preview-lines span:first-child {
+  width: 62%;
+  background: #18181b;
+}
+
+.iv-theme-preview.is-light .iv-theme-preview-lines span:last-child {
+  width: 40%;
+  background: #d4d4d8;
+}
+
+.iv-theme-preview.is-dark .iv-theme-preview-lines span:first-child {
+  width: 62%;
+  background: #ededed;
+}
+
+.iv-theme-preview.is-dark .iv-theme-preview-lines span:last-child {
+  width: 40%;
+  background: #323236;
+}
+
+.iv-theme-preview.is-system .iv-theme-preview-lines span:first-child {
+  width: 62%;
+  background: linear-gradient(90deg, #18181b 50%, #ededed 50%);
+}
+
+.iv-theme-preview.is-system .iv-theme-preview-lines span:last-child {
+  width: 40%;
+  background: #8f8f96;
+}
+
+/* Setting toggle / action rows */
+.iv-setting-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.iv-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--sunk);
+}
+
+.iv-setting-row-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.iv-setting-row-copy strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.iv-setting-row-copy span {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.iv-setting-row-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+/* Whiteboard material editor inside settings */
+.iv-material-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.iv-material-preview-box {
+  padding: 16px;
+  min-height: 112px;
+}
+
+.iv-material-preview-box svg {
+  width: min(320px, 100%);
+  height: auto;
+}
+
+.iv-range-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.iv-range-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.iv-range-head output {
+  font: 500 12px var(--mono);
+  color: var(--ink);
+}
+
+.iv-range-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+/* Keyboard shortcuts grid */
+.iv-shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.iv-shortcut-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--sunk);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.iv-shortcut-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+/* Collapsible Provider & Model cards inside Models section */
+.iv-provider-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.iv-provider-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.iv-provider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  background: var(--sunk);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.iv-provider-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.iv-provider-toggle > svg {
+  color: var(--muted);
+  flex: none;
+}
+
+.iv-provider-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.iv-provider-config {
+  padding: 14px;
+  border-bottom: 1px dashed var(--line);
+  background: var(--panel);
+}
+
+.iv-model-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.iv-model-row + .iv-model-row {
+  border-top: 1px solid var(--line);
+}
+
+.iv-model-row-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  transition: background var(--fast);
+}
+
+.iv-model-row-bar:hover {
+  background: var(--hover);
+}
+
+.iv-model-row-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.iv-model-row-trigger > svg {
+  color: var(--muted);
+  flex: none;
+}
+
+.iv-model-row-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.iv-model-row-copy strong {
+  font-size: 13px;
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iv-model-row-copy span {
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iv-model-row-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  flex-wrap: wrap;
+}
+
+.iv-model-row-editor {
+  padding: 14px;
+  border-top: 1px dashed var(--line);
+  background: color-mix(in srgb, var(--sunk) 55%, var(--panel));
+}
+
+/* Workspace item enhancements */
+.iv-workspace-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  flex-wrap: wrap;
+}
+
+.iv-workspace-item-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.iv-workspace-item-info > svg {
+  margin-top: 2px;
+  color: var(--muted);
+  flex: none;
+}
+
+.iv-workspace-item-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.iv-workspace-item-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.iv-workspace-item-title strong {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.iv-workspace-item-path {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.iv-workspace-item-desc {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.iv-workspace-item-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  flex-wrap: wrap;
+}
+
+.iv-workspace-context-box {
+  padding: 12px 14px 14px;
+  border-top: 1px dashed var(--line);
+  background: color-mix(in srgb, var(--sunk) 55%, var(--panel));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.iv-workspace-files-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Floating sticky save bar for server-persisted tabs */
+.iv-savebar {
+  position: sticky;
+  bottom: 16px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--raised);
+  box-shadow: var(--shadow-lg);
+}
+
+.iv-savebar-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.iv-savebar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+/* Responsive mobile / tablet layout */
+@media (max-width: 860px) {
+  .iv-settings-topbar-inner {
+    padding: 0 14px;
+  }
+
+  .iv-settings-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px 14px 88px;
+  }
+
+  .iv-settings-rail {
+    position: sticky;
+    top: 52px;
+    max-height: none;
+    overflow: visible;
+    z-index: 20;
+    margin: -14px -14px 0;
+    padding: 8px 14px;
+    background: color-mix(in srgb, var(--bg) 95%, transparent);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    gap: 0;
+  }
+
+  .iv-settings-nav {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .iv-settings-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .iv-settings-nav-group {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    flex: none;
+  }
+
+  .iv-settings-nav-label,
+  .iv-settings-status-card {
+    display: none;
+  }
+
+  .iv-settings-nav-item {
+    width: auto;
+    flex: none;
+    height: 32px;
+    min-height: 32px;
+    padding: 0 10px;
+    border-radius: 99px;
+    border: 1px solid transparent;
+  }
+
+  .iv-settings-nav-item.active {
+    border-color: var(--line-2);
+    background: var(--panel);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .iv-settings-content {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .iv-settings-crumb span {
+    display: none;
+  }
+
+  .iv-choice-grid.cols-4,
+  .iv-choice-grid.cols-3,
+  .iv-choice-grid.cols-2,
+  .iv-shortcut-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .iv-settings-page .form-grid.two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .iv-setting-row {
+    align-items: flex-start;
+  }
+
+  .iv-savebar {
+    bottom: 10px;
+  }
+}
