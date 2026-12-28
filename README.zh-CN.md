@@ -1,10 +1,25 @@
+<div align="center">
+
 # InkVoice
 
-<p align="left">
-  <a href="./README.md">English</a> · <b>简体中文</b>
+**给你的 AI Agent 配一块实时手绘白板 — 逐笔落笔成图、浏览器直接圈改、通过 MCP 交回 Agent。**
+
+<p>
+  <a href="https://trviz7.github.io/inkvoice/?lang=zh"><b>▶ 在线体验 Live Showcase</b></a> ·
+  <a href="#发给-antigravity--codex--claude-code-一键安装推荐"><b>一键安装</b></a> ·
+  <a href="./README.md">English</a> ·
+  <b>简体中文</b>
 </p>
 
-**给你的 AI Agent 配一块实时手绘白板（可选语音对话）。**
+<p>
+  <a href="https://trviz7.github.io/inkvoice/?demo=inkvoice-mascot&lang=zh">
+    <img src="./docs/showcase/inkvoice-mascot.webp" alt="InkVoice 语音白板助手 — AI 通过 InkVoice MCP 逐笔实时绘制" width="700" />
+  </a>
+  <br />
+  <sub>AI 通过 InkVoice Canvas V2 逐笔实时绘制 · <a href="https://trviz7.github.io/inkvoice/?lang=zh"><b>打开免安装 Live Showcase（11 幅作品逐笔重播）→</b></a></sub>
+</p>
+
+</div>
 
 InkVoice 是一个轻量、开源的手绘白板与 MCP 服务：既可以直接接入你本机已有的 **Antigravity、Codex CLI、Claude Code、Claude Desktop、Cursor**（**零 API Key、零语音配置，装好即画**），也自带独立网页工作台、可选实时语音交互与 `@inkvoice/sdk`。
 
@@ -12,88 +27,85 @@ Agent 在白板上实时落笔成图 → 你在浏览器白板上直接拖拽、
 
 ## 真实画作与逐笔运笔展示（附复现提示词）
 
-以下全部为 AI 通过 InkVoice Canvas V2 工具实时绘制的真实作品（完整保留原始笔顺动画、笔锋压感、水墨晕染与淡彩铺底，源文件位于 [`examples/`](./examples)）。虽然平时由 AI 自动选择最合适的风格，但如果你想精准复现某种笔触与画风，直接把每张作品下方的 **复现提示词** 发给 AI 即可：
+以下全部为 AI 通过 InkVoice Canvas V2 工具实时绘制的真实作品（完整保留原始笔顺动画、笔锋压感、水墨晕染与淡彩铺底，源文件位于 [`examples/`](./examples)）。虽然平时由 AI 自动选择最合适的风格，但如果你想精准复现某种笔触与画风，直接把每张作品下方的复现提示词发给 AI 即可：
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <p align="center"><img src="./docs/showcase/ink-wash-landscape.webp" alt="雨歇江山 · 水墨晕染逐笔绘制演示" width="100%" /></p>
       <b>雨歇江山 · 水墨晕染（<code>wash</code>）</b><br />
-      <sub><a href="./examples/ink-wash-landscape.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/ink-wash-landscape.png">高清成品 PNG</a></sub>
-      <br /><br />
-      <sub><b>复现提示词：</b><code>画一幅中国水墨山水画《雨歇江山》：采用 wash 水墨风格，远山用低透明度淡墨晕染并留白出山腰云雾，中景画错落墨山与水岸树影，江面画一叶孤舟与淡淡水波倒影，右上角竖排题写「雨歇江山」并落一枚朱砂方印。</code></sub>
+      <sub><a href="./examples/ink-wash-landscape.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/ink-wash-landscape.png">高清成品 PNG</a> · <a href="https://trviz7.github.io/inkvoice/?demo=ink-wash-landscape&lang=zh">在线重播</a></sub>
+      <blockquote><b>复现提示词：</b>画一幅中国水墨山水画《雨歇江山》：采用 wash 水墨风格，远山用低透明度淡墨晕染并留白出山腰云雾，中景画错落墨山与水岸树影，江面画一叶孤舟与淡淡水波倒影，右上角竖排题写「雨歇江山」并落一枚朱砂方印。</blockquote>
     </td>
     <td width="50%" valign="top">
       <p align="center"><img src="./docs/showcase/bamboo-shadow.webp" alt="竹影 · 东方水墨写意逐笔绘制演示" width="100%" /></p>
       <b>竹影 · 墨竹写意 + 淡影留白（<code>ink</code> · 人文科技纸）</b><br />
-      <sub><a href="./examples/bamboo-shadow.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/bamboo-shadow.png">高清成品 PNG</a></sub>
-      <br /><br />
-      <sub><b>复现提示词：</b><code>画一幅极简东方水墨写意《竹影》：画面留白为主，从左下向右上方斜出一竿墨竹，用带笔锋压感的深青墨笔触写出细劲竹节与尖锐修长的竹叶，背后以极低透明度的淡墨叠画一层若有若无的墙面竹影，右下角点一片随风飘落的孤叶并盖一枚小巧朱砂方印。</code></sub>
+      <sub><a href="./examples/bamboo-shadow.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/bamboo-shadow.png">高清成品 PNG</a> · <a href="https://trviz7.github.io/inkvoice/?demo=bamboo-shadow&lang=zh">在线重播</a></sub>
+      <blockquote><b>复现提示词：</b>画一幅极简东方水墨写意《竹影》：画面留白为主，从左下向右上方斜出一竿墨竹，用带笔锋压感的深青墨笔触写出细劲竹节与尖锐修长的竹叶，背后以极低透明度的淡墨叠画一层若有若无的墙面竹影，右下角点一片随风飘落的孤叶并盖一枚小巧朱砂方印。</blockquote>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <p align="center"><img src="./docs/showcase/calligraphy-wordmark.webp" alt="Parlio 艺术字标 · 钢笔压感与水彩扫晕逐笔绘制演示" width="100%" /></p>
       <b>Parlio 艺术字标 · 钢笔压感 + 水彩底晕（<code>pen</code> + <code>wash</code>）</b><br />
-      <sub><a href="./examples/calligraphy-wordmark.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/calligraphy-wordmark.png">高清成品 PNG</a></sub>
-      <br /><br />
-      <sub><b>复现提示词：</b><code>设计一个手写连笔艺术字标「parlio」：主字用带压感粗细变化的钢笔笔触（pen + pressure）写出流畅连笔与起收锋，i 字母上方点一抹朱砂火苗点缀，背景叠加淡青灰水彩扫晕（wash）和两道纤细暖金装饰弧线，右下角配小方印。</code></sub>
+      <sub><a href="./examples/calligraphy-wordmark.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/calligraphy-wordmark.png">高清成品 PNG</a> · <a href="https://trviz7.github.io/inkvoice/?demo=calligraphy-wordmark&lang=zh">在线重播</a></sub>
+      <blockquote><b>复现提示词：</b>设计一个手写连笔艺术字标「parlio」：主字用带压感粗细变化的钢笔笔触（pen + pressure）写出流畅连笔与起收锋，i 字母上方点一抹朱砂火苗点缀，背景叠加淡青灰水彩扫晕（wash）和两道纤细暖金装饰弧线，右下角配小方印。</blockquote>
     </td>
     <td width="50%" valign="top">
       <p align="center"><img src="./docs/showcase/pelican-bicycle-iphone.webp" alt="iPhone 锁屏 · 鹈鹕骑单车彩绘逐笔绘制演示" width="100%" /></p>
       <b>鹈鹕骑单车 · 彩绘插画与 UI（<code>precision</code> + <code>wash</code>）</b><br />
-      <sub><a href="./examples/pelican-bicycle-iphone.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/pelican-bicycle-iphone.png">高清成品 PNG</a></sub>
-      <br /><br />
-      <sub><b>复现提示词：</b><code>画一部竖屏 iPhone 锁屏界面，壁纸是「一只鹈鹕骑着复古单车沿着海岸线骑行」的彩绘插画：上方保留灵动岛与 8:20 锁屏时钟，背景用 wash 淡彩铺出蓝天、白云、远海与沙滩，前景用精细钢笔描边搭配色块分层绘制鹈鹕、车架与辐条。</code></sub>
+      <sub><a href="./examples/pelican-bicycle-iphone.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/pelican-bicycle-iphone.png">高清成品 PNG</a> · <a href="https://trviz7.github.io/inkvoice/?demo=pelican-bicycle-iphone&lang=zh">在线重播</a></sub>
+      <blockquote><b>复现提示词：</b>画一部竖屏 iPhone 锁屏界面，壁纸是「一只鹈鹕骑着复古单车沿着海岸线骑行」的彩绘插画：上方保留灵动岛与 8:20 锁屏时钟，背景用 wash 淡彩铺出蓝天、白云、远海与沙滩，前景用精细钢笔描边搭配色块分层绘制鹈鹕、车架与辐条。</blockquote>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <p align="center"><img src="./docs/showcase/isometric-gear.webp" alt="直齿圆柱齿轮 · 正等轴测 CAD 手绘逐笔绘制演示" width="100%" /></p>
       <b>直齿圆柱齿轮 · 机械压感 CAD（<code>fountain</code> + <code>pencil</code> · 人文科技纸）</b><br />
-      <sub><a href="./examples/isometric-gear.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/isometric-gear.png">高清成品 PNG</a></sub>
-      <br /><br />
-      <sub><b>复现提示词：</b><code>用正等轴测视角画一个直齿圆柱齿轮的机械手绘 CAD 工程图：用带轻压感的钢笔（fountain/pen）勾勒完整 3D 外齿廓、齿厚立面、中央轮毂、减重孔与带键槽的内孔，再用淡色铅笔（pencil）补全轴测中心线与分度圆参考线。</code></sub>
+      <sub><a href="./examples/isometric-gear.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/isometric-gear.png">高清成品 PNG</a> · <a href="https://trviz7.github.io/inkvoice/?demo=isometric-gear&lang=zh">在线重播</a></sub>
+      <blockquote><b>复现提示词：</b>用正等轴测视角画一个直齿圆柱齿轮的机械手绘 CAD 工程图：用带轻压感的钢笔（fountain/pen）勾勒完整 3D 外齿廓、齿厚立面、中央轮毂、减重孔与带键槽的内孔，再用淡色铅笔（pencil）补全轴测中心线与分度圆参考线。</blockquote>
     </td>
     <td width="50%" valign="top">
-      <p align="center"><img src="./docs/showcase/sketch-retro-pc-cottage.webp" alt="复古电脑与小屋 · 铅笔素描加淡彩晕染逐笔绘制演示" width="100%" /></p>
-      <b>复古电脑与小屋 · 铅笔素描 + 淡彩晕染（<code>sketch</code> + <code>wash</code>）</b><br />
-      <sub><a href="./examples/sketch-retro-pc-cottage.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/sketch-retro-pc-cottage.png">高清成品 PNG</a></sub>
-      <br /><br />
-      <sub><b>复现提示词：</b><code>在白板上左右并排画两幅温暖的铅笔淡彩手绘插画：左边是一台带 CRT 显示器、立式主机、键盘和鼠标的复古台式电脑并标注部件名，右边是一座冒着炊烟的小木屋与栅栏；用 pencil 铅笔柔和勾线，再叠加低饱和度暖黄与浅褐 wash 轻晕上色。</code></sub>
+      <p align="center"><img src="./docs/showcase/isometric-smartphone.webp" alt="智能手机正等轴测 · 工业线稿与上色渲染对照逐笔绘制演示" width="100%" /></p>
+      <b>智能手机正等轴测 · 工业线稿 + 渲染对照（<code>precision</code> + <code>wash</code>）</b><br />
+      <sub><a href="./examples/isometric-smartphone.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/isometric-smartphone.png">高清成品 PNG</a> · <a href="https://trviz7.github.io/inkvoice/?demo=isometric-smartphone&lang=zh">在线重播</a></sub>
+      <blockquote><b>复现提示词：</b>画一张智能手机的正等轴测工业设计对照图：左侧先用精准工业线稿画出手机斜视角机身、圆角中框、屏幕与尺寸标注，右侧并排绘制同一视角的上色渲染版（金属边框、深邃屏幕高光与玻璃层次）。</blockquote>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <p align="center"><img src="./docs/showcase/inkvoice-mascot.webp" alt="InkVoice 语音白板助手 · 原创角色插画逐笔绘制演示" width="100%" /></p>
-      <b>InkVoice 语音白板助手 · 角色插画 + 柔彩光晕（<code>ink</code> + <code>wash</code>）</b><br />
-      <sub><a href="./examples/inkvoice-mascot.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/inkvoice-mascot.png">高清成品 PNG</a></sub>
-      <br /><br />
-      <sub><b>复现提示词：</b><code>画一个可爱的 AI 语音白板助手机器人半身角色插画：戴着蓝色耳麦、屏幕脸上露出弯弯笑眼、身穿深蓝西装外套、右手握着钢笔划出蓝色弧线与星光，背后叠加柔和的浅蓝圆形 wash 光晕，外轮廓用清晰钢笔描边，底部居中标注「InkVoice · 语音白板助手」。</code></sub>
+      <p align="center"><img src="./docs/showcase/sketch-retro-pc-cottage.webp" alt="复古电脑与小屋 · 铅笔素描加淡彩晕染逐笔绘制演示" width="100%" /></p>
+      <b>复古电脑与小屋 · 铅笔素描 + 淡彩晕染（<code>sketch</code> + <code>wash</code>）</b><br />
+      <sub><a href="./examples/sketch-retro-pc-cottage.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/sketch-retro-pc-cottage.png">高清成品 PNG</a> · <a href="https://trviz7.github.io/inkvoice/?demo=sketch-retro-pc-cottage&lang=zh">在线重播</a></sub>
+      <blockquote><b>复现提示词：</b>在白板上左右并排画两幅温暖的铅笔淡彩手绘插画：左边是一台带 CRT 显示器、立式主机、键盘和鼠标的复古台式电脑并标注部件名，右边是一座冒着炊烟的小木屋与栅栏；用 pencil 铅笔柔和勾线，再叠加低饱和度暖黄与浅褐 wash 轻晕上色。</blockquote>
     </td>
     <td width="50%" valign="top">
       <p align="center"><img src="./docs/showcase/mcp-architecture.webp" alt="InkVoice MCP 实时协作架构逐笔绘制演示" width="100%" /></p>
       <b>MCP 实时协作架构（<code>canvas_diagram</code> · 人文科技纸）</b><br />
-      <sub><a href="./examples/mcp-architecture.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/mcp-architecture.png">高清成品 PNG</a></sub>
-      <br /><br />
-      <sub><b>复现提示词：</b><code>用架构图（canvas_diagram）画出 InkVoice MCP 实时协作闭环：上方分区「Agent 实时绘图链路」包含 AI Agents → MCP 网关 → Canvas V2；下方分区「人机协同修改闭环」包含手绘白板 → 人类圈注 → 快照交回，并连回 AI Agents 形成多模态闭环。</code></sub>
+      <sub><a href="./examples/mcp-architecture.inkvoice.json">源文件 JSON</a> · <a href="./docs/showcase/mcp-architecture.png">高清成品 PNG</a> · <a href="https://trviz7.github.io/inkvoice/?demo=mcp-architecture&lang=zh">在线重播</a></sub>
+      <blockquote><b>复现提示词：</b>用架构图（canvas_diagram）画出 InkVoice MCP 实时协作闭环：上方分区「Agent 实时绘图链路」包含 AI Agents → MCP 网关 → Canvas V2；下方分区「人机协同修改闭环」包含手绘白板 → 人类圈注 → 快照交回，并连回 AI Agents 形成多模态闭环。</blockquote>
     </td>
   </tr>
 </table>
 
 <details>
-<summary>查看更多案例源文件（工业设计轴测 / 复杂流程图 / 室内草图）、Live Showcase 界面与本地导入说明</summary>
+<summary>查看更多案例源文件（助手插画提示词 / 复杂流程图 / 室内草图）、Live Showcase 界面与本地导入说明</summary>
 
 <p align="center">
-  <img src="./docs/showcase/showcase-ui.png" alt="InkVoice Live Showcase 交互式回放界面" width="100%" />
+  <a href="https://trviz7.github.io/inkvoice/?demo=isometric-gear&lang=zh">
+    <img src="./docs/showcase/showcase-ui.png" alt="InkVoice Live Showcase 交互式回放界面" width="100%" />
+  </a>
 </p>
 
 - **更多内置源文件（[`examples/`](./examples) 共 11 套完整作品）**：
-  - [`isometric-smartphone.inkvoice.json`](./examples/isometric-smartphone.inkvoice.json)（智能手机正等轴测 · 工业线稿 + 渲染对照，[逐笔动图](./docs/showcase/isometric-smartphone.webp) · [成品 PNG](./docs/showcase/isometric-smartphone.png)）— 复现提示词：`画一张智能手机的正等轴测工业设计对照图：左侧先用精准工业线稿画出手机斜视角机身、圆角中框、屏幕与三摄模组结构，右侧并排绘制同一视角的上色渲染版（金属边框、深邃屏幕高光与镜头玻璃层次）。`
-  - [`auth-flowchart.inkvoice.json`](./examples/auth-flowchart.inkvoice.json)（16 节点 18 连线用户登录认证全流程）— 复现提示词：`用流程图（canvas_diagram）画出完整的用户登录认证流程：包含提交账号密码、服务端核验、失败次数检查与重试/限流分支、短信验证码发送与有效期校验分支，以及通过后建立会话进入首页；两条重试线分别回到各自输入框且不穿线。`
-  - [`isometric-vanity.inkvoice.json`](./examples/isometric-vanity.inkvoice.json)（梳妆台室内正等轴测铅笔草图）— 复现提示词：`用铅笔素描（sketch）风格画一张木质梳妆台的正等轴测室内家具草图：包含椭圆形台面镜、带双抽屉的桌体、圆凳与台面上的瓶罐摆件，保留轻松自然的手绘铅笔线条与结构辅助线。`
+  - **InkVoice 语音白板助手**（[`inkvoice-mascot.inkvoice.json`](./examples/inkvoice-mascot.inkvoice.json) · [成品 PNG](./docs/showcase/inkvoice-mascot.png) · [在线重播](https://trviz7.github.io/inkvoice/?demo=inkvoice-mascot&lang=zh)）
+    > 画一个可爱的 AI 语音白板助手机器人半身角色插画：戴着蓝色耳麦、屏幕脸上露出弯弯笑眼、身穿深蓝西装外套、右手握着钢笔划出蓝色弧线与星光，背后叠加柔和的浅蓝圆形 wash 光晕，外轮廓用清晰钢笔描边，底部居中标注「InkVoice · 语音白板助手」。
+  - **用户登录认证全流程（16 节点 18 连线）**（[`auth-flowchart.inkvoice.json`](./examples/auth-flowchart.inkvoice.json) · [在线重播](https://trviz7.github.io/inkvoice/?demo=auth-flowchart&lang=zh)）
+    > 用流程图（canvas_diagram）画出完整的用户登录认证流程：包含提交账号密码、服务端核验、失败次数检查与重试/限流分支、短信验证码发送与有效期校验分支，以及通过后建立会话进入首页；两条重试线分别回到各自输入框且不穿线。
+  - **梳妆台室内正等轴测铅笔草图**（[`isometric-vanity.inkvoice.json`](./examples/isometric-vanity.inkvoice.json) · [在线重播](https://trviz7.github.io/inkvoice/?demo=isometric-vanity&lang=zh)）
+    > 用铅笔素描（sketch）风格画一张木质梳妆台的正等轴测室内家具草图：包含椭圆形台面镜、带双抽屉的桌体、圆凳与台面上的瓶罐摆件，保留轻松自然的手绘铅笔线条与结构辅助线。
 - **在白板中无损导入重播**：启动 InkVoice 后点击左上角 **白板历史 → 导入**，选择 [`examples/`](./examples) 下任意 `.inkvoice.json`，即可无损缩放、切换 **人文科技** 等纸笔材质、调节倍速重播每一笔或继续手绘修改。
-- **零后端纯静态 Live Showcase（可直接发 GitHub Pages）**：仓库内置独立静态演示入口（[`showcase.html`](./showcase.html) + [`.github/workflows/pages.yml`](./.github/workflows/pages.yml)），每个作品左下角均附带**一键复制复现提示词**卡片；开启 GitHub 仓库的 **Settings → Pages → GitHub Actions** 即可自动部署免安装在线逐笔回放页。本地运行 `npm run build:showcase` 生成 `dist/showcase/`，运行 `npm run record:showcase` 可一键重新录制 `docs/showcase/` 中的动图与成品图。
+- **零后端纯静态 Live Showcase**：可直接打开 [trviz7.github.io/inkvoice](https://trviz7.github.io/inkvoice/?lang=zh) 免安装体验全部 11 幅作品逐笔重播（[`showcase.html`](./showcase.html) + [`.github/workflows/pages.yml`](./.github/workflows/pages.yml)），支持中英文一键切换与左下角一键复制复现提示词。本地运行 `npm run build:showcase` 生成 `dist/showcase/`，运行 `npm run record:showcase` 可一键重新录制 `docs/showcase/` 中的动图与成品图。
 
 </details>
 

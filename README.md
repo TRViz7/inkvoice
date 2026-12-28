@@ -1,10 +1,25 @@
+<div align="center">
+
 # InkVoice
 
-<p align="left">
-  <b>English</b> · <a href="./README.zh-CN.md">简体中文</a>
+**Give your AI Agent a live hand-drawn whiteboard — watch it sketch stroke-by-stroke, annotate in the browser, and hand the board back via MCP.**
+
+<p>
+  <a href="https://trviz7.github.io/inkvoice/?lang=en"><b>▶ Try Live Interactive Showcase</b></a> ·
+  <a href="#one-shot-setup-via-antigravity--codex--claude-code--cursor-recommended"><b>Quick Setup</b></a> ·
+  <b>English</b> ·
+  <a href="./README.zh-CN.md">简体中文</a>
 </p>
 
-**Give your AI Agent a live hand-drawn whiteboard (optional voice).**
+<p>
+  <a href="https://trviz7.github.io/inkvoice/?demo=inkvoice-mascot&lang=en">
+    <img src="./docs/showcase/inkvoice-mascot.webp" alt="InkVoice Mascot — drawn live stroke-by-stroke by an AI agent" width="700" />
+  </a>
+  <br />
+  <sub>Drawn live stroke-by-stroke by an AI agent via InkVoice Canvas V2 · <a href="https://trviz7.github.io/inkvoice/?lang=en"><b>Open Live Showcase (11 replayable works, zero install) →</b></a></sub>
+</p>
+
+</div>
 
 InkVoice is a lightweight, open-source hand-drawn whiteboard and MCP server. Connect it directly to **Antigravity, Codex CLI, Claude Code, Claude Desktop, or Cursor** (**zero API keys, zero voice setup — install and draw immediately**), or use the built-in web workbench, optional real-time voice dialogue, and `@inkvoice/sdk`.
 
@@ -12,88 +27,85 @@ Your agent draws stroke-by-stroke on the live canvas → you drag, sketch, circl
 
 ## Real Drawings & Stroke-by-Stroke Showcase (with Reproducible Prompts)
 
-Every artwork below was drawn live by an AI agent via InkVoice Canvas V2 tools—preserving original stroke order, pen pressure, ink wash layering, and watercolor shading (source files in [`examples/`](./examples)). While agents choose an appropriate style automatically, you can reproduce any specific brushwork or aesthetic by sending the **Reproducible Prompt** beneath each piece:
+Every artwork below was drawn live by an AI agent via InkVoice Canvas V2 tools—preserving original stroke order, pen pressure, ink wash layering, and watercolor shading (source files in [`examples/`](./examples)). While agents choose an appropriate style automatically, you can reproduce any specific brushwork or aesthetic by sending the prompt beneath each piece:
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <p align="center"><img src="./docs/showcase/ink-wash-landscape.webp" alt="Ink Wash Landscape — stroke-by-stroke animation" width="100%" /></p>
       <b>Ink Wash Landscape (<code>wash</code>)</b><br />
-      <sub><a href="./examples/ink-wash-landscape.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/ink-wash-landscape.png">Full-Res PNG</a></sub>
-      <br /><br />
-      <sub><b>Reproducible Prompt:</b> <code>Draw a traditional Chinese ink-wash landscape titled "雨歇江山" in wash style: use low-opacity pale ink washes for distant mountains with blank negative space for valley mist, layered dark ink peaks and riverside trees in the midground, a lone boat with soft ripples on the river, vertical calligraphy in the top-right corner, and a small vermilion seal stamp.</code></sub>
+      <sub><a href="./examples/ink-wash-landscape.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/ink-wash-landscape.png">Full-Res PNG</a> · <a href="https://trviz7.github.io/inkvoice/?demo=ink-wash-landscape&lang=en">Live Replay</a></sub>
+      <blockquote><b>Prompt:</b> Draw a traditional Chinese ink-wash landscape titled "雨歇江山" in wash style: use low-opacity pale ink washes for distant mountains with blank negative space for valley mist, layered dark ink peaks and riverside trees in the midground, a lone boat with soft ripples on the river, vertical calligraphy in the top-right corner, and a small vermilion seal stamp.</blockquote>
     </td>
     <td width="50%" valign="top">
       <p align="center"><img src="./docs/showcase/bamboo-shadow.webp" alt="Bamboo Shadow — minimalist ink wash animation" width="100%" /></p>
       <b>Bamboo Shadow · Minimalist Ink &amp; Negative Space (<code>ink</code> · Humanist Tech Paper)</b><br />
-      <sub><a href="./examples/bamboo-shadow.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/bamboo-shadow.png">Full-Res PNG</a></sub>
-      <br /><br />
-      <sub><b>Reproducible Prompt:</b> <code>Draw a minimalist Eastern ink-wash painting "Bamboo Shadow (竹影)": leave generous clean negative space, sweep a diagonal ink bamboo culm from bottom-left to top-right with crisp nodes and sharp slender leaves using pressure-sensitive deep teal-ink strokes, layer a faint low-opacity wall bamboo shadow behind it, and finish with a single drifting leaf and a small vermilion chop seal at bottom-right.</code></sub>
+      <sub><a href="./examples/bamboo-shadow.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/bamboo-shadow.png">Full-Res PNG</a> · <a href="https://trviz7.github.io/inkvoice/?demo=bamboo-shadow&lang=en">Live Replay</a></sub>
+      <blockquote><b>Prompt:</b> Draw a minimalist Eastern ink-wash painting "Bamboo Shadow (竹影)": leave generous clean negative space, sweep a diagonal ink bamboo culm from bottom-left to top-right with crisp nodes and sharp slender leaves using pressure-sensitive deep teal-ink strokes, layer a faint low-opacity wall bamboo shadow behind it, and finish with a single drifting leaf and a small vermilion chop seal at bottom-right.</blockquote>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <p align="center"><img src="./docs/showcase/calligraphy-wordmark.webp" alt="Parlio Calligraphy Wordmark — fountain pen pressure and watercolor wash" width="100%" /></p>
       <b>Parlio Wordmark · Pen Pressure + Watercolor Wash (<code>pen</code> + <code>wash</code>)</b><br />
-      <sub><a href="./examples/calligraphy-wordmark.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/calligraphy-wordmark.png">Full-Res PNG</a></sub>
-      <br /><br />
-      <sub><b>Reproducible Prompt:</b> <code>Design a cursive handwritten calligraphy wordmark "parlio": write flowing connected letters with pressure-varied pen strokes (pen + pressure), dot the "i" with a vermilion flame accent, layer a soft slate-blue watercolor wash and two delicate warm-gold arcs behind it, and sign bottom-right with a small square seal.</code></sub>
+      <sub><a href="./examples/calligraphy-wordmark.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/calligraphy-wordmark.png">Full-Res PNG</a> · <a href="https://trviz7.github.io/inkvoice/?demo=calligraphy-wordmark&lang=en">Live Replay</a></sub>
+      <blockquote><b>Prompt:</b> Design a cursive handwritten calligraphy wordmark "parlio": write flowing connected letters with pressure-varied pen strokes (pen + pressure), dot the "i" with a vermilion flame accent, layer a soft slate-blue watercolor wash and two delicate warm-gold arcs behind it, and sign bottom-right with a small square seal.</blockquote>
     </td>
     <td width="50%" valign="top">
       <p align="center"><img src="./docs/showcase/pelican-bicycle-iphone.webp" alt="Pelican Riding a Bicycle iPhone Lock Screen — color illustration" width="100%" /></p>
       <b>Pelican on a Bicycle · Illustrated UI Mockup (<code>precision</code> + <code>wash</code>)</b><br />
-      <sub><a href="./examples/pelican-bicycle-iphone.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/pelican-bicycle-iphone.png">Full-Res PNG</a></sub>
-      <br /><br />
-      <sub><b>Reproducible Prompt:</b> <code>Draw a vertical iPhone lock screen whose wallpaper is a coastal illustration of a pelican riding a vintage bicycle along the shoreline: include the Dynamic Island and an 8:20 lock-screen clock at the top, lay down sky, clouds, sea, and beach in soft wash layers, and draw the pelican, bike frame, and wheel spokes with crisp precision strokes and layered fills.</code></sub>
+      <sub><a href="./examples/pelican-bicycle-iphone.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/pelican-bicycle-iphone.png">Full-Res PNG</a> · <a href="https://trviz7.github.io/inkvoice/?demo=pelican-bicycle-iphone&lang=en">Live Replay</a></sub>
+      <blockquote><b>Prompt:</b> Draw a vertical iPhone lock screen whose wallpaper is a coastal illustration of a pelican riding a vintage bicycle along the shoreline: include the Dynamic Island and an 8:20 lock-screen clock at the top, lay down sky, clouds, sea, and beach in soft wash layers, and draw the pelican, bike frame, and wheel spokes with crisp precision strokes and layered fills.</blockquote>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <p align="center"><img src="./docs/showcase/isometric-gear.webp" alt="Isometric Spur Gear — CAD pen & pencil technical drawing" width="100%" /></p>
       <b>Isometric Spur Gear · Technical CAD Drawing (<code>fountain</code> + <code>pencil</code> · Humanist Tech Paper)</b><br />
-      <sub><a href="./examples/isometric-gear.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/isometric-gear.png">Full-Res PNG</a></sub>
-      <br /><br />
-      <sub><b>Reproducible Prompt:</b> <code>Draw an isometric mechanical CAD illustration of a spur gear: use light-pressure fountain/pen strokes for the 3D outer involute teeth, face-width depth walls, central hub, lightening holes, and keyed bore, then add faint pencil isometric centerlines and pitch-circle construction lines.</code></sub>
+      <sub><a href="./examples/isometric-gear.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/isometric-gear.png">Full-Res PNG</a> · <a href="https://trviz7.github.io/inkvoice/?demo=isometric-gear&lang=en">Live Replay</a></sub>
+      <blockquote><b>Prompt:</b> Draw an isometric mechanical CAD illustration of a spur gear: use light-pressure fountain/pen strokes for the 3D outer involute teeth, face-width depth walls, central hub, lightening holes, and keyed bore, then add faint pencil isometric centerlines and pitch-circle construction lines.</blockquote>
     </td>
     <td width="50%" valign="top">
-      <p align="center"><img src="./docs/showcase/sketch-retro-pc-cottage.webp" alt="Retro PC & Cottage — pencil sketch with light watercolor wash" width="100%" /></p>
-      <b>Retro PC &amp; Cottage · Pencil Sketch + Soft Wash (<code>sketch</code> + <code>wash</code>)</b><br />
-      <sub><a href="./examples/sketch-retro-pc-cottage.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/sketch-retro-pc-cottage.png">Full-Res PNG</a></sub>
-      <br /><br />
-      <sub><b>Reproducible Prompt:</b> <code>Draw two warm pencil-and-wash illustrations side by side: on the left, a retro desktop computer with CRT monitor, tower, keyboard, mouse, and part labels; on the right, a cozy wooden cottage with chimney smoke and fence. Sketch softly with pencil lines and tint with muted warm yellow and light brown watercolor washes.</code></sub>
+      <p align="center"><img src="./docs/showcase/isometric-smartphone.webp" alt="Isometric Smartphone — industrial wireframe and shaded render comparison" width="100%" /></p>
+      <b>Isometric Smartphone · Wireframe vs. Shaded Render (<code>precision</code> + <code>wash</code>)</b><br />
+      <sub><a href="./examples/isometric-smartphone.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/isometric-smartphone.png">Full-Res PNG</a> · <a href="https://trviz7.github.io/inkvoice/?demo=isometric-smartphone&lang=en">Live Replay</a></sub>
+      <blockquote><b>Prompt:</b> Draw a side-by-side isometric industrial design comparison of a smartphone: precise orthographic wireframe on the left showing rounded chassis, display, and dimension callouts, paired with a shaded rendered version on the right with metallic bezel, deep screen highlights, and glass layers.</blockquote>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <p align="center"><img src="./docs/showcase/inkvoice-mascot.webp" alt="InkVoice Mascot — character illustration with soft halo wash" width="100%" /></p>
-      <b>InkVoice Mascot · Character Illustration + Soft Halo (<code>ink</code> + <code>wash</code>)</b><br />
-      <sub><a href="./examples/inkvoice-mascot.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/inkvoice-mascot.png">Full-Res PNG</a></sub>
-      <br /><br />
-      <sub><b>Reproducible Prompt:</b> <code>Draw a friendly half-body AI whiteboard robot mascot wearing blue headphones, smiling crescent eyes on a screen face, and a navy blazer, holding a fountain pen sketching a blue arc and sparkles. Layer a soft circular sky-blue wash halo behind it, outline cleanly in ink, and add a centered caption below.</code></sub>
+      <p align="center"><img src="./docs/showcase/sketch-retro-pc-cottage.webp" alt="Retro PC & Cottage — pencil sketch with light watercolor wash" width="100%" /></p>
+      <b>Retro PC &amp; Cottage · Pencil Sketch + Soft Wash (<code>sketch</code> + <code>wash</code>)</b><br />
+      <sub><a href="./examples/sketch-retro-pc-cottage.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/sketch-retro-pc-cottage.png">Full-Res PNG</a> · <a href="https://trviz7.github.io/inkvoice/?demo=sketch-retro-pc-cottage&lang=en">Live Replay</a></sub>
+      <blockquote><b>Prompt:</b> Draw two warm pencil-and-wash illustrations side by side: on the left, a retro desktop computer with CRT monitor, tower, keyboard, mouse, and part labels; on the right, a cozy wooden cottage with chimney smoke and fence. Sketch softly with pencil lines and tint with muted warm yellow and light brown watercolor washes.</blockquote>
     </td>
     <td width="50%" valign="top">
       <p align="center"><img src="./docs/showcase/mcp-architecture.webp" alt="InkVoice MCP Architecture — live diagram playback" width="100%" /></p>
       <b>MCP Collaboration Loop (<code>canvas_diagram</code> · Humanist Tech Paper)</b><br />
-      <sub><a href="./examples/mcp-architecture.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/mcp-architecture.png">Full-Res PNG</a></sub>
-      <br /><br />
-      <sub><b>Reproducible Prompt:</b> <code>Draw an architecture diagram (canvas_diagram) of the InkVoice MCP collaboration loop: top group "Agent Live Drawing Pipeline" with AI Agents → MCP Gateway → Canvas V2; bottom group "Human-in-the-Loop Feedback" with Whiteboard → Human Annotations → Snapshot Handoff looping back to AI Agents.</code></sub>
+      <sub><a href="./examples/mcp-architecture.inkvoice.json">Source JSON</a> · <a href="./docs/showcase/mcp-architecture.png">Full-Res PNG</a> · <a href="https://trviz7.github.io/inkvoice/?demo=mcp-architecture&lang=en">Live Replay</a></sub>
+      <blockquote><b>Prompt:</b> Draw an architecture diagram (canvas_diagram) of the InkVoice MCP collaboration loop: top group "Agent Live Drawing Pipeline" with AI Agents → MCP Server → Canvas V2; bottom group "Human-in-the-Loop Feedback" with Whiteboard → Human Edits → Handoff looping back to AI Agents.</blockquote>
     </td>
   </tr>
 </table>
 
 <details>
-<summary>More Examples (Isometric Smartphone / Auth Flowchart / Isometric Vanity), Live Showcase UI &amp; Local Import</summary>
+<summary>More Examples (Mascot Prompt / Auth Flowchart / Isometric Vanity), Live Showcase UI &amp; Local Import</summary>
 
 <p align="center">
-  <img src="./docs/showcase/showcase-ui.png" alt="InkVoice Live Showcase interactive replay interface" width="100%" />
+  <a href="https://trviz7.github.io/inkvoice/?demo=isometric-gear&lang=en">
+    <img src="./docs/showcase/showcase-ui.png" alt="InkVoice Live Showcase interactive replay interface" width="100%" />
+  </a>
 </p>
 
 - **More built-in scene files (11 complete artworks in [`examples/`](./examples))**:
-  - [`isometric-smartphone.inkvoice.json`](./examples/isometric-smartphone.inkvoice.json) (Isometric smartphone wireframe vs. rendered industrial design, [Animation WebP](./docs/showcase/isometric-smartphone.webp) · [Full-Res PNG](./docs/showcase/isometric-smartphone.png)) — Prompt: `Draw a side-by-side isometric industrial design comparison of a smartphone: precise orthographic wireframe on the left showing rounded chassis, display, and triple-camera module, paired with a shaded rendered version on the right with metallic bezel, deep screen highlights, and glass lens layers.`
-  - [`auth-flowchart.inkvoice.json`](./examples/auth-flowchart.inkvoice.json) (16-node, 18-edge user authentication flowchart) — Prompt: `Draw a complete user authentication flowchart (canvas_diagram) covering credential submission, server verification, failed-attempt checks with retry/rate-limit branches, SMS OTP dispatch and TTL validation, and session creation to home page, routing both retry edges cleanly back to their respective inputs without crossing.`
-  - [`isometric-vanity.inkvoice.json`](./examples/isometric-vanity.inkvoice.json) (Isometric wooden vanity interior pencil sketch) — Prompt: `Draw an isometric interior furniture pencil sketch (sketch) of a wooden vanity table featuring an oval tabletop mirror, two drawers, a round stool, and tabletop jars, keeping natural hand-drawn graphite lines and light construction guides.`
+  - **InkVoice Mascot** ([`inkvoice-mascot.inkvoice.json`](./examples/inkvoice-mascot.inkvoice.json) · [Full-Res PNG](./docs/showcase/inkvoice-mascot.png) · [Live Replay](https://trviz7.github.io/inkvoice/?demo=inkvoice-mascot&lang=en))
+    > Draw a friendly half-body AI whiteboard robot mascot wearing blue headphones, smiling crescent eyes on a screen face, and a navy blazer, holding a fountain pen sketching a blue arc and sparkles. Layer a soft circular sky-blue wash halo behind it, outline cleanly in ink, and add a centered caption below.
+  - **User Auth Flowchart (16 nodes, 18 edges)** ([`auth-flowchart.inkvoice.json`](./examples/auth-flowchart.inkvoice.json) · [Live Replay](https://trviz7.github.io/inkvoice/?demo=auth-flowchart&lang=en))
+    > Draw a complete user authentication flowchart (canvas_diagram) covering credential submission, server verification, failed-attempt checks with retry/rate-limit branches, SMS OTP dispatch and TTL validation, and session creation to home page, routing both retry edges cleanly back to their respective inputs without crossing.
+  - **Isometric Wooden Vanity Sketch** ([`isometric-vanity.inkvoice.json`](./examples/isometric-vanity.inkvoice.json) · [Live Replay](https://trviz7.github.io/inkvoice/?demo=isometric-vanity&lang=en))
+    > Draw an isometric interior furniture pencil sketch (sketch) of a wooden vanity table featuring an oval tabletop mirror, two drawers, a round stool, and tabletop jars, keeping natural hand-drawn graphite lines and light construction guides.
 - **Lossless Local Import & Replay**: Start InkVoice, open **Board History → Import** at the top-left, and load any `.inkvoice.json` from [`examples/`](./examples) to zoom losslessly, switch paper/ink presets (including **Humanist Tech**), adjust playback speed, or keep sketching on top.
-- **Zero-Backend Static Live Showcase (GitHub Pages ready)**: Includes a standalone static showcase ([`showcase.html`](./showcase.html) + [`.github/workflows/pages.yml`](./.github/workflows/pages.yml)) with a one-click **Copy Reproducible Prompt** card for every piece. Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** to auto-publish the interactive replay page. Locally, run `npm run build:showcase` to build `dist/showcase/` or `npm run record:showcase` to re-record all animations and PNGs in `docs/showcase/`.
+- **Zero-Backend Static Live Showcase**: Try all 11 works directly in the browser at [trviz7.github.io/inkvoice](https://trviz7.github.io/inkvoice/?lang=en) ([`showcase.html`](./showcase.html) + [`.github/workflows/pages.yml`](./.github/workflows/pages.yml)), complete with English/Chinese toggle and a one-click **Copy Prompt** card. Locally, run `npm run build:showcase` to build `dist/showcase/` or `npm run record:showcase` to re-record all animations and PNGs in `docs/showcase/`.
 
 </details>
 

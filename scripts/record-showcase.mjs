@@ -24,16 +24,19 @@ const SHOWCASE_DIR = resolve(ROOT, "dist/showcase");
 const OUT_DIR = resolve(ROOT, "docs/showcase");
 
 const DEMOS = [
-  { slug: "ink-wash-landscape", speed: 3.0, paper: "white", maxDurationSec: 8.0 },
-  { slug: "bamboo-shadow", speed: 1.4, paper: "humanist", maxDurationSec: 6.5 },
-  { slug: "calligraphy-wordmark", speed: 2.6, paper: "white", maxDurationSec: 7.5 },
-  { slug: "pelican-bicycle-iphone", speed: 3.0, paper: "white", maxDurationSec: 8.5 },
-  { slug: "isometric-gear", speed: 2.8, paper: "humanist", maxDurationSec: 7.5 },
-  { slug: "sketch-retro-pc-cottage", speed: 2.8, paper: "white", maxDurationSec: 7.5 },
-  { slug: "inkvoice-mascot", speed: 2.8, paper: "white", maxDurationSec: 7.5 },
-  { slug: "isometric-smartphone", speed: 3.0, paper: "grid", maxDurationSec: 7.5 },
-  { slug: "mcp-architecture", speed: 1.6, paper: "humanist", maxDurationSec: 7.5 }
+  { slug: "ink-wash-landscape", speed: 3.0, paper: "white", maxDurationSec: 6.5 },
+  { slug: "bamboo-shadow", speed: 1.4, paper: "humanist", maxDurationSec: 5.5 },
+  { slug: "calligraphy-wordmark", speed: 2.6, paper: "white", maxDurationSec: 6.0 },
+  { slug: "pelican-bicycle-iphone", speed: 3.0, paper: "white", maxDurationSec: 7.0 },
+  { slug: "isometric-gear", speed: 2.8, paper: "humanist", maxDurationSec: 6.0 },
+  { slug: "sketch-retro-pc-cottage", speed: 2.8, paper: "white", maxDurationSec: 6.0 },
+  { slug: "inkvoice-mascot", speed: 2.8, paper: "white", maxDurationSec: 6.0 },
+  { slug: "isometric-smartphone", speed: 3.0, paper: "grid", maxDurationSec: 6.0 },
+  { slug: "mcp-architecture", speed: 1.6, paper: "humanist", maxDurationSec: 6.0 }
 ];
+
+const LEAD_HOLD_SEC = 1.5;
+const TAIL_HOLD_SEC = 1.0;
 
 const WIDTH = 960;
 const HEIGHT = 640;
@@ -104,6 +107,7 @@ async function launchBrowser(chromePath) {
       `--user-data-dir=${userDataDir}`,
       `--window-size=${WIDTH},${HEIGHT}`,
       "--force-device-scale-factor=1",
+      "--no-proxy-server",
       "--hide-scrollbars",
       "about:blank"
     ],
@@ -127,8 +131,16 @@ async function launchBrowser(chromePath) {
     });
   });
 
-  const port = new URL(wsUrl).port;
-  const targets = await fetch(`http://127.0.0.1:${port}/json/list`).then((r) => r.json());
+  const port = Number(new URL(wsUrl).port);
+  const targets = await new Promise((res, rej) => {
+    http.get({ host: "127.0.0.1", port, path: "/json/list" }, (resp) => {
+      let body = "";
+      resp.on("data", (chunk) => { body += chunk; });
+      resp.on("end", () => {
+        try { res(JSON.parse(body)); } catch (e) { rej(e); }
+      });
+    }).on("error", rej);
+  });
   const pageTarget = targets.find((t) => t.type === "page") ?? targets[0];
   if (!pageTarget?.webSocketDebuggerUrl) throw new Error("No CDP page target found.");
 
@@ -181,12 +193,12 @@ async function launchBrowser(chromePath) {
   return { send, evalJs, close };
 }
 
-async function recordDemo(cdp, baseUrl, demo, scratchDir) {
+async function recordDemo(cdp, baseUrl, demo, scratchDir, lang) {
   const frameDir = join(scratchDir, demo.slug);
   mkdirSync(frameDir, { recursive: true });
 
-  // 1. Navigate to instant mode first just to warm fonts & hanzi buckets cleanly
-  const url = `${baseUrl}/?demo=${demo.slug}&clean=1&speed=${demo.speed}&tempo=brisk&paper=${demo.paper}&badge=1`;
+  // 1. Navigate to warm fonts & hanzi buckets cleanly
+  const url = `${baseUrl}/?demo=${demo.slug}&clean=1&speed=${demo.speed}&tempo=brisk&paper=${demo.paper}&badge=1&lang=${lang}`;
   await cdp.send("Page.navigate", { url });
   await sleep(600);
   await cdp.evalJs("document.fonts ? document.fonts.ready : Promise.resolve()");
@@ -207,9 +219,14 @@ async function recordDemo(cdp, baseUrl, demo, scratchDir) {
     const idx = String(frames.length).padStart(4, "0");
     const file = join(frameDir, `f-${idx}.png`);
     writeFileSync(file, Buffer.from(data, "base64"));
-    frames.push({ file, timeMs: t0 });
 
     const state = await cdp.evalJs("window.__INKVOICE_SHOWCASE__");
+    frames.push({
+      file,
+      timeMs: t0,
+      fraction: Number(state?.fraction ?? 0),
+      firstStroke: Boolean(state?.firstStroke)
+    });
     if (state?.done) {
       if (!doneAt) {
         doneAt = Date.now();
@@ -227,24 +244,42 @@ async function recordDemo(cdp, baseUrl, demo, scratchDir) {
   const pngOut = join(OUT_DIR, `${demo.slug}.png`);
   writeFileSync(pngOut, readFileSync(finalFrame.file));
 
-  // Normalize playback duration cleanly to <= maxDurationSec (+ 2.2s final pause)
+  // Trim redundant dead-air frames before the first visible stroke so playback starts briskly
+  let firstActiveIdx = frames.findIndex((f) => f.firstStroke || f.fraction > 0.005);
+  if (firstActiveIdx < 0) firstActiveIdx = 0;
+  const activeFrames = frames.slice(firstActiveIdx);
+
+  // Normalize playback duration cleanly to <= maxDurationSec
   const rawDurations = [];
-  for (let i = 0; i < frames.length - 1; i++) {
-    rawDurations.push(Math.max(45, Math.min(200, frames[i + 1].timeMs - frames[i].timeMs)));
+  for (let i = 0; i < activeFrames.length - 1; i++) {
+    rawDurations.push(Math.max(45, Math.min(200, activeFrames[i + 1].timeMs - activeFrames[i].timeMs)));
   }
   const totalRawSec = rawDurations.reduce((a, b) => a + b, 0) / 1000;
   const speedScale = totalRawSec > demo.maxDurationSec ? demo.maxDurationSec / totalRawSec : 1;
 
+  const esc = (p) => p.replace(/'/g, "'\\''");
   const lines = [];
-  for (let i = 0; i < frames.length; i++) {
-    lines.push(`file '${frames[i].file.replace(/'/g, "'\\''")}'`);
-    const durSec = i < frames.length - 1
+
+  // Lead-in: show the completed finished artwork on frame 0 for 1.5s so scrolling viewers
+  // never see an empty canvas before the live stroke-by-stroke replay begins.
+  lines.push(`file '${esc(finalFrame.file)}'`);
+  lines.push(`duration ${LEAD_HOLD_SEC.toFixed(4)}`);
+
+  // Brief clean beat if a blank frame was captured right before stroke 1
+  if (firstActiveIdx > 0) {
+    lines.push(`file '${esc(frames[0].file)}'`);
+    lines.push("duration 0.1400");
+  }
+
+  for (let i = 0; i < activeFrames.length; i++) {
+    lines.push(`file '${esc(activeFrames[i].file)}'`);
+    const durSec = i < activeFrames.length - 1
       ? Math.max(0.035, (rawDurations[i] / 1000) * speedScale).toFixed(4)
-      : "2.2000";
+      : TAIL_HOLD_SEC.toFixed(4);
     lines.push(`duration ${durSec}`);
   }
   // ffmpeg concat demuxer requires repeating the final file without duration
-  lines.push(`file '${finalFrame.file.replace(/'/g, "'\\''")}'`);
+  lines.push(`file '${esc(finalFrame.file)}'`);
 
   const listPath = join(frameDir, "frames.txt");
   writeFileSync(listPath, lines.join("\n") + "\n");
@@ -271,25 +306,25 @@ async function recordDemo(cdp, baseUrl, demo, scratchDir) {
   const webpKb = Math.round(statSync(webpOut).size / 1024);
   const pngKb = Math.round(statSync(pngOut).size / 1024);
   console.log(
-    `[showcase] ${demo.slug}: ${frames.length} frames (${totalRawSec.toFixed(1)}s -> ${(totalRawSec * speedScale).toFixed(1)}s + 2.2s hold) -> ${webpOut} (${webpKb} KB), ${pngOut} (${pngKb} KB)`
+    `[showcase:${lang}] ${demo.slug}: ${activeFrames.length}/${frames.length} frames (${LEAD_HOLD_SEC.toFixed(1)}s intro + ${(totalRawSec * speedScale).toFixed(1)}s draw + ${TAIL_HOLD_SEC.toFixed(1)}s hold) -> ${webpOut} (${webpKb} KB), ${pngOut} (${pngKb} KB)`
   );
 }
 
-async function captureHeroUi(cdp, baseUrl) {
+async function captureHeroUi(cdp, baseUrl, lang) {
   await cdp.send("Emulation.setDeviceMetricsOverride", {
     width: 1280,
     height: 760,
     deviceScaleFactor: 1,
     mobile: false
   });
-  await cdp.send("Page.navigate", { url: `${baseUrl}/?demo=isometric-gear&paper=humanist&instant=1&badge=0` });
+  await cdp.send("Page.navigate", { url: `${baseUrl}/?demo=isometric-gear&paper=humanist&instant=1&badge=0&lang=${lang}` });
   await sleep(800);
   await cdp.evalJs("document.fonts ? document.fonts.ready : Promise.resolve()");
   await sleep(300);
   const { data } = await cdp.send("Page.captureScreenshot", { format: "png" });
   const out = join(OUT_DIR, "showcase-ui.png");
   writeFileSync(out, Buffer.from(data, "base64"));
-  console.log(`[showcase] hero UI -> ${out} (${Math.round(statSync(out).size / 1024)} KB)`);
+  console.log(`[showcase:${lang}] hero UI -> ${out} (${Math.round(statSync(out).size / 1024)} KB)`);
 }
 
 async function main() {
@@ -305,13 +340,16 @@ async function main() {
 
   const onlyArgIdx = process.argv.indexOf("--only");
   const onlySlug = onlyArgIdx >= 0 ? process.argv[onlyArgIdx + 1] : null;
-  const targets = onlySlug ? DEMOS.filter((d) => d.slug === onlySlug) : DEMOS;
+  const uiOnly = process.argv.includes("--ui-only");
+  const langArgIdx = process.argv.indexOf("--lang");
+  const lang = langArgIdx >= 0 && process.argv[langArgIdx + 1] === "zh" ? "zh" : "en";
+  const targets = uiOnly ? [] : (onlySlug ? DEMOS.filter((d) => d.slug === onlySlug) : DEMOS);
 
   try {
     for (const demo of targets) {
-      await recordDemo(cdp, baseUrl, demo, scratchDir);
+      await recordDemo(cdp, baseUrl, demo, scratchDir, lang);
     }
-    if (!onlySlug) await captureHeroUi(cdp, baseUrl);
+    if (!onlySlug || uiOnly) await captureHeroUi(cdp, baseUrl, lang);
   } finally {
     await cdp.close();
     server.close();

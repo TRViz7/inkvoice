@@ -1,3 +1,5 @@
+/* InkVoice Live Showcase — extends the native .voice-home.skin-ink floating-island design system */
+
 html,
 body,
 #root {
@@ -8,155 +10,206 @@ body,
   overflow: hidden;
 }
 
-.iv-showcase-shell {
-  position: relative;
-  width: 100vw;
-  height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font);
+.iv-showcase-root .ink-navigation {
+  max-width: min(360px, calc(50% - 284px));
 }
 
-.iv-showcase-bar {
-  position: relative;
-  z-index: 40;
-  flex: none;
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 14px;
-  overflow: hidden;
-  background: color-mix(in srgb, var(--raised) 98%, transparent);
-  border-bottom: 1px solid var(--line-2);
-  box-shadow: var(--shadow-sm);
+.iv-showcase-root .ink-brand {
+  color: inherit;
 }
 
-.iv-showcase-brand {
-  flex: none;
+.iv-showcase-root .ink-right .iv-lang-pill {
+  width: auto;
+  min-width: 36px;
+  padding: 0 9px;
+  font: 600 11.5px/1 var(--font);
+  letter-spacing: 0.01em;
+}
+
+.iv-showcase-root .ink-actions-popover a[role="menuitem"] {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-weight: 650;
-  font-size: 13.5px;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink);
+  font: 450 12.5px/1.35 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.iv-showcase-root .ink-actions-popover a[role="menuitem"] .lucide {
+  width: 15px;
+  height: 15px;
+  color: var(--ink-2);
+}
+
+.iv-showcase-root .ink-actions-popover a[role="menuitem"]:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.iv-showcase-root .ink-actions-popover a[role="menuitem"]:hover .lucide {
+  color: var(--ink);
+}
+
+.iv-showcase-gallery-idx {
+  flex: none;
+  width: 20px;
+  font: 500 11px/1 var(--mono);
+  color: var(--muted);
+}
+
+.iv-showcase-gallery-sub {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
-  padding-right: 4px;
 }
 
-.iv-showcase-brand .lucide {
-  width: 24px;
-  height: 24px;
-  padding: 4px;
-  border-radius: 6px;
-  background: var(--ink);
-  color: var(--on-ink);
-}
-
-.iv-showcase-tabs {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 4px;
+.iv-showcase-gallery-meta {
   flex: 1 1 auto;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+/* Bottom floating dock reuses .ink-air (monochrome frosted glass, 18px radius, --shadow-lg) */
+.iv-showcase-dock {
+  width: min(calc(100% - 420px), 680px);
+  padding: 0;
+}
+
+.iv-showcase-dock .ink-voice-card-head {
+  padding: 7px 9px 7px 13px;
+  min-height: 40px;
+}
+
+.iv-showcase-dock .ink-voice-card-lead {
+  gap: 8px;
+}
+
+.iv-showcase-dock-style {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.iv-showcase-dock-count {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--sunk);
+  border: 1px solid var(--line);
+  font: 500 10.5px/1.4 var(--mono);
+  color: var(--ink-2);
+}
+
+.iv-showcase-dock .iv-copy-btn {
+  height: 26px;
+  min-height: 26px;
+  padding: 0 9px;
+  gap: 5px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--sunk);
+  color: var(--ink);
+  font: 500 11.5px/1 var(--font);
+  white-space: nowrap;
+}
+
+.iv-showcase-dock .iv-copy-btn .lucide {
+  width: 13px;
+  height: 13px;
+}
+
+.iv-showcase-dock .iv-copy-btn:hover {
+  background: var(--hover);
+  border-color: var(--line-3);
+}
+
+.iv-showcase-dock .iv-copy-btn.is-copied {
+  background: var(--ok-soft);
+  border-color: color-mix(in srgb, var(--ok) 35%, transparent);
+  color: var(--ok);
+}
+
+.iv-showcase-dock-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 13px 10px;
+}
+
+.iv-showcase-dock .iv-showcase-dock-prompt {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink-2);
+  user-select: text;
+  -webkit-user-select: text;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.iv-showcase-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   overflow-x: auto;
   scrollbar-width: none;
-  padding-right: 16px;
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent 100%);
-  mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent 100%);
+  padding: 7px 14px 0 0;
+  border-top: 1px solid var(--line);
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent 100%);
 }
-.iv-showcase-tabs::-webkit-scrollbar {
+
+.iv-showcase-strip::-webkit-scrollbar {
   display: none;
 }
 
-.iv-showcase-tab {
+.iv-showcase-strip button.iv-chip {
   flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 30px;
+  height: 24px;
+  min-height: 24px;
   padding: 0 9px;
+  border-radius: 999px;
   border: 1px solid transparent;
-  border-radius: 7px;
-  background: transparent;
+  background: var(--sunk);
   color: var(--ink-2);
-  font-size: 12px;
-  font-weight: 500;
+  font: 500 11px/1 var(--font);
   white-space: nowrap;
-  cursor: pointer;
 }
 
-.iv-showcase-tab:hover {
+.iv-showcase-strip button.iv-chip:hover {
   background: var(--hover);
   color: var(--ink);
 }
 
-.iv-showcase-tab[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--on-ink);
-}
-
-.iv-showcase-tab small {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  opacity: 0.72;
-}
-
-.iv-showcase-controls {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-}
-
-.iv-showcase-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 32px;
-  padding: 0 10px;
-  border: 1px solid var(--line-2);
-  border-radius: 8px;
-  background: var(--panel);
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.iv-showcase-btn:hover {
-  background: var(--hover);
-}
-
-.iv-showcase-btn.is-primary {
+.iv-showcase-strip button.iv-chip[aria-pressed="true"] {
   background: var(--ink);
   color: var(--on-ink);
   border-color: var(--ink);
 }
 
-.iv-showcase-btn .lucide {
-  width: 14px;
-  height: 14px;
+.iv-showcase-root:not(.is-clean) .ink-hud-status {
+  display: none;
 }
 
-.iv-showcase-stage {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-}
-
-.iv-showcase-stage .ink-board {
-  flex: 1;
-  --tool-top: 14px;
-  --control-bottom: 14px;
-  --east: 16px;
-  --west: 16px;
-}
-
+/* Minimal monochrome pill badge shown only in ?clean=1 recording mode */
 .iv-showcase-badge {
   position: absolute;
   left: 16px;
@@ -167,18 +220,18 @@ body,
   gap: 8px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--raised) 90%, transparent);
+  background: color-mix(in srgb, var(--raised) 92%, transparent);
   border: 1px solid var(--line-2);
-  box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   font-size: 12px;
   color: var(--ink);
   pointer-events: none;
 }
 
 .iv-showcase-badge b {
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .iv-showcase-badge span {
@@ -194,102 +247,32 @@ body,
   color: var(--ink-2);
 }
 
-/* Interactive reproducible prompt card (hidden in ?clean=1 capture mode) */
-.iv-showcase-prompt {
-  position: absolute;
-  left: 16px;
-  bottom: 14px;
-  z-index: 35;
-  width: min(560px, calc(100vw - 260px));
-  padding: 10px 13px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--raised) 96%, transparent);
-  border: 1px solid var(--line-2);
-  box-shadow: var(--shadow-md);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.iv-showcase-shell:not(.is-clean) .ink-hud-status {
-  display: none;
-}
-
-.iv-showcase-prompt-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.iv-showcase-prompt-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-  font-size: 12.5px;
-  color: var(--ink);
-}
-
-.iv-showcase-prompt-title .lucide {
-  width: 14px;
-  height: 14px;
-  color: #c65d2e;
-  flex: none;
-}
-
-.iv-showcase-prompt-title b {
-  font-weight: 650;
-  white-space: nowrap;
-}
-
-.iv-showcase-prompt-title span {
-  font-size: 11.5px;
-  color: var(--ink-2);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.iv-showcase-copy {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 26px;
-  padding: 0 9px;
-  border-radius: 7px;
-  border: 1px solid var(--line-2);
-  background: var(--panel);
-  color: var(--ink);
-  font-size: 11.5px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.iv-showcase-copy:hover {
-  background: var(--hover);
-}
-
-.iv-showcase-copy .lucide {
-  width: 12.5px;
-  height: 12.5px;
-}
-
-.iv-showcase-prompt p {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--ink-2);
-  user-select: text;
-}
-
-/* Clean stage mode (?clean=1) for crisp automated GIF/WebP/PNG capture */
-.iv-showcase-shell.is-clean .ink-drawing-hud,
-.iv-showcase-shell.is-clean .ink-hud-right,
-.iv-showcase-shell.is-clean .ink-hud-status,
-.iv-showcase-shell.is-clean .iv-showcase-prompt {
+/* Clean stage mode (?clean=1) for crisp automated WebP/PNG capture */
+.iv-showcase-root.is-clean .ink-top,
+.iv-showcase-root.is-clean .ink-air,
+.iv-showcase-root.is-clean .ink-drawing-hud,
+.iv-showcase-root.is-clean .ink-hud-right,
+.iv-showcase-root.is-clean .ink-hud-status {
   display: none !important;
+}
+
+@container studio (max-width: 1180px) {
+  .iv-showcase-root .ink-navigation {
+    max-width: min(440px, calc(100% - 210px));
+  }
+}
+
+@container studio (max-width: 1030px) {
+  .iv-showcase-dock {
+    width: min(720px, calc(100% - 2 * max(var(--east), var(--west))));
+  }
+}
+
+@container studio (max-width: 680px) {
+  .iv-showcase-dock-style {
+    display: none;
+  }
+  .iv-showcase-dock-prompt {
+    -webkit-line-clamp: 2;
+  }
 }
